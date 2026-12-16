@@ -222,11 +222,78 @@ public:
 };
 }
 
+namespace leetcode_77 {
+// 77. 组合
+class Solution {
+public:
+    std::vector<std::vector<int>> combine(int n, int k) {
+        std::vector<std::vector<int>> result;
+        std::vector<int> path;
+
+        backtrack(1, n, k, path, result);
+        return result;
+    }
+private:
+    void backtrack(int start, int n, int k, std::vector<int> &path, std::vector<std::vector<int>> &result) {
+        if (path.size() == k) {
+            result.push_back(path);
+            return;
+        }
+        // 剪枝：当前已选 path.size()，还需要 k - path.size() 个，最多从 start 到 n 可选
+        // 当剩余数字不足时停止循环
+        // 循环条件：n - i + 1 >= k - path.size()
+        for (int i = start; i <= n + 1 - k + path.size(); ++i) {
+            path.push_back(i);
+            backtrack(i + 1, n, k, path, result);
+            path.pop_back();
+        }
+    }
+};
+}
+
+namespace leetcode_78 {
+// 78. 子集
+class Solution {
+public:
+    std::vector<std::vector<int>> subsets(std::vector<int>& nums) {
+        std::vector<std::vector<int>> result;
+        std::vector<int> path;
+
+        backtrack(0, nums, path, result);
+        return result;
+    }
+
+    // 迭代法-二进制枚举
+    std::vector<std::vector<int>> subsets_binary_enumeration(std::vector<int>& nums) {
+        std::vector<std::vector<int>> result;
+        int n = static_cast<int>(nums.size());
+
+        for (int mask = 0; mask < (1 << n); ++mask) {
+            std::vector<int> subset;
+            for (int i = 0; i < n; ++i) {
+                if ((mask >> i) & 1) {
+                    subset.push_back(nums[i]);
+                }
+            }
+            result.push_back(subset);
+        }
+
+        return result;
+    }
 
 
-
-
-
+private:
+    void backtrack(int start, const std::vector<int> &nums, std::vector<int> &path, std::vector<std::vector<int>> &result) {
+        // 每个递归状态都是一个子集
+        result.push_back(path);
+        for (int i = start; i < nums.size(); ++i) {
+            path.push_back(nums[i]);
+            backtrack(i + 1, nums, path, result);
+            path.pop_back();
+        }
+    }
+};
+}
 
 
 

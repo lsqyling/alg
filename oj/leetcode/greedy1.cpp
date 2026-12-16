@@ -73,7 +73,59 @@ public:
 };
 }
 
+namespace leetcode_68 {
+// 68. 文本左右对齐
+class Solution {
+public:
+    std::vector<std::string> fullJustify(std::vector<std::string>& words, int maxWidth) {
+        std::vector<std::string> result;
+        int n = static_cast<int>(words.size());
+        for (int i = 0; i < n; ) {
+            std::vector<std::string> curLine;
+            int curLen = 0;
+            while (i < n && curLen + curLine.size() + words[i].size() <= maxWidth) {
+                curLine.push_back(words[i]);
+                curLen += words[i].size();
+                ++i;
+            }
+            bool isLastLine = i == n;
+            std::string line = formatLine(curLine, curLen, maxWidth, isLastLine);
+            result.push_back(line);
+        }
+        return result;
+    }
+private:
+    std::string formatLine(const std::vector<std::string> &curLine, int curLen, int maxWidth, bool isLastLine) {
+        int wordCount = static_cast<int>(curLine.size());
+        std::string line;
 
+        if (isLastLine || wordCount == 1) {
+            for (int j = 0; j < wordCount; ++j) {
+                if (j > 0)
+                    line += ' ';
+                line += curLine[j];
+            }
+            line.append(maxWidth - line.size(), ' ');
+            return line;
+        }
+
+        int spacesTotal = maxWidth - curLen;
+        int gaps = wordCount - 1;
+        int baseSpace = spacesTotal / gaps;
+        int extra = spacesTotal % gaps;
+
+        for (int j = 0; j < wordCount; ++j) {
+            line += curLine[j];
+            if (j < gaps) {
+                int spaceCount = baseSpace + (j < extra ? 1 : 0);
+                line.append(spaceCount, ' ');
+            }
+        }
+
+        return line;
+    }
+};
+}
 
 
 

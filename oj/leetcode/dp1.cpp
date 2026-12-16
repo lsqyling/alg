@@ -107,8 +107,57 @@ public:
 };
 }
 
+namespace leetcode_70 {
+// 70. 爬楼梯
+// f(n) = f(n-1) + f(n-2)
+class Solution {
+public:
+    int climbStairs(int n) {
+        int p = 1;
+        int q = 1;
+        while (--n) {
+            auto t = p + q;
+            p = q;
+            q = t;
+        }
+        return q;
+    }
+};
+}
 
+namespace leetcode_97 {
+// 97. 交错字符串
+class Solution {
+public:
+    bool isInterleave(std::string s1, std::string s2, std::string s3) {
+        int m = s1.size(), n = s2.size();
+        if (m + n != s3.size())
+            return false;
+        // dp[i][j]: s1 前 i 个 + s2 前 j 个 能否交错形成 s3 前 i + j个? 
+        std::vector<std::vector<bool>> dp(m + 1, std::vector<bool>(n + 1, false));
+        dp[0][0] = true;
 
+        for (int i = 0; i <= m; ++i) {
+            for (int j = 0; j <= n; ++j) {
+                if (i == 0 && j == 0)
+                    continue;
+                int k = i + j - 1; // s3 当前下标
+
+                // 从 s1 取
+                if (i > 0 && dp[i-1][j] && s1[i-1] == s3[k]) {
+                    dp[i][j] = true;
+                }
+                // 从 s2 取
+                if (j > 0 && dp[i][j-1] && s2[j-1] == s3[k]) {
+                    dp[i][j] = true;
+                }
+            }
+        }
+
+        return dp[m][n];
+    }
+};
+}
 
 
 

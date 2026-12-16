@@ -4,6 +4,8 @@
 
 #ifndef TSINGHUA_DATASTRUCTURE_COMMON_UTIL_H
 #define TSINGHUA_DATASTRUCTURE_COMMON_UTIL_H
+#include <cstdint>
+#include <string>
 
 namespace bitutil {
 template<typename T>

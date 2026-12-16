@@ -1,6 +1,9 @@
 #ifndef BIG_INTEGER__
 #define BIG_INTEGER__
 #include <cstring>
+#include <cstdint>
+#include <iostream>
+#include <string>
 
 namespace bigi {
 constexpr int N = 1024;

@@ -216,6 +216,115 @@ public:
 };
 }
 
+namespace leetcode_69 {
+// 69. x 的平方根
+class Solution {
+public:
+    int mySqrt(int x) {
+        if (x == 0) return 0;
+        int left = 1, right = x;
+        int ans = 0;
+        while (left <= right) {
+            long mid = left + (right - left) / 2;
+            if (mid * mid <= x) {
+                ans = mid;
+                left = mid + 1;
+            }
+            else {
+                right = mid - 1;
+            }
+        }
+        return ans;
+    }
+
+    int sqrt_Newton(int x) {
+        if (x == 0 || x == 1) {
+            return x;
+        }
+        int64_t r = x;
+        // 收敛的条件是 f(r) >= 0 => r > r / x;
+        while (r > r / x) {
+            r = (r + x / r) / 2;
+        }
+        return static_cast<int>(r);
+    }
+};
+}
+
+namespace leetcode_74 {
+// 74. 搜索二维矩阵
+class Solution {
+public:
+    bool searchMatrix(std::vector<std::vector<int>>& matrix, int target) {
+        int m = matrix.size();
+        int n = matrix[0].size();
+
+        int left = 0;
+        int right = m * n - 1;
+        while (left <= right) {
+            int mid = left + (right - left) / 2;
+            int row = mid / n;
+            int col = mid % n;
+            int val = matrix[row][col];
+            if (val == target) return true;
+            else if (val < target) left = mid + 1;
+            else right = mid - 1;
+        }
+        return false;
+    }
+};
+}
+
+namespace leetcode_81 {
+// 81. 搜索旋转排序数组 II
+class Solution {
+public:
+    bool search(std::vector<int>& nums, int target) {
+        int left = 0;
+        int right = nums.size() - 1;
+
+        while (left <= right) {
+            int mid = left + (right - left) / 2;
+            if (nums[mid] == target) return true;
+
+            if (nums[left] == nums[mid] && nums[mid] == nums[right]) {
+                ++left;
+                --right;
+            }
+            else if (nums[left] <= nums[mid]) {
+                if (nums[left] <= target && target < nums[mid]) {
+                    right = mid - 1;
+                }
+                else {
+                    left = mid + 1;
+                }
+            }
+            else {
+                if (nums[mid] < target && target <= nums[right]) {
+                    left = mid + 1;
+                }
+                else {
+                    right = mid - 1;
+                }
+            }
+        }
+
+        return false;
+    }
+};
+}
+
+
+
+
+
+
+
+
+
+
+
+
 
 int main()
 {

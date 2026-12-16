@@ -8,6 +8,7 @@
 #include <iostream>
 #include <memory>
 #include <string>
+#include <cstdint>
 #include <vector>
 #include <list>
 #include <type_traits>

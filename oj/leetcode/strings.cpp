@@ -1,4 +1,5 @@
 #include "../utilities.hpp"
+#include <string_view>
 
 /**
 * 字符串相关的专题
@@ -118,8 +119,52 @@ public:
 };
 }
 
+namespace leetcode_93 {
+class Solution {
+// 93. 复原 IP 地址
+public:
+    std::vector<std::string> restoreIpAddresses(std::string s) {
+        std::vector<std::string> res;
+        std::vector<std::string> path;
+        if (s.size() < 4 || s.size() > 12) 
+            return res;
+        dfs(s, 0, path, res);
+        return res;
+    }
+    void dfs(std::string s, int start, std::vector<std::string> &path, std::vector<std::string> &res) {
+        if (path.size() == 4) {
+            if (start == s.size()) {
+                std::string ip = path[0];
+                for (int i = 1; i < 4; ++i) {
+                    ip += "." + path[i];
+                }
+                res.push_back(ip);
+            }
 
+            return ;
+        }
 
+        // 长度剪枝: 剩余字符数必须能填满剩余段
+        int remain = 4 - path.size();
+        int len = s.size() - start;
+        if (len < remain || len > remain * 3) 
+            return ;
+
+        int num = 0;
+        for (int i = start; i < start + 3 && i < s.size(); ++i) {
+            // 前导0: 长度为1的'0' 合法, 但 "0xxx..." 非法
+            if (i > start && s[start] == '0')
+                break;
+            num = num * 10 + (s[i] - '0');
+            if (num > 255) break;
+            path.push_back(s.substr(start, i - start + 1));
+            dfs(s, i + 1, path, res);
+            path.pop_back();
+        }
+    }
+
+};
+}
 
 
 

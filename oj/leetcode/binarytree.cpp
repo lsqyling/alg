@@ -1,4 +1,7 @@
 #include "../utilities.hpp"
+#include <algorithm>
+#include <ios>
+#include <utility>
 
 // Definition for a binary tree node.
  struct TreeNode {
@@ -37,7 +40,7 @@ public:
 }
 
 namespace leetcode_94 {
-//144. Binary Tree Inorder Traversal
+// 94. Binary Tree Inorder Traversal
 class Solution
 {
 public:
@@ -64,6 +67,45 @@ public:
             }
         }
         return ans;
+    }
+
+    static std::vector<int> inorderTraversal_Iter(TreeNode *root)
+    {
+        std::vector<int> res;
+        std::stack<TreeNode *> st;
+        TreeNode *cur = root;
+        while (cur || !st.empty())
+        {
+            // 一路向左, 沿途压栈
+            while (cur)
+            {
+                st.push(cur);
+                cur = cur->left;
+            }
+            // 弹出栈顶即为最左未访问节点
+            cur = st.top();
+            st.pop();
+            res.push_back(cur->val); // 访问
+            cur = cur->right;        // 转向右子树
+        }
+        return res;
+    }
+
+    static std::vector<int> inorderTraversal_Rec(TreeNode *root)
+    {
+        std::vector<int> res;
+        inorder(root, res);
+        return res;
+    }
+
+private:
+    static void inorder(TreeNode *node, std::vector<int> &res)
+    {
+        if (!node)
+            return;
+        inorder(node->left, res);
+        res.push_back(node->val);
+        inorder(node->right, res);
     }
 };
 }
@@ -448,8 +490,7 @@ public:
     }
 
 
-    TreeNode *generate_tree(int preL, int preR, int inL, int inR)
-    {
+    TreeNode *generate_tree(int preL, int preR, int inL, int inR) {
         if (inL > inR)
             return nullptr;
 
@@ -736,18 +777,119 @@ private:
 };
 }
 
+namespace leetcode_95 {
+// 95. 不同的二叉搜索树 II
+class Solution {
+public:
+    std::vector<TreeNode*> generateTrees(int n) {
+        if (n == 0)
+            return {};
+        return build(1, n);
+    }
+private:
+    std::vector<TreeNode *> build(int l, int r) {
+        std::vector<TreeNode *> res;
+        if (l > r) {
+            res.push_back(nullptr);
+            return res;
+        }
+        // 枚举根节点
+        for (int i = l; i <= r; ++i) {
+            auto leftList = build(l, i - 1);
+            auto rightList = build(i + 1, r);
+            // 笛卡尔组合左右子树
+            for (TreeNode *left : leftList) {
+                for (TreeNode *right : rightList) {
+                    auto root = new TreeNode(i);
+                    root->left = left;
+                    root->right = right;
+                    res.push_back(root);
+                }
+            }
+        }
+        return res;
+    }
+};
+}
 
+namespace leetcode_96 {
+// 96. 不同的二叉搜索树
+class Solution {
+public:
+    int numTrees(int n) {
+        std::vector<int> dp(n + 1, 0);
+        dp[0] = 1;
+        dp[1] = 1;
 
+        for (int i = 2; i <= n; ++i) {
+            for (int j = 0; j < i; ++j) {
+                dp[i] += dp[j] * dp[i - 1 - j];
+            }
+        }
+        return dp[n];
+    }
+};
+}
 
+namespace leetcode_99 {
+// 恢复二叉树
+class Solution {
+public:
+    void recoverTree(TreeNode *root) {
+        inorder(root);
+        // 交换两个节点的值,不改变其结构
+        std::swap(first->val, second->val);
+    }
 
+    void inorder(TreeNode *node) {
+        if (!node) return ;
+        inorder(node->left);
+        if (prev && prev->val > node->val) {
+            if (!first) first = prev;
+            second = node;
+        }
+        prev = node;
+        inorder(node->right);
+    }
+    
+private:
+    TreeNode *first{};
+    TreeNode *second{};
+    TreeNode *prev{};
+};
+}
 
+namespace leetcode_100 {
+// 100. 相同的树
+class Solution {
+public:
+    bool isSameTree(TreeNode* p, TreeNode* q) {
+        if (!p || !q) return p == q;
+        return p->val == q->val 
+                && isSameTree(p->left, q->left) 
+                && isSameTree(p->right, q->right);
+    }
+};
+}
 
-
-
-
-
-
-
+namespace leetcode_101 {
+// 101. 对称二叉树
+class Solution {
+public:
+    bool isSymmetric(TreeNode* root) {
+        if (!root) return true;
+        return mirror(root->left, root->right);
+    }
+    private:
+    bool mirror(TreeNode *a, TreeNode *b) {
+        if (!a && !b) return true;
+        if (!a || !b) return false;
+        if (a->val != b->val) return false;
+        return mirror(a->left, b->right)
+            && mirror(a->right, b->left);
+    }
+};
+}
 
 
 

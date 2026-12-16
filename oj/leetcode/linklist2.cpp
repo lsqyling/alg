@@ -54,9 +54,64 @@ public:
 };
 }
 
+namespace leetcode_82 {
+// 82. 删除排序链表中的重复元素 II
+class Solution {
+public:
+    ListNode* deleteDuplicates(ListNode* head) {
+        if (!head) return head;
+        ListNode dummy;
+        dummy.next = head;
+        // prev：指向最后一个不重复的节点（初始为哑结点）。
+        auto prev = &dummy;
+        // curr：用于遍历链表，探测重复值。
+        auto curr = head;
 
+        while (curr) {
+            // 检测当前节点是否与下一个节点重复
+            if (curr->next && curr->val == curr->next->val) {
+                int dupVal = curr->val;
+                while (curr && curr->val == dupVal) {
+                    auto tmp = curr;
+                    curr = curr->next;
+                    delete tmp;
+                }
+                prev->next = curr;
+            }
+            else {
+                prev = curr;
+                curr = curr->next;
+            }
+        }
 
+        return dummy.next;
+    }
+};
+}
 
+namespace leetcode_83 {
+// 83. 删除排序链表中的重复元素
+class Solution {
+public:
+    ListNode* deleteDuplicates(ListNode* head) {
+        if (!head) return head;
+        auto curr = head;
+
+        while (curr) {
+            if (curr->next && curr->val == curr->next->val) {
+                auto tmp = curr->next;
+                curr->next = tmp->next;
+                delete tmp;
+            }
+            else {
+                curr = curr->next;
+            }
+        }
+
+        return head;
+    }
+};
+}
 
 
 

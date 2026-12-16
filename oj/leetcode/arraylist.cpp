@@ -41,7 +41,62 @@ public:
 };
 }
 
+namespace leetcode_73 {
+// 73. 矩阵置零
+class Solution {
+public:
+    void setZeroes(std::vector<std::vector<int>>& matrix) {
+        int m = matrix.size();
+        int n = matrix[0].size();
 
+        bool flag_row0 = false;
+        bool flag_col0 = false;
+        // 检查第一行是否有0
+        for (int j = 0; j < n; ++j) {
+            if (matrix[0][j] == 0) {
+                flag_row0 = true;
+                break;
+            }
+        }
+        // 检查第一列是否有0
+        for (int i = 0; i < m; ++i) {
+            if (matrix[i][0] == 0) {
+                flag_col0 = true;
+                break;
+            }
+        }
+        // 用第一行和第一列作为标记数组
+        for (int i = 1; i < m; ++i) {
+            for (int j = 1; j < n; ++j) {
+                if (matrix[i][j] == 0) {
+                    matrix[i][0] = 0;
+                    matrix[0][j] = 0;
+                }
+            }
+        }
+        // 根据标记置0
+        for (int i = 1; i < m; ++i) {
+            for (int j = 1; j < n; ++j) {
+                if (matrix[i][0] == 0 || matrix[0][j] == 0) {
+                    matrix[i][j] = 0;
+                }
+            }
+        }
+        // 处理第一行
+        if (flag_row0) {
+            for (int j = 0; j < n; ++j) {
+                matrix[0][j] = 0;
+            }
+        }
+        // 处理第一列
+        if (flag_col0) {
+            for (int i = 0; i < m; ++i) {
+                matrix[i][0] = 0;
+            }
+        }
+    }
+};
+}
 
 
 

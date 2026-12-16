@@ -2,6 +2,9 @@
 
 project(alg VERSION 1.0 LANGUAGES CXX)
 
+# Export compile_commands.json (build dir) for clangd LSP in nvim
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS ON)

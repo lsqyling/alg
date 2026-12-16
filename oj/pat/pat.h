@@ -7,6 +7,7 @@
 #include <vector>
 #include <string>
 #include <cstring>
+#include <cstdint>
 #include <map>
 #include <set>
 #include <stack>

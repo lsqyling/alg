@@ -170,8 +170,7 @@ public:
 }
 
 namespace bm22 {
-class Solution
-{
+class Solution {
 public:
     /**
      * 代码中的类名、方法名、参数名已经指定，请勿修改，直接返回方法规定的值即可
@@ -181,24 +180,20 @@ public:
      * @param version2 string字符串
      * @return int整型
      */
-    int compare(std::string version1, std::string version2)
-    {
+    int compare(std::string version1, std::string version2) {
         int n1 = version1.size();
         int n2 = version2.size();
 
         int i = 0, j = 0;
-        while (i < n1 || j < n2)
-        {
+        while (i < n1 || j < n2) {
             long num1 = 0;
-            while (i < n1 && version1[i] != '.')
-            {
+            while (i < n1 && version1[i] != '.') {
                 num1 = num1 * 10 + (version1[i] - '0');
                 ++i;
             }
             ++i;
             long num2 = 0;
-            while (j < n2 && version2[j] != '.')
-            {
+            while (j < n2 && version2[j] != '.') {
                 num2 = num2 * 10 + (version2[j] - '0');
                 ++j;
             }
@@ -211,23 +206,6 @@ public:
         return 0;
     }
 };
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }
 
 
@@ -251,31 +229,3 @@ int main()
 
     return 0;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
