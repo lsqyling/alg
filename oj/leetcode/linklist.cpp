@@ -1,26 +1,12 @@
 #include "../utilities.hpp"
 
-namespace single_list {
-//Definition for singly-linked list.
-struct ListNode
-{
-    int val;
-    ListNode *next;
-    ListNode() : val(0), next(nullptr) {}
-    explicit ListNode(int x) : val(x), next(nullptr) {}
-    ListNode(int x, ListNode *next) : val(x), next(next) {}
-};
-
 namespace leetcode_62 {
 //206. Reverse Linked List
-class Solution
-{
+class Solution {
 public:
-    static ListNode *reverseList(ListNode *head)
-    {
+    static ListNode *reverseList(ListNode *head) {
         ListNode *cur = head, *prev = nullptr;
-        while (cur)
-        {
+        while (cur) {
             auto tmp = cur->next;
             cur->next = prev;
 
@@ -34,17 +20,12 @@ public:
 
 namespace leetcode_21 {
 //21. Merge Two Sorted Lists
-class Solution
-{
+class Solution {
 public:
-    static ListNode *mergeTwoLists(ListNode *list1, ListNode *list2)
-    {
-        if (list1 == nullptr && list2 == nullptr)
-            return nullptr;
-        if (list1 == nullptr && list2)
-            return list2;
-        if (list1 && list2 == nullptr)
-            return list1;
+    static ListNode *mergeTwoLists(ListNode *list1, ListNode *list2) {
+        if (list1 == nullptr && list2 == nullptr) return nullptr;
+        if (list1 == nullptr && list2) return list2;
+        if (list1 && list2 == nullptr) return list1;
 
         ListNode *list, *cur, *cur1, *next1, *cur2, *next2;
         cur1 = list1;
@@ -54,24 +35,18 @@ public:
         list == cur1 ? (cur1 = cur1->next) : (cur2 = cur2->next);
         cur = list;
 
-        while (cur1 && cur2)
-        {
-            if (cur1->val <= cur2->val)
-            {
+        while (cur1 && cur2) {
+            if (cur1->val <= cur2->val) {
                 cur->next = cur1;
                 cur1 = cur1->next;
-            }
-            else
-            {
+            } else {
                 cur->next = cur2;
                 cur2 = cur2->next;
             }
             cur = cur->next;
         }
-        if (cur1)
-            cur->next = cur1;
-        if (cur2)
-            cur->next = cur2;
+        if (cur1) cur->next = cur1;
+        if (cur2) cur->next = cur2;
 
         return list;
     }
@@ -80,118 +55,87 @@ public:
 
 namespace leetcode_2 {
 //2. Add Two Numbers
-class Solution
-{
+class Solution {
 public:
-    static ListNode *addTwoNumbers(ListNode *l1, ListNode *l2)
-    {
+    static ListNode *addTwoNumbers(ListNode *l1, ListNode *l2) {
         ListNode *list{nullptr}, *cur;
         ListNode *cur1 = l1, *cur2 = l2;
 
         int carry = 0, sum;
-        while (cur1 || cur2)
-        {
+        while (cur1 || cur2) {
             sum = (cur1 ? cur1->val : 0) + (cur2 ? cur2->val : 0) + carry;
 
             int val = sum % 10;
             carry = sum / 10;
 
-            if (list)
-            {
+            if (list) {
                 cur->next = new ListNode(val);
                 cur = cur->next;
-            }
-            else
-            {
+            } else {
                 list = new ListNode(val);
                 cur = list;
             }
-            if (cur1)
-                cur1 = cur1->next;
-            if (cur2)
-                cur2 = cur2->next;
+            if (cur1) cur1 = cur1->next;
+            if (cur2) cur2 = cur2->next;
         }
-        if (carry)
-            cur->next = new ListNode(carry);
+        if (carry) cur->next = new ListNode(carry);
         return list;
     }
-
 };
 }
 
 namespace leetcode_86 {
 //86. Partition List
-class Solution
-{
+class Solution {
 public:
-    static ListNode *partition(ListNode *head, int x)
-    {
-        if (head == nullptr)
-            return head;
+    static ListNode *partition(ListNode *head, int x) {
+        if (head == nullptr) return head;
 
         ListNode *lh{nullptr}, *lt, *rh{nullptr}, *rt{nullptr};
         ListNode *cur = head;
 
-        while (cur)
-        {
-            if (cur->val < x)
-            {
-                if(lh)
-                {
+        while (cur) {
+            if (cur->val < x) {
+                if (lh) {
                     lt->next = cur;
                     lt = lt->next;
-                }
-                else
-                {
+                } else {
                     lh = cur;
                     lt = lh;
                 }
-            }
-            else
-            {
-                if (rh)
-                {
+            } else {
+                if (rh) {
                     rt->next = cur;
                     rt = rt->next;
-                }
-                else
-                {
+                } else {
                     rh = cur;
                     rt = rh;
                 }
             }
             cur = cur->next;
         }
-        if (lh == nullptr)
-            return rh;
+        if (lh == nullptr) return rh;
 
         lt->next = rh;
-        if(rh)
-            rt->next = nullptr;
+        if (rh) rt->next = nullptr;
 
         return lh;
     }
 };
 }
-}
-
 
 namespace leetcode_225 {
-class MyStack
-{
+class MyStack {
 public:
     MyStack() = default;
 
-    void push(int x)
-    {
+    void push(int x) {
         q1.push(x);
     }
 
-    int pop()
-    {
+    int pop() {
         int n = (int)q1.size() - 1;
-        for (int i = 0; i < n; ++i)
-        {
+        for (int i = 0; i < n; ++i) {
             q2.push(q1.front());
             q1.pop();
         }
@@ -199,44 +143,33 @@ public:
         q1.pop();
         std::swap(q1, q2);
         return x;
-
     }
 
-    int top()
-    {
+    int top() {
         return q1.back();
-
     }
 
-    bool empty()
-    {
+    bool empty() {
         return q1.empty() && q2.empty();
     }
 
-
 private:
     std::queue<int> q1, q2;
-
 };
 }
 
 namespace leetcode_232 {
-class MyQueue
-{
+class MyQueue {
 public:
     MyQueue() = default;
 
-    void push(int x)
-    {
+    void push(int x) {
         s1.push(x);
     }
 
-    int pop()
-    {
-        if (s2.empty())
-        {
-            while (!s1.empty())
-            {
+    int pop() {
+        if (s2.empty()) {
+            while (!s1.empty()) {
                 s2.push(s1.top());
                 s1.pop();
             }
@@ -246,12 +179,9 @@ public:
         return top;
     }
 
-    int peek()
-    {
-        if (s2.empty())
-        {
-            while (!s1.empty())
-            {
+    int peek() {
+        if (s2.empty()) {
+            while (!s1.empty()) {
                 s2.push(s1.top());
                 s1.pop();
             }
@@ -260,8 +190,7 @@ public:
         return top;
     }
 
-    bool empty()
-    {
+    bool empty() {
         return s1.empty() && s2.empty();
     }
 
@@ -271,18 +200,15 @@ private:
 }
 
 namespace leetcode_155 {
-class MinStack
-{
+class MinStack {
 public:
     MinStack() = default;
 
-    void push(int val)
-    {
+    void push(int val) {
         data.push(val);
         if (min.empty())
             min.push(val);
-        else
-        {
+        else {
             if (val <= min.top())
                 min.push(val);
             else
@@ -290,19 +216,16 @@ public:
         }
     }
 
-    void pop()
-    {
+    void pop() {
         data.pop();
         min.pop();
     }
 
-    int top()
-    {
+    int top() {
         return data.top();
     }
 
-    int getMin()
-    {
+    int getMin() {
         return min.top();
     }
 
@@ -312,21 +235,15 @@ private:
 }
 
 namespace leetcode_641 {
-class MyCircularDeque
-{
+class MyCircularDeque {
 public:
-    explicit MyCircularDeque(int k) : capacity(k), size(0), arr(k, 0), front(k/2), rear(k/2) {}
-    bool insertFront(int value)
-    {
-        if (isFull())
-            return false;
-        if (isEmpty())
-        {
+    explicit MyCircularDeque(int k) : capacity(k), size(0), arr(k, 0), front(k / 2), rear(k / 2) {}
+    bool insertFront(int value) {
+        if (isFull()) return false;
+        if (isEmpty()) {
             front = rear = 0;
             arr[0] = value;
-        }
-        else
-        {
+        } else {
             front = (front - 1 + capacity) % capacity;
             arr[front] = value;
         }
@@ -334,17 +251,12 @@ public:
         return true;
     }
 
-    bool insertLast(int value)
-    {
-        if (isFull())
-            return false;
-        if (isEmpty())
-        {
+    bool insertLast(int value) {
+        if (isFull()) return false;
+        if (isEmpty()) {
             front = rear = 0;
             arr[0] = value;
-        }
-        else
-        {
+        } else {
             rear = (rear + 1) % capacity;
             arr[rear] = value;
         }
@@ -352,59 +264,46 @@ public:
         return true;
     }
 
-    bool deleteFront()
-    {
-        if (isEmpty())
-            return false;
+    bool deleteFront() {
+        if (isEmpty()) return false;
         front = (front + 1) % capacity;
         --size;
         return true;
     }
 
-    bool deleteLast()
-    {
-        if (isEmpty())
-            return false;
+    bool deleteLast() {
+        if (isEmpty()) return false;
         rear = (rear - 1 + capacity) % capacity;
         --size;
         return true;
     }
 
-    int getFront()
-    {
-        if (isEmpty())
-            return -1;
+    int getFront() {
+        if (isEmpty()) return -1;
         return arr[front];
-
     }
 
-    int getRear()
-    {
-        if (isEmpty())
-            return -1;
+    int getRear() {
+        if (isEmpty()) return -1;
         return arr[rear];
     }
     [[nodiscard]]
-    bool isEmpty() const
-    {
+    bool isEmpty() const {
         return size == 0;
     }
 
     [[nodiscard]]
-    bool isFull() const
-    {
+    bool isFull() const {
         return size == capacity;
     }
+
 private:
     int capacity;
     int size;
     std::vector<int> arr;
     int front, rear;
-
 };
 }
-
-using single_list::ListNode;
 
 namespace leetcode_23 {
 /*
@@ -416,26 +315,19 @@ namespace leetcode_23 {
  */
 class Solution {
 public:
-    static ListNode* mergeKLists(std::vector<ListNode*>& lists) {
-        auto less = [](ListNode *lhs, ListNode *rhs) {
-            return lhs->val > rhs->val;
-        };
+    static ListNode *mergeKLists(std::vector<ListNode *> &lists) {
+        auto less = [](ListNode *lhs, ListNode *rhs) { return lhs->val > rhs->val; };
         std::priority_queue<ListNode *, std::vector<ListNode *>, decltype(less)> queue;
-        for (auto item: lists)
-        {
-            if (item)
-                queue.push(item);
+        for (auto item : lists) {
+            if (item) queue.push(item);
         }
-        if (queue.empty())
-            return nullptr;
+        if (queue.empty()) return nullptr;
         ListNode *head{queue.top()};
         auto cur = head;
         queue.pop();
 
-        while (!queue.empty())
-        {
-            if (cur->next)
-                queue.push(cur->next);
+        while (!queue.empty()) {
+            if (cur->next) queue.push(cur->next);
 
             cur->next = queue.top();
             queue.pop();
@@ -455,34 +347,27 @@ public:
         auto p1 = headA;
         auto p2 = headB;
         int diff = 0;
-        while (p1->next)
-        {
+        while (p1->next) {
             p1 = p1->next;
             ++diff;
         }
-        while (p2->next)
-        {
+        while (p2->next) {
             p2 = p2->next;
             --diff;
         }
-        if (p1 != p2)
-            return nullptr;
+        if (p1 != p2) return nullptr;
 
-        if (diff >= 0)
-        {
+        if (diff >= 0) {
             p1 = headA;
             p2 = headB;
-        }
-        else
-        {
+        } else {
             p1 = headB;
             p2 = headA;
         }
         diff = std::abs(diff);
         while (diff--)
             p1 = p1->next;
-        while (p1 != p2)
-        {
+        while (p1 != p2) {
             p1 = p1->next;
             p2 = p2->next;
         }
@@ -495,21 +380,17 @@ namespace leetcode_25 {
 //25. Reverse Nodes in k-Group
 class Solution {
 public:
-    ListNode* reverseKGroup(ListNode* head, int k) {
-        if (head == nullptr || head->next == nullptr || k < 2)
-            return head;
+    ListNode *reverseKGroup(ListNode *head, int k) {
+        if (head == nullptr || head->next == nullptr || k < 2) return head;
 
         auto tail = head;
-        for (int i = 0; i < k; ++i)
-        {
-            if (tail == nullptr)
-                return head;
+        for (int i = 0; i < k; ++i) {
+            if (tail == nullptr) return head;
             tail = tail->next;
         }
         ListNode *pre{nullptr};
         auto cur = head;
-        while (cur != tail)
-        {
+        while (cur != tail) {
             auto next = cur->next;
             cur->next = pre;
             pre = cur;
@@ -523,23 +404,20 @@ public:
 }
 
 namespace leetcode_138 {
-struct Node
-{
-  int val;
-  Node *next;
-  Node *random;
-  explicit Node(int val_) : val(val_), next(nullptr), random(nullptr) {}
+struct Node {
+    int val;
+    Node *next;
+    Node *random;
+    explicit Node(int val_) : val(val_), next(nullptr), random(nullptr) {}
 };
 
 class Solution {
 public:
-    static Node* copyRandomList(Node* head) {
-        if (head == nullptr)
-            return nullptr;
+    static Node *copyRandomList(Node *head) {
+        if (head == nullptr) return nullptr;
 
         auto p = head;
-        while (p)
-        {
+        while (p) {
             auto node = new Node(p->val);
             node->next = p->next;
             p->next = node;
@@ -549,8 +427,7 @@ public:
         p = head;
         Node *p1;
 
-        while (p)
-        {
+        while (p) {
             auto next = p->next->next;
             p1 = p->next;
 
@@ -561,8 +438,7 @@ public:
         auto newhead = head->next;
         p = head;
 
-        while (p)
-        {
+        while (p) {
             auto next = p->next->next;
             p1 = p->next;
 
@@ -581,14 +457,12 @@ namespace leetcode_234 {
 //234. Palindrome Linked List
 class Solution {
 public:
-    static bool isPalindrome(ListNode* head) {
-        if (head == nullptr || head->next == nullptr)
-            return true;
+    static bool isPalindrome(ListNode *head) {
+        if (head == nullptr || head->next == nullptr) return true;
 
         auto slow = head;
         auto fast = head;
-        while (fast->next && fast->next->next)
-        {
+        while (fast->next && fast->next->next) {
             slow = slow->next;
             fast = fast->next->next;
         }
@@ -596,21 +470,18 @@ public:
         auto pre = slow;
         auto cur = slow->next;
         pre->next = nullptr;
-        while (cur)
-        {
+        while (cur) {
             auto next = cur->next;
             cur->next = pre;
             pre = cur;
             cur = next;
         }
-//        head -> ... ->slow <-...<-pre
+        //        head -> ... ->slow <-...<-pre
         auto left = head;
         auto right = pre;
         bool ans = true;
-        while (left && right)
-        {
-            if (left->val != right->val)
-            {
+        while (left && right) {
+            if (left->val != right->val) {
                 ans = false;
                 break;
             }
@@ -620,8 +491,7 @@ public:
 
         cur = pre->next;
         pre->next = nullptr;
-        while (cur)
-        {
+        while (cur) {
             auto next = cur->next;
             cur->next = pre;
             pre = cur;
@@ -640,18 +510,14 @@ public:
     static ListNode *detectCycle(ListNode *head) {
         auto slow = head;
         auto fast = head;
-        while (fast && fast->next)
-        {
+        while (fast && fast->next) {
             slow = slow->next;
             fast = fast->next->next;
-            if (slow == fast)
-                break;
+            if (slow == fast) break;
         }
-        if (fast == nullptr || fast->next == nullptr)
-            return nullptr;
+        if (fast == nullptr || fast->next == nullptr) return nullptr;
         slow = head;
-        while (slow != fast)
-        {
+        while (slow != fast) {
             slow = slow->next;
             fast = fast->next;
         }
@@ -664,24 +530,20 @@ namespace leetcode_148 {
 //148. Sort List
 class Solution {
 public:
-    ListNode* sortList(ListNode* head) {
+    ListNode *sortList(ListNode *head) {
         return sort_list(head, nullptr);
     }
 
-    ListNode *sort_list(ListNode *head, ListNode *tail)
-    {
-        if (head == nullptr)
-            return head;
-        if (head->next == tail)
-        {
+    ListNode *sort_list(ListNode *head, ListNode *tail) {
+        if (head == nullptr) return head;
+        if (head->next == tail) {
             head->next = nullptr;
             return head;
         }
 
         auto slow = head;
         auto fast = head;
-        while (fast != tail && fast->next != tail)
-        {
+        while (fast != tail && fast->next != tail) {
             slow = slow->next;
             fast = fast->next->next;
         }
@@ -693,22 +555,17 @@ public:
         return merge(h1, h2);
     }
 
-    ListNode *merge(ListNode *h1, ListNode *h2)
-    {
+    ListNode *merge(ListNode *h1, ListNode *h2) {
         ListNode dummyhead;
         auto cur = &dummyhead;
         auto cur1 = h1;
         auto cur2 = h2;
 
-        while (cur1 && cur2)
-        {
-            if (cur1->val <= cur2->val)
-            {
+        while (cur1 && cur2) {
+            if (cur1->val <= cur2->val) {
                 cur->next = cur1;
                 cur1 = cur1->next;
-            }
-            else
-            {
+            } else {
                 cur->next = cur2;
                 cur2 = cur2->next;
             }
@@ -725,27 +582,11 @@ public:
 };
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-int main()
-{
+int main() {
     int i = 768, j = 12288, k = -1280;
     print_binary(i);
     print_binary(j);
     print_binary(k);
-
 
     return 0;
 }

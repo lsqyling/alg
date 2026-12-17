@@ -6,19 +6,11 @@
  */
 
 
-// Definition for singly-linked list.
-struct ListNode {
-    int val;
-    ListNode *next;
-    explicit ListNode(int x = 0) : val(x), next(nullptr) {}
-    ListNode(int x, ListNode *next) : val(x), next(next) {}
-};
-
 namespace leetcode_61 {
 // 61. 旋转链表
 class Solution {
 public:
-    ListNode* rotateRight(ListNode* head, int k) {
+    ListNode *rotateRight(ListNode *head, int k) {
         if (!head || !head->next || k == 0) {
             return head;
         }
@@ -58,7 +50,7 @@ namespace leetcode_82 {
 // 82. 删除排序链表中的重复元素 II
 class Solution {
 public:
-    ListNode* deleteDuplicates(ListNode* head) {
+    ListNode *deleteDuplicates(ListNode *head) {
         if (!head) return head;
         ListNode dummy;
         dummy.next = head;
@@ -77,8 +69,7 @@ public:
                     delete tmp;
                 }
                 prev->next = curr;
-            }
-            else {
+            } else {
                 prev = curr;
                 curr = curr->next;
             }
@@ -93,7 +84,7 @@ namespace leetcode_83 {
 // 83. 删除排序链表中的重复元素
 class Solution {
 public:
-    ListNode* deleteDuplicates(ListNode* head) {
+    ListNode *deleteDuplicates(ListNode *head) {
         if (!head) return head;
         auto curr = head;
 
@@ -102,8 +93,7 @@ public:
                 auto tmp = curr->next;
                 curr->next = tmp->next;
                 delete tmp;
-            }
-            else {
+            } else {
                 curr = curr->next;
             }
         }
@@ -112,38 +102,6 @@ public:
     }
 };
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 int main() {
     return 0;

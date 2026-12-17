@@ -17,24 +17,18 @@ constexpr int kInf = 0x3fff'ffff;
 int G[kV][kV], n;
 bool visit[kV];
 
-void Dfs(int u, int depth)
-{
+void Dfs(int u, int depth) {
     visit[u] = true;
-    for (int v = 0; v < n; ++v)
-    {
-        if (!visit[v] && G[u][v] != kInf)
-        {
+    for (int v = 0; v < n; ++v) {
+        if (!visit[v] && G[u][v] != kInf) {
             Dfs(v, depth + 1);
         }
     }
 }
 
-void GraphTraversal()
-{
-    for (int u = 0; u < n; ++u)
-    {
-        if (!visit[u])
-        {
+void GraphTraversal() {
+    for (int u = 0; u < n; ++u) {
+        if (!visit[u]) {
             Dfs(u, 1);
         }
     }
@@ -48,24 +42,18 @@ std::vector<int> G[kV];
 bool visit[kV];
 int n;
 
-void Dfs(int u, int depth)
-{
+void Dfs(int u, int depth) {
     visit[u] = true;
-    for (int v : G[u])
-    {
-        if (!visit[u])
-        {
+    for (int v : G[u]) {
+        if (!visit[u]) {
             Dfs(v, depth + 1);
         }
     }
 }
 
-void GraphTraversal()
-{
-    for (int u = 0; u < n; ++u)
-    {
-        if (!visit[u])
-        {
+void GraphTraversal() {
+    for (int u = 0; u < n; ++u) {
+        if (!visit[u]) {
             Dfs(u, 1);
         }
     }
@@ -83,65 +71,50 @@ int G[kN][kN], weight[kN];
 int n, k, num_person = 0;
 bool visit[kN];
 
-void Dfs(int u, int &head, int &num_member, int &total_value)
-{
+void Dfs(int u, int &head, int &num_member, int &total_value) {
     visit[u] = true;
     ++num_member;
-    if (weight[u] > weight[head])
-    {
+    if (weight[u] > weight[head]) {
         head = u;
     }
-    for (int v = 0; v < num_person; ++v)
-    {
-        if (G[u][v])
-        {
+    for (int v = 0; v < num_person; ++v) {
+        if (G[u][v]) {
             total_value += G[u][v];
             G[u][v] = G[v][u] = 0;
-            if (!visit[v])
-            {
+            if (!visit[v]) {
                 Dfs(v, head, num_member, total_value);
             }
         }
     }
 }
 
-void DfsTraversal()
-{
-    for (int u = 0; u < num_person; ++u)
-    {
-        if (!visit[u])
-        {
+void DfsTraversal() {
+    for (int u = 0; u < num_person; ++u) {
+        if (!visit[u]) {
             int head = u, num_member = 0, total_value = 0;
             Dfs(u, head, num_member, total_value);
-            if (num_member > 2 && total_value > k)
-            {
+            if (num_member > 2 && total_value > k) {
                 gang[id_to_name[head]] = num_member;
             }
         }
     }
 }
 
-int GetId(const std::string &name)
-{
-    if (name_to_id.find(name) != name_to_id.end())
-    {
+int GetId(const std::string &name) {
+    if (name_to_id.find(name) != name_to_id.end()) {
         return name_to_id[name];
-    }
-    else
-    {
+    } else {
         name_to_id[name] = num_person;
         id_to_name[num_person] = name;
         return num_person++;
     }
 }
 
-void Entry()
-{
+void Entry() {
     int w;
     char u_name[5], v_name[5];
     scanf("%d%d", &n, &k);
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         scanf("%s %s %d", u_name, v_name, &w);
         int u = GetId(u_name);
         int v = GetId(v_name);
@@ -152,8 +125,7 @@ void Entry()
     }
     DfsTraversal();
     printf("%lu\n", gang.size());
-    for (auto it = gang.begin(); it != gang.end(); ++it)
-    {
+    for (auto it = gang.begin(); it != gang.end(); ++it) {
         printf("%s %d\n", it->first.c_str(), it->second);
     }
 }
@@ -168,19 +140,15 @@ namespace matrix {
 int G[kV][kV], n;
 bool inq[kV];
 
-void Bfs(int s)
-{
+void Bfs(int s) {
     std::queue<int> Q;
     Q.push(s);
     inq[s] = true;
-    while (!Q.empty())
-    {
+    while (!Q.empty()) {
         int u = Q.front();
         Q.pop();
-        for (int v = 0; v < n; ++v)
-        {
-            if (!inq[v] && G[u][v] != kInf)
-            {
+        for (int v = 0; v < n; ++v) {
+            if (!inq[v] && G[u][v] != kInf) {
                 Q.push(v);
                 inq[v] = true;
             }
@@ -188,12 +156,9 @@ void Bfs(int s)
     }
 }
 
-void BfsTraversal()
-{
-    for (int u = 0; u < n; ++u)
-    {
-        if (!inq[u])
-        {
+void BfsTraversal() {
+    for (int u = 0; u < n; ++u) {
+        if (!inq[u]) {
             Bfs(u);
         }
     }
@@ -204,19 +169,15 @@ std::vector<int> G[kV];
 int n;
 bool inq[kV];
 
-void Bfs(int s)
-{
+void Bfs(int s) {
     std::queue<int> Q;
     Q.push(s);
     inq[s] = true;
-    while (!Q.empty())
-    {
+    while (!Q.empty()) {
         int u = Q.front();
         Q.pop();
-        for (int v : G[u])
-        {
-            if (!inq[v])
-            {
+        for (int v : G[u]) {
+            if (!inq[v]) {
                 Q.push(v);
                 inq[v] = true;
             }
@@ -224,12 +185,9 @@ void Bfs(int s)
     }
 }
 
-void BfsTraversal()
-{
-    for (int u = 0; u < n; ++u)
-    {
-        if (!inq[u])
-        {
+void BfsTraversal() {
+    for (int u = 0; u < n; ++u) {
+        if (!inq[u]) {
             Bfs(u);
         }
     }
@@ -240,29 +198,24 @@ void BfsTraversal()
 namespace pat_a1076 {
 constexpr int kN = 1010;
 
-struct Node
-{
+struct Node {
     int id_, layer_;
 };
 
 std::vector<Node> G[kN];
 bool inq[kN];
 
-int Bfs(int s, int L)
-{
+int Bfs(int s, int L) {
     int num_forward = 0;
     std::queue<Node> Q;
     Q.push({s, 0});
     inq[s] = true;
-    while (!Q.empty())
-    {
+    while (!Q.empty()) {
         Node u = Q.front();
         Q.pop();
-        for (Node v : G[u.id_])
-        {
+        for (Node v : G[u.id_]) {
             v.layer_ = u.layer_ + 1;
-            if (!inq[v.id_] && v.layer_ <= L)
-            {
+            if (!inq[v.id_] && v.layer_ <= L) {
                 Q.push(v);
                 inq[v.id_] = true;
                 ++num_forward;
@@ -272,25 +225,21 @@ int Bfs(int s, int L)
     return num_forward;
 }
 
-void Entry()
-{
+void Entry() {
     int n, L, id_follow, num_follow;
     scanf("%d%d", &n, &L);
     Node u;
-    for (int i = 1; i <= n; ++i)
-    {
+    for (int i = 1; i <= n; ++i) {
         u.id_ = i;
         scanf("%d", &num_follow);
-        for (int j = 0; j < num_follow; ++j)
-        {
+        for (int j = 0; j < num_follow; ++j) {
             scanf("%d", &id_follow);
             G[id_follow].push_back(u);
         }
     }
     int num_query, s;
     scanf("%d", &num_query);
-    for (int i = 0; i < num_query; ++i)
-    {
+    for (int i = 0; i < num_query; ++i) {
         memset(inq, false, sizeof(inq));
         scanf("%d", &s);
         int n_forward = Bfs(s, L);
@@ -308,27 +257,21 @@ int G[kN][kN], n;
 int d[kN];
 bool visit[kN];
 
-void Dijkstra(int s)
-{
+void Dijkstra(int s) {
     std::fill(d, d + kN, kInf);
     d[s] = 0;
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         int u = -1, min = kInf;
-        for (int j = 0; j < n; ++j)
-        {
-            if (!visit[j] && d[j] < min)
-            {
+        for (int j = 0; j < n; ++j) {
+            if (!visit[j] && d[j] < min) {
                 u = j;
                 min = d[j];
             }
         }
         if (u == -1) return;
         visit[u] = true;
-        for (int v = 0; v < n; ++v)
-        {
-            if (!visit[v] && G[u][v] != kInf && d[u] + G[u][v] < d[v])
-            {
+        for (int v = 0; v < n; ++v) {
+            if (!visit[v] && G[u][v] != kInf && d[u] + G[u][v] < d[v]) {
                 d[v] = d[u] + G[u][v];
             }
         }
@@ -337,8 +280,7 @@ void Dijkstra(int s)
 }
 
 namespace adjacency {
-struct Node
-{
+struct Node {
     int v_, dis_;
 };
 
@@ -346,28 +288,22 @@ std::vector<Node> G[kN];
 int n, d[kN];
 bool visit[kN];
 
-void Dijkstra(int s)
-{
+void Dijkstra(int s) {
     std::fill(d, d + kN, kInf);
     d[s] = 0;
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         int u = -1, min = kInf;
-        for (int j = 0; j < n; ++j)
-        {
-            if (!visit[j] && d[j] < min)
-            {
+        for (int j = 0; j < n; ++j) {
+            if (!visit[j] && d[j] < min) {
                 u = j;
                 min = d[j];
             }
         }
         if (u == -1) return;
         visit[u] = true;
-        for (Node node : G[u])
-        {
+        for (Node node : G[u]) {
             int v = node.v_;
-            if (!visit[v] && d[u] + node.dis_ < d[v])
-            {
+            if (!visit[v] && d[u] + node.dis_ < d[v]) {
                 d[v] = d[u] + node.dis_;
             }
         }
@@ -383,41 +319,31 @@ int G[kN][kN];
 int d[kN], num[kN], weight[kN], w[kN];
 bool visit[kN];
 
-void Dijkstra(int s, int n)
-{
+void Dijkstra(int s, int n) {
     std::fill(d, d + kN, kInf);
     memset(num, 0, sizeof(num));
     memset(w, 0, sizeof(w));
     d[s] = 0;
     num[s] = 1;
     w[s] = weight[s];
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         int u = -1, min = kInf;
-        for (int j = 0; j < n; ++j)
-        {
-            if (!visit[j] && d[j] < min)
-            {
+        for (int j = 0; j < n; ++j) {
+            if (!visit[j] && d[j] < min) {
                 u = j;
                 min = d[j];
             }
         }
         if (u == -1) return;
         visit[u] = true;
-        for (int v = 0; v < n; ++v)
-        {
-            if (!visit[v] && G[u][v] != kInf)
-            {
-                if (d[u] + G[u][v] < d[v])
-                {
+        for (int v = 0; v < n; ++v) {
+            if (!visit[v] && G[u][v] != kInf) {
+                if (d[u] + G[u][v] < d[v]) {
                     d[v] = d[u] + G[u][v];
                     w[v] = w[u] + weight[v];
                     num[v] = num[u];
-                }
-                else if (d[u] + G[u][v] == d[v])
-                {
-                    if (w[u] + weight[v] > w[v])
-                    {
+                } else if (d[u] + G[u][v] == d[v]) {
+                    if (w[u] + weight[v] > w[v]) {
                         w[v] = w[u] + weight[v];
                     }
                     num[v] += num[u];
@@ -427,17 +353,14 @@ void Dijkstra(int s, int n)
     }
 }
 
-void Entry()
-{
+void Entry() {
     int n, m, s, e;
     scanf("%d%d%d%d", &n, &m, &s, &e);
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         scanf("%d", &weight[i]);
     }
     std::fill(G[0], G[0] + kN * kN, kInf);
-    for (int i = 0; i < m; ++i)
-    {
+    for (int i = 0; i < m; ++i) {
         int u, v, x;
         scanf("%d%d%d", &u, &v, &x);
         G[v][u] = G[u][v] = x;
@@ -451,8 +374,7 @@ namespace pat_a1030_v1 {
 constexpr int kN = 505;
 constexpr int kInf = 0x3fff'ffff;
 
-struct Node
-{
+struct Node {
     int dis_, cost_;
 };
 
@@ -460,39 +382,29 @@ Node G[kN][kN];
 int d[kN], c[kN], pre[kN];
 bool visit[kN];
 
-void Dijkstra(int s, int n)
-{
+void Dijkstra(int s, int n) {
     std::fill(d, d + kN, kInf);
     std::memset(c, 0, sizeof(c));
     d[s] = 0;
     c[s] = 0;
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         int u = -1, min = kInf;
-        for (int j = 0; j < n; ++j)
-        {
-            if (!visit[j] && d[j] < min)
-            {
+        for (int j = 0; j < n; ++j) {
+            if (!visit[j] && d[j] < min) {
                 u = j;
                 min = d[j];
             }
         }
         if (u == -1) return;
         visit[u] = true;
-        for (int v = 0; v < n; ++v)
-        {
-            if (!visit[v] && G[u][v].dis_ != kInf)
-            {
-                if (d[u] + G[u][v].dis_ < d[v])
-                {
+        for (int v = 0; v < n; ++v) {
+            if (!visit[v] && G[u][v].dis_ != kInf) {
+                if (d[u] + G[u][v].dis_ < d[v]) {
                     d[v] = d[u] + G[u][v].dis_;
                     c[v] = c[u] + G[u][v].cost_;
                     pre[v] = u;
-                }
-                else if (d[u] + G[u][v].dis_ == d[v])
-                {
-                    if (c[u] + G[u][v].cost_ < c[v])
-                    {
+                } else if (d[u] + G[u][v].dis_ == d[v]) {
+                    if (c[u] + G[u][v].cost_ < c[v]) {
                         c[v] = c[u] + G[u][v].cost_;
                         pre[v] = u;
                     }
@@ -502,10 +414,8 @@ void Dijkstra(int s, int n)
     }
 }
 
-void PrintfPath(int s, int v)
-{
-    if (s == v)
-    {
+void PrintfPath(int s, int v) {
+    if (s == v) {
         printf("%d ", s);
         return;
     }
@@ -513,13 +423,11 @@ void PrintfPath(int s, int v)
     printf("%d ", v);
 }
 
-void Entry()
-{
+void Entry() {
     int n, m, s, e;
     scanf("%d%d%d%d", &n, &m, &s, &e);
     std::fill(G[0], G[0] + kN * kN, Node{kInf, 0});
-    for (int i = 0; i < m; ++i)
-    {
+    for (int i = 0; i < m; ++i) {
         int u, v, dis, cost;
         scanf("%d%d%d%d", &u, &v, &dis, &cost);
         G[u][v].dis_ = dis;
@@ -536,8 +444,7 @@ namespace pat_a1030_v2 {
 constexpr int kN = 505;
 constexpr int kInf = 0x3fff'ffff;
 
-struct Node
-{
+struct Node {
     int dis_, cost_;
 };
 
@@ -546,35 +453,26 @@ bool visit[kN];
 std::vector<int> pre[kN], tmp, path;
 int opt_value = kInf, d[kN];
 
-void Dijkstra(int s, int n)
-{
+void Dijkstra(int s, int n) {
     std::fill(d, d + kN, kInf);
     d[s] = 0;
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         int u = -1, min = kInf;
-        for (int j = 0; j < n; ++j)
-        {
-            if (!visit[j] && d[j] < min)
-            {
+        for (int j = 0; j < n; ++j) {
+            if (!visit[j] && d[j] < min) {
                 u = j;
                 min = d[j];
             }
         }
         if (u == -1) return;
         visit[u] = true;
-        for (int v = 0; v < n; ++v)
-        {
-            if (!visit[v] && G[u][v].dis_ != kInf)
-            {
-                if (d[u] + G[u][v].dis_ < d[v])
-                {
+        for (int v = 0; v < n; ++v) {
+            if (!visit[v] && G[u][v].dis_ != kInf) {
+                if (d[u] + G[u][v].dis_ < d[v]) {
                     d[v] = d[u] + G[u][v].dis_;
                     pre[v].clear();
                     pre[v].push_back(u);
-                }
-                else if (d[u] + G[u][v].dis_ == d[v])
-                {
+                } else if (d[u] + G[u][v].dis_ == d[v]) {
                     pre[v].push_back(u);
                 }
             }
@@ -582,19 +480,15 @@ void Dijkstra(int s, int n)
     }
 }
 
-void Dfs(int v, int s)
-{
-    if (v == s)
-    {
+void Dfs(int v, int s) {
+    if (v == s) {
         tmp.push_back(v);
         int tmp_cost = 0;
-        for (int i = tmp.size() - 1; i > 0; --i)
-        {
+        for (int i = tmp.size() - 1; i > 0; --i) {
             int id = tmp[i], id_next = tmp[i - 1];
             tmp_cost += G[id][id_next].cost_;
         }
-        if (tmp_cost < opt_value)
-        {
+        if (tmp_cost < opt_value) {
             opt_value = tmp_cost;
             path = tmp;
         }
@@ -602,20 +496,17 @@ void Dfs(int v, int s)
         return;
     }
     tmp.push_back(v);
-    for (int u : pre[v])
-    {
+    for (int u : pre[v]) {
         Dfs(u, s);
     }
     tmp.pop_back();
 }
 
-void Entry()
-{
+void Entry() {
     int n, m, s, e;
     scanf("%d%d%d%d", &n, &m, &s, &e);
     std::fill(G[0], G[0] + kN * kN, Node{kInf, kInf});
-    for (int i = 0; i < m; ++i)
-    {
+    for (int i = 0; i < m; ++i) {
         int u, v, dis, cost;
         scanf("%d%d%d%d", &u, &v, &dis, &cost);
         G[u][v].dis_ = dis;
@@ -624,8 +515,7 @@ void Entry()
     }
     Dijkstra(s, n);
     Dfs(e, s);
-    for (int i = path.size() - 1; i >= 0; --i)
-    {
+    for (int i = path.size() - 1; i >= 0; --i) {
         printf("%d ", path[i]);
     }
     printf("%d %d\n", d[e], opt_value);
@@ -637,28 +527,22 @@ namespace bellman_ford {
 constexpr int kN = 1005;
 constexpr int kInf = 0x3fff'ffff;
 
-struct Node
-{
+struct Node {
     int v_, dis_;
 };
 std::vector<Node> G[kN];
 int d[kN], n;
 
-bool Bellman(int s)
-{
+bool Bellman(int s) {
     std::fill(d, d + kN, kInf);
     d[s] = 0;
-    for (int i = 0; i < n - 1; ++i)
-    {
+    for (int i = 0; i < n - 1; ++i) {
         bool is_slack = false;
-        for (int u = 0; u < n; ++u)
-        {
-            for (Node node : G[u])
-            {
+        for (int u = 0; u < n; ++u) {
+            for (Node node : G[u]) {
                 int v = node.v_;
                 int dis = node.dis_;
-                if (d[u] + dis < d[v])
-                {
+                if (d[u] + dis < d[v]) {
                     d[v] = d[u] + dis;
                     is_slack = true;
                 }
@@ -666,14 +550,11 @@ bool Bellman(int s)
         }
         if (!is_slack) return true;
     }
-    for (int u = 0; u < n; ++u)
-    {
-        for (Node node : G[u])
-        {
+    for (int u = 0; u < n; ++u) {
+        for (Node node : G[u]) {
             int v = node.v_;
             int dis = node.dis_;
-            if (d[u] + dis < d[v])
-            {
+            if (d[u] + dis < d[v]) {
                 return false;
             }
         }
@@ -686,48 +567,38 @@ namespace pat_a1003_v1 {
 constexpr int kN = 505;
 constexpr int kInf = 0x3fff'ffff;
 
-struct Node
-{
+struct Node {
     int v_, dis_;
 };
 std::vector<Node> G[kN];
 int weight[kN], d[kN], num[kN], w[kN];
 std::set<int> pre[kN];
 
-void Bellman(int s, int n)
-{
+void Bellman(int s, int n) {
     std::fill(d, d + kN, kInf);
     std::memset(num, 0, sizeof(num));
     std::memset(w, 0, sizeof(w));
     d[s] = 0;
     num[s] = 1;
     w[s] = weight[s];
-    for (int i = 0; i < n - 1; ++i)
-    {
-        for (int u = 0; u < n; ++u)
-        {
-            for (Node node : G[u])
-            {
+    for (int i = 0; i < n - 1; ++i) {
+        for (int u = 0; u < n; ++u) {
+            for (Node node : G[u]) {
                 int v = node.v_;
                 int dis = node.dis_;
-                if (d[u] + dis < d[v])
-                {
+                if (d[u] + dis < d[v]) {
                     d[v] = d[u] + dis;
                     w[v] = w[u] + weight[v];
                     num[v] = num[u];
                     pre[v].clear();
                     pre[v].insert(u);
-                }
-                else if (d[u] + dis == d[v])
-                {
-                    if (w[u] + weight[v] > w[v])
-                    {
+                } else if (d[u] + dis == d[v]) {
+                    if (w[u] + weight[v] > w[v]) {
                         w[v] = w[u] + weight[v];
                     }
                     pre[v].insert(u);
                     num[v] = 0;
-                    for (auto it = pre[v].begin(); it != pre[v].end(); ++it)
-                    {
+                    for (auto it = pre[v].begin(); it != pre[v].end(); ++it) {
                         num[v] += num[*it];
                     }
                 }
@@ -736,16 +607,13 @@ void Bellman(int s, int n)
     }
 }
 
-void Entry()
-{
+void Entry() {
     int n, m, s, e;
     scanf("%d%d%d%d", &n, &m, &s, &e);
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         scanf("%d", &weight[i]);
     }
-    for (int i = 0; i < m; ++i)
-    {
+    for (int i = 0; i < m; ++i) {
         int u, v, wt;
         scanf("%d%d%d", &u, &v, &wt);
         G[u].push_back({v, wt});
@@ -760,16 +628,14 @@ namespace spfa_alg {
 constexpr int kN = 505;
 constexpr int kInf = 0x3fff'ffff;
 
-struct Node
-{
+struct Node {
     int v_, dis_;
 };
 std::vector<Node> G[kN];
 int d[kN], num[kN], n;
 bool inq[kN];
 
-bool Spfa(int s)
-{
+bool Spfa(int s) {
     std::fill(d, d + kN, kInf);
     std::memset(inq, false, sizeof(inq));
     std::memset(num, 0, sizeof(num));
@@ -778,20 +644,16 @@ bool Spfa(int s)
     inq[s] = true;
     ++num[s];
     d[s] = 0;
-    while (!Q.empty())
-    {
+    while (!Q.empty()) {
         int u = Q.front();
         Q.pop();
         inq[u] = false;
-        for (Node node : G[u])
-        {
+        for (Node node : G[u]) {
             int v = node.v_;
             int dis = node.dis_;
-            if (d[u] + dis < d[v])
-            {
+            if (d[u] + dis < d[v]) {
                 d[v] = d[u] + dis;
-                if (!inq[v])
-                {
+                if (!inq[v]) {
                     Q.push(v);
                     inq[v] = true;
                     ++num[v];
@@ -810,18 +672,12 @@ constexpr int kN = 200;
 
 int dis[kN][kN], n, m;
 
-void Floyd()
-{
-    for (int k = 0; k < n; ++k)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            for (int j = 0; j < n; ++j)
-            {
-                if (dis[i][k] != kInf && dis[k][j] != kInf)
-                {
-                    if (dis[i][k] + dis[k][j] < dis[i][j])
-                    {
+void Floyd() {
+    for (int k = 0; k < n; ++k) {
+        for (int i = 0; i < n; ++i) {
+            for (int j = 0; j < n; ++j) {
+                if (dis[i][k] != kInf && dis[k][j] != kInf) {
+                    if (dis[i][k] + dis[k][j] < dis[i][j]) {
                         dis[i][j] = dis[i][k] + dis[k][j];
                     }
                 }
@@ -830,25 +686,20 @@ void Floyd()
     }
 }
 
-void Entry()
-{
+void Entry() {
     int u, v, w;
     std::fill(dis[0], dis[0] + kN * kN, kInf);
     scanf("%d%d", &n, &m);
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         dis[i][i] = 0;
     }
-    for (int i = 0; i < m; ++i)
-    {
+    for (int i = 0; i < m; ++i) {
         scanf("%d%d%d", &u, &v, &w);
         dis[u][v] = w;
     }
     Floyd();
-    for (int i = 0; i < n; ++i)
-    {
-        for (int j = 0; j < n; ++j)
-        {
+    for (int i = 0; i < n; ++i) {
+        for (int j = 0; j < n; ++j) {
             printf("%d ", dis[i][j]);
         }
         printf("\n");
@@ -864,18 +715,14 @@ int G[kN][kN];
 int d[kN];
 bool visit[kN];
 
-int Prim(int s, int n)
-{
+int Prim(int s, int n) {
     std::fill(d, d + kN, kInf);
     d[s] = 0;
     int ans = 0;
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         int u = -1, min = kInf;
-        for (int j = 0; j < n; ++j)
-        {
-            if (!visit[j] && d[j] < min)
-            {
+        for (int j = 0; j < n; ++j) {
+            if (!visit[j] && d[j] < min) {
                 u = j;
                 min = d[j];
             }
@@ -883,14 +730,11 @@ int Prim(int s, int n)
         if (u == -1) return -1;
         visit[u] = true;
         ans += d[u];
-        for (int v = 0; v < n; ++v)
-        {
-            if (!visit[v] && G[u][v] != kInf && G[u][v] < d[v])
-            {
+        for (int v = 0; v < n; ++v) {
+            if (!visit[v] && G[u][v] != kInf && G[u][v] < d[v]) {
                 d[v] = G[u][v];
             }
         }
-
     }
     return ans;
 }
@@ -899,26 +743,21 @@ namespace prim_adj {
 constexpr int kN = 1005;
 constexpr int kInf = 0x3fff'ffff;
 
-struct Node
-{
+struct Node {
     int v_, dis_;
 };
 std::vector<Node> G[kN];
 int d[kN];
 bool visit[kN];
 
-int Prim(int s, int n)
-{
+int Prim(int s, int n) {
     std::fill(d, d + kN, kInf);
     d[s] = 0;
     int ans = 0;
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         int u = -1, min = kInf;
-        for (int j = 0; j < n; ++j)
-        {
-            if (!visit[j] && d[j] < min)
-            {
+        for (int j = 0; j < n; ++j) {
+            if (!visit[j] && d[j] < min) {
                 u = j;
                 min = d[j];
             }
@@ -926,11 +765,9 @@ int Prim(int s, int n)
         if (u == -1) return -1;
         visit[u] = true;
         ans += d[u];
-        for (Node node : G[u])
-        {
+        for (Node node : G[u]) {
             int v = node.v_;
-            if (!visit[v] && node.dis_ < d[v])
-            {
+            if (!visit[v] && node.dis_ < d[v]) {
                 d[v] = node.dis_;
             }
         }
@@ -946,18 +783,14 @@ constexpr int kInf = 0x3fff'ffff;
 int G[kN][kN], d[kN];
 bool visit[kN];
 
-int Prim(int s, int n)
-{
+int Prim(int s, int n) {
     std::fill(d, d + kN, kInf);
     d[s] = 0;
     int ans = 0;
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         int u = -1, min = kInf;
-        for (int j = 0; j < n; ++j)
-        {
-            if (!visit[j] && d[j] < min)
-            {
+        for (int j = 0; j < n; ++j) {
+            if (!visit[j] && d[j] < min) {
                 u = j;
                 min = d[j];
             }
@@ -965,10 +798,8 @@ int Prim(int s, int n)
         if (u == -1) return -1;
         visit[u] = true;
         ans += d[u];
-        for (int v = 0; v < n; ++v)
-        {
-            if (!visit[v] && G[u][v] != kInf && G[u][v] < d[v])
-            {
+        for (int v = 0; v < n; ++v) {
+            if (!visit[v] && G[u][v] != kInf && G[u][v] < d[v]) {
                 d[v] = G[u][v];
             }
         }
@@ -976,13 +807,11 @@ int Prim(int s, int n)
     return ans;
 }
 
-void Entry()
-{
+void Entry() {
     int n, m, u, v, w;
     scanf("%d%d", &n, &m);
     std::fill(G[0], G[0] + kN * kN, kInf);
-    for (int i = 0; i < m; ++i)
-    {
+    for (int i = 0; i < m; ++i) {
         scanf("%d%d%d", &u, &v, &w);
         G[u][v] = G[v][u] = w;
     }
@@ -996,27 +825,22 @@ constexpr int kE = 1005;
 constexpr int kN = 1005;
 constexpr int kInf = 0x3fff'ffff;
 
-struct Edge
-{
+struct Edge {
     int u_, v_;
     int weight_;
 };
-auto cmp = [](Edge a, Edge b)
-{ return a.weight_ < b.weight_; };
+auto cmp = [](Edge a, Edge b) { return a.weight_ < b.weight_; };
 Edge edges[kE];
 
 //union-find
 int father[kN];
 
-int Find(int x)
-{
+int Find(int x) {
     int a = x;
-    while (x != father[x])
-    {
+    while (x != father[x]) {
         x = father[x];
     }
-    while (a != father[a])
-    {
+    while (a != father[a]) {
         int z = a;
         a = father[a];
         father[z] = x;
@@ -1024,39 +848,32 @@ int Find(int x)
     return x;
 }
 
-int Kruskal(int n, int m)
-{
+int Kruskal(int n, int m) {
     int sum_e_w = 0, n_edge = 0;
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         father[i] = i;
     }
     std::sort(edges, edges + m, cmp);
-    for (int i = 0; i < m; ++i)
-    {
+    for (int i = 0; i < m; ++i) {
         int fu = Find(edges[i].u_);
         int fv = Find(edges[i].v_);
-        if (fu != fv)
-        {
+        if (fu != fv) {
             father[fu] = fv;
             sum_e_w += edges[i].weight_;
             ++n_edge;
             if (n_edge == n - 1) break;
         }
     }
-    if (n_edge != n - 1)
-    {
+    if (n_edge != n - 1) {
         return -1;
     }
     return sum_e_w;
 }
 
-void Entry()
-{
+void Entry() {
     int n, m;
     scanf("%d%d", &n, &m);
-    for (int i = 0; i < m; ++i)
-    {
+    for (int i = 0; i < m; ++i) {
         scanf("%d%d%d", &edges[i].u_, &edges[i].v_, &edges[i].weight_);
     }
     int s = Kruskal(n, m);
@@ -1069,27 +886,21 @@ constexpr int kN = 1005;
 std::vector<int> G[kN];
 int in_degree[kN], n, m;
 
-bool TopologicalSort()
-{
+bool TopologicalSort() {
     int num = 0;
     std::queue<int> Q;
-    for (int i = 0; i < n; ++i)
-    {
-        if (in_degree[i] == 0)
-        {
+    for (int i = 0; i < n; ++i) {
+        if (in_degree[i] == 0) {
             Q.push(i);
         }
     }
-    while (!Q.empty())
-    {
+    while (!Q.empty()) {
         int u = Q.front();
         printf("%d", u);
         Q.pop();
-        for (int v : G[u])
-        {
+        for (int v : G[u]) {
             --in_degree[v];
-            if (in_degree[v] == 0)
-            {
+            if (in_degree[v] == 0) {
                 Q.push(v);
             }
         }
@@ -1106,23 +917,20 @@ constexpr int kL = 1005;
 
 int dp[kL];
 
-int F(int n)
-{
+int F(int n) {
     if (n == 0 || n == 1) return 1;
-    if (dp[n] != -1) return dp[n];
-    else
-    {
+    if (dp[n] != -1)
+        return dp[n];
+    else {
         dp[n] = F(n - 1) + F(n - 2);
         return dp[n];
     }
 }
 
-void TestingFibonacci()
-{
+void TestingFibonacci() {
     std::memset(dp, -1, sizeof(dp));
     int cnt = 0;
-    for (int i = 0; i < 65; ++i)
-    {
+    for (int i = 0; i < 65; ++i) {
         printf("%d", F(i));
         if (i < 64) printf(" ");
         if (++cnt % 10 == 0) printf("\n");
@@ -1135,25 +943,19 @@ constexpr int kN = 1005;
 
 int tower[kN][kN], dp[kN][kN];
 
-void Entry()
-{
+void Entry() {
     int n;
     scanf("%d", &n);
-    for (int i = 1; i <= n; ++i)
-    {
-        for (int j = 1; j <= i; ++j)
-        {
+    for (int i = 1; i <= n; ++i) {
+        for (int j = 1; j <= i; ++j) {
             scanf("%d", &tower[i][j]);
         }
     }
-    for (int j = 1; j <= n; ++j)
-    {
+    for (int j = 1; j <= n; ++j) {
         dp[n][j] = tower[n][j];
     }
-    for (int i = n - 1; i >= 1; --i)
-    {
-        for (int j = 1; j <= i; ++j)
-        {
+    for (int i = n - 1; i >= 1; --i) {
+        for (int j = 1; j <= i; ++j) {
             dp[i][j] = std::max(dp[i + 1][j], dp[i + 1][j + 1]) + tower[i][j];
         }
     }
@@ -1171,24 +973,19 @@ constexpr int kN = 1005;
 
 int A[kN], dp[kN];
 
-void Entry()
-{
+void Entry() {
     int n;
     scanf("%d", &n);
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         scanf("%d", &A[i]);
     }
     dp[0] = A[0];
-    for (int i = 1; i < n; ++i)
-    {
+    for (int i = 1; i < n; ++i) {
         dp[i] = std::max(dp[i - 1] + A[i], A[i]);
     }
     int k = 0;
-    for (int i = 1; i < n; ++i)
-    {
-        if (dp[i] > dp[k])
-        {
+    for (int i = 1; i < n; ++i) {
+        if (dp[i] > dp[k]) {
             k = i;
         }
     }
@@ -1205,22 +1002,17 @@ constexpr int kN = 105;
 
 int A[kN], dp[kN];
 
-void Entry()
-{
+void Entry() {
     int n;
     scanf("%d", &n);
-    for (int i = 1; i <= n; ++i)
-    {
+    for (int i = 1; i <= n; ++i) {
         scanf("%d", &A[i]);
     }
     int max_len = -1;
-    for (int i = 1; i <= n; ++i)
-    {
+    for (int i = 1; i <= n; ++i) {
         dp[i] = 1;
-        for (int j = 1; j < i; ++j)
-        {
-            if (A[i] >= A[j] && dp[j] + 1 > dp[i])
-            {
+        for (int j = 1; j < i; ++j) {
+            if (A[i] >= A[j] && dp[j] + 1 > dp[i]) {
                 dp[i] = dp[j] + 1;
             }
         }
@@ -1240,31 +1032,23 @@ constexpr int kN = 105;
 char A[kN], B[kN];
 int dp[kN][kN];
 
-void Entry()
-{
+void Entry() {
     scanf("%s%s", A + 1, B + 1);
     int len_a = strlen(A + 1);
     int len_b = strlen(B + 1);
-//    boundary
-    for (int i = 0; i <= len_a; ++i)
-    {
+    //    boundary
+    for (int i = 0; i <= len_a; ++i) {
         dp[i][0] = 0;
     }
-    for (int j = 0; j <= len_b; ++j)
-    {
+    for (int j = 0; j <= len_b; ++j) {
         dp[0][j] = 0;
     }
-//    state transition equation
-    for (int i = 1; i <= len_a; ++i)
-    {
-        for (int j = 1; j <= len_b; ++j)
-        {
-            if (A[i] == B[j])
-            {
+    //    state transition equation
+    for (int i = 1; i <= len_a; ++i) {
+        for (int j = 1; j <= len_b; ++j) {
+            if (A[i] == B[j]) {
                 dp[i][j] = dp[i - 1][j - 1] + 1;
-            }
-            else
-            {
+            } else {
                 dp[i][j] = std::max(dp[i - 1][j], dp[i][j - 1]);
             }
         }
@@ -1281,31 +1065,24 @@ constexpr int kN = 1005;
 
 char s[kN], dp[kN][kN];
 
-void Entry()
-{
+void Entry() {
     scanf("%s", s);
     int len = strlen(s), ans = 1;
-//    boundary
-    for (int i = 0; i < len; ++i)
-    {
+    //    boundary
+    for (int i = 0; i < len; ++i) {
         dp[i][i] = 1;
-        if (i < len - 1)
-        {
-            if (s[i] == s[i + 1])
-            {
+        if (i < len - 1) {
+            if (s[i] == s[i + 1]) {
                 dp[i][i + 1] = 1;
                 ans = 2;
             }
         }
     }
-//    State transition equation
-    for (int sub_l = 0; sub_l <= len; ++sub_l)
-    {
-        for (int i = 0; i + sub_l - 1 < len; ++i)
-        {
+    //    State transition equation
+    for (int sub_l = 0; sub_l <= len; ++sub_l) {
+        for (int i = 0; i + sub_l - 1 < len; ++i) {
             int j = i + sub_l - 1;
-            if (s[i] == s[j] && dp[i + 1][j - 1] == 1)
-            {
+            if (s[i] == s[j] && dp[i + 1][j - 1] == 1) {
                 dp[i][j] = 1;
                 ans = sub_l;
             }
@@ -1327,29 +1104,22 @@ int G[kN][kN], choice[kN], n;
 int dp[kN];
 bool visit[kN];
 
-int LongestOfPath_v1(int i)
-{
+int LongestOfPath_v1(int i) {
     if (dp[i]) return dp[i];
-    for (int j = 0; j < n; ++j)
-    {
-        if (G[i][j] != kInf)
-        {
+    for (int j = 0; j < n; ++j) {
+        if (G[i][j] != kInf) {
             dp[i] = std::max(dp[i], LongestOfPath_v1(j) + G[i][j]);
         }
     }
     return dp[i];
 }
 
-int LongestOfPath_v2(int i)
-{
+int LongestOfPath_v2(int i) {
     if (dp[i]) return dp[i];
-    for (int j = 0; j < n; ++j)
-    {
-        if (G[i][j] != kInf)
-        {
+    for (int j = 0; j < n; ++j) {
+        if (G[i][j] != kInf) {
             int tmp = LongestOfPath_v2(j) + G[i][j];
-            if (tmp > dp[i])
-            {
+            if (tmp > dp[i]) {
                 dp[i] = tmp;
                 choice[i] = j;
             }
@@ -1362,24 +1132,19 @@ int LongestOfPath_v2(int i)
  * Before calling'PrintPath', you need to get the largest dp[i],
  * and then pass in i as the starting point of the path.
  */
-void PrintPath(int i)
-{
+void PrintPath(int i) {
     printf("%d", i);
-    while (choice[i] != -1)
-    {
+    while (choice[i] != -1) {
         i = choice[i];
         printf("->%d", i);
     }
 }
 
-int LongestOfPath_v3(int i)
-{
+int LongestOfPath_v3(int i) {
     if (visit[i]) return dp[i];
     visit[i] = true;
-    for (int j = 0; j < n; ++j)
-    {
-        if (G[i][j] != kInf)
-        {
+    for (int j = 0; j < n; ++j) {
+        if (G[i][j] != kInf) {
             dp[i] = std::max(dp[i], LongestOfPath_v3(j) + G[i][j]);
         }
     }
@@ -1401,34 +1166,26 @@ constexpr int kV = 1005;
 
 int w[kN], c[kN], dp[kN];
 
-void Entry()
-{
+void Entry() {
     int n, V;
     scanf("%d%d", &n, &V);
-    for (int i = 1; i <= n; ++i)
-    {
+    for (int i = 1; i <= n; ++i) {
         scanf("%d", &w[i]);
     }
-    for (int i = 1; i <= n; ++i)
-    {
+    for (int i = 1; i <= n; ++i) {
         scanf("%d", &c[i]);
     }
-    for (int v = 0; v <= V; ++v)
-    {
+    for (int v = 0; v <= V; ++v) {
         dp[v] = 0;
     }
-    for (int i = 1; i <= n; ++i)
-    {
-        for (int v = V; v >= w[i]; --v)
-        {
+    for (int i = 1; i <= n; ++i) {
+        for (int v = V; v >= w[i]; --v) {
             dp[v] = std::max(dp[v], dp[v - w[i]] + c[i]);
         }
     }
     int max = 0;
-    for (int v = 0; v <= V; ++v)
-    {
-        if (dp[v] > max)
-        {
+    for (int v = 0; v <= V; ++v) {
+        if (dp[v] > max) {
             max = dp[v];
         }
     }
@@ -1438,8 +1195,7 @@ void Entry()
 }
 }
 
-int main(int argc, char *argv[])
-{
+int main(int argc, char *argv[]) {
     pat_a1034::Entry();
     pat_a1076::Entry();
     shortest_path::pat_a1003::Entry();
@@ -1458,6 +1214,3 @@ int main(int argc, char *argv[])
     dynamic::bag_problem::bag_01::Entry();
     return 0;
 }
-
-
-

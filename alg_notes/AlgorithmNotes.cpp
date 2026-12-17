@@ -12,20 +12,17 @@
  * or or buf.max_size() is reached.
  * @return 0 that is read nothing or read '\n' and it is discarded. otherwise, it is ok.
  */
-int getLine(char *buf, int maxSize)
-{
+int getLine(char *buf, int maxSize) {
     int c, len = 0;
-    while ((c = getchar()) != EOF && len < maxSize)
-    {
+    while ((c = getchar()) != EOF && len < maxSize) {
         buf[len++] = c;
         if (c == '\n') break;
     }
     if (len == 0) return 0;
-    if (c != '\n' && c != EOF && len < maxSize)
-    {
+    if (c != '\n' && c != EOF && len < maxSize) {
         buf[len] = '\0';
-    }
-    else buf[--len] = '\0';
+    } else
+        buf[--len] = '\0';
     return len;
 }
 
@@ -34,55 +31,45 @@ namespace chapter_3_simulation {
 /*
  * 3.1 simple simulation
  */
-void callatzGuess(int n)
-{
+void callatzGuess(int n) {
     int cnt = 0;
-    while (n > 1)
-    {
+    while (n > 1) {
         n = n % 2 ? (3 * n + 1) / 2 : n / 2;
         ++cnt;
     }
     printf("%d\n", cnt);
 }
 
-void testingCallatzGuess()
-{
-    for (int i = 0; i < 1000; ++i)
-    {
+void testingCallatzGuess() {
+    for (int i = 0; i < 1000; ++i) {
         callatzGuess(i);
     }
 }
 
 namespace pat_b1032 {
 constexpr int MaxN = 100'000;
-struct School
-{
+struct School {
     int No_ = 0, score_ = 0;
 };
 
-bool operator<(const School &lhs, const School &rhs) noexcept
-{
+bool operator<(const School &lhs, const School &rhs) noexcept {
     return lhs.score_ > rhs.score_;
 }
 
 School List[MaxN];
 
-void entryTotalScore()
-{
+void entryTotalScore() {
     int n;
     scanf("%d", &n);
     int idx = 0, s = 0;
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         scanf("%d%d", &idx, &s);
         List[idx].No_ = idx;
         List[idx].score_ += s;
     }
     int k = 1, maxScore = 0;
-    for (int j = 1; j < n; ++j)
-    {
-        if (maxScore < List[j].score_)
-        {
+    for (int j = 1; j < n; ++j) {
+        if (maxScore < List[j].score_) {
             maxScore = List[j].score_;
             k = j;
         }
@@ -94,51 +81,39 @@ void entryTotalScore()
 namespace codeup_1934 {
 int num[205];
 
-void entryFindX()
-{
+void entryFindX() {
     int n, x;
-    while (scanf("%d", &n) != EOF)
-    {
-        for (int i = 0; i < n; ++i)
-        {
+    while (scanf("%d", &n) != EOF) {
+        for (int i = 0; i < n; ++i) {
             scanf("%d", &num[i]);
         }
         scanf("%d", &x);
         int j;
-        for (j = 0; j < n; ++j)
-        {
-            if (num[j] == x)
-            {
+        for (j = 0; j < n; ++j) {
+            if (num[j] == x) {
                 printf("%d\n", j);
                 break;
             }
         }
         if (j == n) printf("-1\n");
     }
-
 }
 }
 
 namespace pat_b1036 {
-void entryPrintSquare()
-{
+void entryPrintSquare() {
     int col;
     char c;
     scanf("%d %c", &col, &c);
     int row = col % 2 ? col / 2 + 1 : col / 2;
-    for (int i = 0; i < row; ++i)
-    {
-        for (int j = 0; j < col; ++j)
-        {
-            if (i == 0 || i == row - 1)
-            {
+    for (int i = 0; i < row; ++i) {
+        for (int j = 0; j < col; ++j) {
+            if (i == 0 || i == row - 1) {
                 printf("%c", c);
-            }
-            else if (j == 0 || j == col - 1)
-            {
+            } else if (j == 0 || j == col - 1) {
                 printf("%c", c);
-            }
-            else printf("%c", ' ');
+            } else
+                printf("%c", ' ');
         }
         printf("\n");
     }
@@ -149,33 +124,17 @@ void entryPrintSquare()
  * Date difference
  */
 namespace codeup_1928 {
-constexpr int Month[13][2] = {
-        {0,  0},
-        {31, 31},
-        {28, 29},
-        {31, 31},
-        {30, 30},
-        {31, 31},
-        {30, 30},
-        {31, 31},
-        {31, 31},
-        {30, 30},
-        {31, 31},
-        {30, 30},
-        {31, 31}
-};
+constexpr int Month[13][2] = {{0, 0},   {31, 31}, {28, 29}, {31, 31}, {30, 30}, {31, 31}, {30, 30},
+                              {31, 31}, {31, 31}, {30, 30}, {31, 31}, {30, 30}, {31, 31}};
 
-constexpr bool isLeapYear(int year) noexcept
-{
+constexpr bool isLeapYear(int year) noexcept {
     return (year % 4 == 0 && year % 100) || year % 400 == 0;
 }
 
-void entryCalculateDateDifference()
-{
+void entryCalculateDateDifference() {
     int t1, t2, y1, m1, d1, y2, m2, d2;
     scanf("%d%d", &t1, &t2);
-    if (t1 > t2)
-    {
+    if (t1 > t2) {
         std::swap(t1, t2);
     }
     y1 = t1 / 10000;
@@ -186,16 +145,13 @@ void entryCalculateDateDifference()
     d2 = t2 % 100;
 
     int cnt = 1;
-    while (y1 < y2 || m1 < m2 || d1 < d2)
-    {
+    while (y1 < y2 || m1 < m2 || d1 < d2) {
         ++d1;
-        if (d1 == Month[m1][isLeapYear(y1)] + 1)
-        {
+        if (d1 == Month[m1][isLeapYear(y1)] + 1) {
             ++m1;
             d1 = 1;
         }
-        if (m1 == 13)
-        {
+        if (m1 == 13) {
             ++y1;
             m1 = 1;
         }
@@ -209,16 +165,13 @@ void entryCalculateDateDifference()
 namespace _3_5BaseConversation {
 int z[40];
 
-void transTo(int base, int x)
-{
+void transTo(int base, int x) {
     int idx = 0;
-    do
-    {
+    do {
         z[idx++] = x % base;
         x /= base;
     } while (x);
-    for (int i = idx - 1; i > -1; --i)
-    {
+    for (int i = idx - 1; i > -1; --i) {
         printf("%d ", z[i]);
     }
     printf("\n");
@@ -229,15 +182,12 @@ namespace codeup_5901 {
 constexpr int N = 256;
 char Str[N];
 
-void entryIsPalindrome()
-{
+void entryIsPalindrome() {
     scanf("%s", Str);
     int len = strlen(Str);
     int i, j;
-    for (i = 0, j = len - 1; i < j; ++i, --j)
-    {
-        if (Str[i] != Str[j])
-        {
+    for (i = 0, j = len - 1; i < j; ++i, --j) {
+        if (Str[i] != Str[j]) {
             printf("NO\n");
             break;
         }
@@ -247,8 +197,7 @@ void entryIsPalindrome()
 }
 }
 
-void TestingChapter_3()
-{
+void TestingChapter_3() {
     using namespace chapter_3_simulation;
     testingCallatzGuess();
     pat_b1032::entryTotalScore();
@@ -263,30 +212,24 @@ namespace chapter_4_alg_preliminary {
 /*
  * sorting array A[lo, hi)
  */
-template<typename T>
-void selectSort(T *A, int lo, int hi)
-{
+template <typename T> void selectSort(T *A, int lo, int hi) {
     T min;
-    while (++lo < hi)
-    {
+    while (++lo < hi) {
         min = A[lo - 1];
-        for (int i = lo; i < hi; ++i)
-        {
+        for (int i = lo; i < hi; ++i) {
             if (A[i] < min) min = A[i];
         }
         std::swap(A[lo - 1], min);
     }
 }
 
-template<typename T>
-bool isSorted(T *A, int lo, int hi) noexcept
-{
-    while (++lo < hi && A[lo - 1] <= A[lo]);
+template <typename T> bool isSorted(T *A, int lo, int hi) noexcept {
+    while (++lo < hi && A[lo - 1] <= A[lo])
+        ;
     return lo == hi;
 }
 
-void testingSelectSort()
-{
+void testingSelectSort() {
     int A[] = {9, 8, 7, 6, 5, 4, 3, 2, 1, 0};
     int A2[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
     selectSort(A, 0, 10);
@@ -295,25 +238,19 @@ void testingSelectSort()
     printf("A1 is sorted = %d\n", isSorted(A2, 0, 10));
 }
 
-template<typename T>
-void insertSort(T *A, int lo, int hi)
-{
+template <typename T> void insertSort(T *A, int lo, int hi) {
     T k;
     int j;
-    for (int i = lo + 1; i < hi; ++i)
-    {
+    for (int i = lo + 1; i < hi; ++i) {
         k = A[i];
-        for (j = i - 1; j >= lo && k < A[j]; --j)
-        {
+        for (j = i - 1; j >= lo && k < A[j]; --j) {
             A[j + 1] = A[j];
         }
         A[j + 1] = k;
     }
-
 }
 
-void testingInsertSort()
-{
+void testingInsertSort() {
     int A[] = {9, 8, 7, 6, 5, 4, 3, 2, 1, 0};
     int A2[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
     insertSort(A, 0, 10);
@@ -322,18 +259,13 @@ void testingInsertSort()
     printf("A1 is sorted = %d\n", isSorted(A2, 0, 10));
 }
 
-template<typename T>
-void bubbleSort(T *A, int lo, int hi)
-{
+template <typename T> void bubbleSort(T *A, int lo, int hi) {
     bool flag = true;
-    for (; lo < hi && flag; --hi)
-    {
+    for (; lo < hi && flag; --hi) {
         int i = lo;
         flag = false;
-        while (++i < hi)
-        {
-            if (A[i] < A[i - 1])
-            {
+        while (++i < hi) {
+            if (A[i] < A[i - 1]) {
                 std::swap(A[i], A[i - 1]);
                 flag = true;
             }
@@ -341,8 +273,7 @@ void bubbleSort(T *A, int lo, int hi)
     }
 }
 
-void testingBubbleSort()
-{
+void testingBubbleSort() {
     int A[] = {9, 8, 7, 6, 5, 4, 3, 2, 1, 0};
     int A2[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
     bubbleSort(A, 0, 10);
@@ -354,44 +285,39 @@ void testingBubbleSort()
  * PAT Ranking
  */
 namespace pat_a1025 {
-struct Student
-{
+struct Student {
     char id_[15];
     int testNo_, score_, localRank_;
 };
 
-bool operator<(const Student &lhs, const Student &rhs) noexcept
-{
-    if (lhs.score_ != rhs.score_) return lhs.score_ > rhs.score_;
-    else return strcmp(lhs.id_, rhs.id_) < 0;
+bool operator<(const Student &lhs, const Student &rhs) noexcept {
+    if (lhs.score_ != rhs.score_)
+        return lhs.score_ > rhs.score_;
+    else
+        return strcmp(lhs.id_, rhs.id_) < 0;
 }
 
 constexpr int MaxN = 100 * 300 + 5;
 
 Student List[MaxN];
 
-void entryPATRanking()
-{
+void entryPATRanking() {
     int n, preK = 0, k, idx = 0;
     scanf("%d", &n);
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         scanf("%d", &k);
-        for (int j = 0; j < k; ++j)
-        {
+        for (int j = 0; j < k; ++j) {
             scanf("%s%d", List[idx].id_, &List[idx].score_);
             List[idx].testNo_ = i + 1;
             ++idx;
         }
         std::sort(List + i * preK, List + idx);
         List[i * preK].localRank_ = 1;
-        for (int r = 1; r < k; ++r)
-        {
-            if (List[i * preK + r].score_ == List[i * preK + r - 1].score_)
-            {
+        for (int r = 1; r < k; ++r) {
+            if (List[i * preK + r].score_ == List[i * preK + r - 1].score_) {
                 List[i * preK + r].localRank_ = List[i * preK + r - 1].localRank_;
-            }
-            else List[i * preK + r].localRank_ = r + 1;
+            } else
+                List[i * preK + r].localRank_ = r + 1;
         }
         preK = k;
     }
@@ -399,10 +325,8 @@ void entryPATRanking()
     std::sort(List, List + idx);
     printf("%d\n", idx);
     int r = 1;
-    for (int i = 0; i < idx; ++i)
-    {
-        if (i > 0 && List[i].score_ != List[i - 1].score_)
-        {
+    for (int i = 0; i < idx; ++i) {
+        if (i > 0 && List[i].score_ != List[i - 1].score_) {
             r = i + 1;
         }
         printf("%s %d %d %d\n", List[i].id_, r, List[i].testNo_, List[i].localRank_);
@@ -414,24 +338,20 @@ namespace _4_2Hash {
 constexpr int MaxN = 100'000 + 5;
 bool hashTable[MaxN];
 
-void entryContainsAOfB()
-{
+void entryContainsAOfB() {
     int n, m, x;
     scanf("%d", &n);
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         scanf("%d", &x);
         hashTable[x] = true;
     }
     scanf("%d", &m);
-    for (int j = 0; j < m; ++j)
-    {
+    for (int j = 0; j < m; ++j) {
         scanf("%d", &x);
-        if (hashTable[x])
-        {
+        if (hashTable[x]) {
             printf("YES\n");
-        }
-        else printf("NO\n");
+        } else
+            printf("NO\n");
     }
 }
 
@@ -440,30 +360,25 @@ constexpr int MaxN = 26 * 26 * 26 + 10;
 
 int hashTable[MaxN];
 
-int hashFunc(char S[], int len)
-{
+int hashFunc(char S[], int len) {
     int id = 0;
-    for (int i = 0; i < len; ++i)
-    {
+    for (int i = 0; i < len; ++i) {
         id = id * 26 + (S[i] - 'A');
     }
     return id;
 }
 
-void entryStringHash()
-{
+void entryStringHash() {
     int n, m;
     char str[5];
     scanf("%d", &n);
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         scanf("%s", str);
         int id = hashFunc(str, strlen(str));
         ++hashTable[id];
     }
     scanf("%d", &m);
-    for (int j = 0; j < m; ++j)
-    {
+    for (int j = 0; j < m; ++j) {
         scanf("%s", str);
         int id = hashFunc(str, strlen(str));
         printf("%d\n", hashTable[id]);
@@ -472,16 +387,13 @@ void entryStringHash()
 }
 }
 
-
 namespace _4_3DivideConquer {
-int factorial(int n)
-{
+int factorial(int n) {
     if (n == 0) return 1;
     return factorial(n - 1) * n;
 }
 
-int fibonacci(int n)
-{
+int fibonacci(int n) {
     if (n == 0 || n == 1) return 1;
     return fibonacci(n - 1) * fibonacci(n - 2);
 }
@@ -492,22 +404,17 @@ int n;
 bool hashTable[MaxN] = {false};
 int P[MaxN];
 
-void generateFullPermutation(int index)
-{
-    if (index == n + 1)
-    {
-        for (int i = 1; i <= n; ++i)
-        {
+void generateFullPermutation(int index) {
+    if (index == n + 1) {
+        for (int i = 1; i <= n; ++i) {
             printf("%d ", P[i]);
         }
         printf("\n");
         return;
     }
 
-    for (int x = 1; x <= n; ++x)
-    {
-        if (!hashTable[x])
-        {
+    for (int x = 1; x <= n; ++x) {
+        if (!hashTable[x]) {
             P[index] = x;
             hashTable[x] = true;
             generateFullPermutation(index + 1);
@@ -516,8 +423,7 @@ void generateFullPermutation(int index)
     }
 }
 
-void testingFullPermutation()
-{
+void testingFullPermutation() {
     n = 3;
     generateFullPermutation(1);
 }
@@ -529,34 +435,26 @@ int n, count;
 bool hashTable[MaxN] = {false};
 int P[MaxN];
 
-void generateP(int index)
-{
-    if (index == n + 1)
-    {
+void generateP(int index) {
+    if (index == n + 1) {
         ++count;
-        for (int i = 1; i <= n; ++i)
-        {
+        for (int i = 1; i <= n; ++i) {
             printf("%d ", P[i]);
         }
         printf("\n");
         return;
     }
 
-    for (int x = 1; x <= n; ++x)
-    {
-        if (!hashTable[x])
-        {
+    for (int x = 1; x <= n; ++x) {
+        if (!hashTable[x]) {
             bool flag = true;
-            for (int pre = 1; pre < index; ++pre)
-            {
-                if (std::abs(index - pre) == std::abs(x - P[pre]))
-                {
+            for (int pre = 1; pre < index; ++pre) {
+                if (std::abs(index - pre) == std::abs(x - P[pre])) {
                     flag = false;
                     break;
                 }
             }
-            if (flag)
-            {
+            if (flag) {
                 P[index] = x;
                 hashTable[x] = true;
                 generateP(index + 1);
@@ -564,11 +462,9 @@ void generateP(int index)
             }
         }
     }
-
 }
 
-void testingNQueen()
-{
+void testingNQueen() {
     n = 8;
     generateP(1);
     printf("the number of legal queen is: %d\n", count);
@@ -578,44 +474,35 @@ void testingNQueen()
 
 namespace _4_4GreedyAlg {
 constexpr int MaxN = 1'005;
-struct MoonCake
-{
+struct MoonCake {
     double store_ = 0, totalSell_ = 0, price_ = 0;
 };
 
-bool operator<(const MoonCake &lhs, const MoonCake &rhs) noexcept
-{
+bool operator<(const MoonCake &lhs, const MoonCake &rhs) noexcept {
     return lhs.price_ > rhs.price_;
 }
 
 MoonCake List[MaxN];
 
-void entryCalculateMaxProfit()
-{
+void entryCalculateMaxProfit() {
     int n;
     double D;
     scanf("%d%lf", &n, &D);
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         scanf("%lf", &List[i].store_);
     }
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         scanf("%lf", &List[i].totalSell_);
         List[i].price_ = List[i].totalSell_ / List[i].store_;
     }
 
     std::sort(List, List + n);
     double r = 0;
-    for (int j = 0; j < n; ++j)
-    {
-        if (List[j].store_ <= D)
-        {
+    for (int j = 0; j < n; ++j) {
+        if (List[j].store_ <= D) {
             D -= List[j].store_;
             r += List[j].totalSell_;
-        }
-        else
-        {
+        } else {
             r += List[j].price_ * D;
             break;
         }
@@ -627,26 +514,20 @@ void entryCalculateMaxProfit()
 namespace pat_b1023 {
 int count[10];
 
-void entryMinNum()
-{
-    for (int i = 0; i < 10; ++i)
-    {
+void entryMinNum() {
+    for (int i = 0; i < 10; ++i) {
         scanf("%d", &count[i]);
     }
 
-    for (int j = 1; j < 10; ++j)
-    {
-        if (count[j])
-        {
+    for (int j = 1; j < 10; ++j) {
+        if (count[j]) {
             printf("%d", j);
             break;
         }
     }
 
-    for (int k = 0; k < 10; ++k)
-    {
-        for (int i = 0; i < count[k]; ++i)
-        {
+    for (int k = 0; k < 10; ++k) {
+        for (int i = 0; i < count[k]; ++i) {
             printf("%d", k);
         }
     }
@@ -656,34 +537,30 @@ void entryMinNum()
 
 namespace inteval {
 constexpr int MaxN = 105;
-struct Inteval
-{
+struct Inteval {
     int x_, y_;
 };
 
-bool operator<(const Inteval &lhs, const Inteval &rhs) noexcept
-{
-    if (lhs.x_ != rhs.x_) return lhs.x_ > rhs.y_;
-    else return lhs.y_ < rhs.y_;
+bool operator<(const Inteval &lhs, const Inteval &rhs) noexcept {
+    if (lhs.x_ != rhs.x_)
+        return lhs.x_ > rhs.y_;
+    else
+        return lhs.y_ < rhs.y_;
 }
 
 Inteval List[MaxN];
 
-void entryTheNumberOfDisjointIntevals()
-{
+void entryTheNumberOfDisjointIntevals() {
     int n;
     scanf("%d", &n);
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         scanf("%d%d", &List[i].x_, &List[i].y_);
     }
 
     std::sort(List, List + n);
     int ans = 1, lastX = List[0].x_;
-    for (int j = 1; j < n; ++j)
-    {
-        if (List[j].y_ <= lastX)
-        {
+    for (int j = 1; j < n; ++j) {
+        if (List[j].y_ <= lastX) {
             lastX = List[j].x_;
             ++ans;
         }
@@ -699,35 +576,32 @@ namespace _4_5Binary {
  * binary search A[left, right]
  *
  */
-int binarySearch(int A[], int left, int right, int x)
-{
+int binarySearch(int A[], int left, int right, int x) {
     int mid;
-    while (left <= right)
-    {
+    while (left <= right) {
         mid = (right - left) / 2 + left;
-        if (x < A[mid]) right = mid - 1;
-        else if (A[mid] < x) left = mid + 1;
-        else return mid;
+        if (x < A[mid])
+            right = mid - 1;
+        else if (A[mid] < x)
+            left = mid + 1;
+        else
+            return mid;
     }
     return -1;
 }
 
-void testingBinarySearch()
-{
+void testingBinarySearch() {
     int A[] = {1, 3, 4, 6, 7, 8, 10, 11, 12, 15};
-    auto x = binarySearch(A, 0, 9, 6),
-            y = binarySearch(A, 0, 9, 9);
+    auto x = binarySearch(A, 0, 9, 6), y = binarySearch(A, 0, 9, 9);
     printf("%d %d\n", x, y);
 }
 
 /*
  * returns the first pos that not less than x.
  */
-int lowerBound(int A[], int lo, int hi, int x)
-{
+int lowerBound(int A[], int lo, int hi, int x) {
     int mid;
-    while (lo < hi)
-    {
+    while (lo < hi) {
         mid = lo + (hi - lo) / 2;
         x <= A[mid] ? hi = mid : lo = mid + 1;
     }
@@ -737,62 +611,51 @@ int lowerBound(int A[], int lo, int hi, int x)
 /*
  * returns the first pos that greater than x.
  */
-int upperBound(int A[], int lo, int hi, int x)
-{
+int upperBound(int A[], int lo, int hi, int x) {
     int mid;
-    while (lo < hi)
-    {
+    while (lo < hi) {
         mid = lo + (hi - lo) / 2;
         x < A[mid] ? hi = mid : lo = mid + 1;
     }
     return lo;
 }
 
-constexpr double square(double x) noexcept
-{
+constexpr double square(double x) noexcept {
     return x * x;
 }
 
 constexpr double EPS = 1e-8;
 
-constexpr double sqrt(double x) noexcept
-{
+constexpr double sqrt(double x) noexcept {
     double left = 1, right = x, mid = 0;
-    while (EPS < right - left)
-    {
+    while (EPS < right - left) {
         mid = (left + right) / 2;
         x < square(mid) ? right = mid : left = mid;
     }
     return mid;
 }
 
-void testingSqrt()
-{
-    for (int i = 0; i < 100; ++i)
-    {
+void testingSqrt() {
+    for (int i = 0; i < 100; ++i) {
         auto r = sqrt(i);
         printf("%.8f\n", r);
     }
 }
 
-constexpr long binaryPow(long a, long b, long m) noexcept
-{
+constexpr long binaryPow(long a, long b, long m) noexcept {
     if (b == 0) return 1;
-    if (b & 1) return a * binaryPow(a, b - 1, m) % m;
-    else
-    {
+    if (b & 1)
+        return a * binaryPow(a, b - 1, m) % m;
+    else {
         auto mul = binaryPow(a, b >> 1, m);
         return mul * mul % m;
     }
 }
 
-constexpr long binaryPowNoRecursive(long a, long b, long m) noexcept
-{
+constexpr long binaryPowNoRecursive(long a, long b, long m) noexcept {
     long ans = 1;
-    while (b)
-    {
-        if (b & 1)
-        {
+    while (b) {
+        if (b & 1) {
             ans = ans * a % m;
         }
         a = a * a % m;
@@ -804,64 +667,62 @@ constexpr long binaryPowNoRecursive(long a, long b, long m) noexcept
 
 namespace _4_6TwoPointers {
 
-void resolveSumOfAAndB(int A[], int S, int len)
-{
+void resolveSumOfAAndB(int A[], int S, int len) {
     int i = 0, j = len - 1;
-    while (i < j)
-    {
-        if (A[i] + A[j] == S)
-        {
+    while (i < j) {
+        if (A[i] + A[j] == S) {
             printf("%d %d\n", i, j);
             ++i;
             --j;
-        }
-        else if (A[i] + A[j] < S) ++i;
-        else --j;
+        } else if (A[i] + A[j] < S)
+            ++i;
+        else
+            --j;
     }
 }
 
-void testingResolveSumOfAAndB()
-{
+void testingResolveSumOfAAndB() {
     int A[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
     resolveSumOfAAndB(A, 9, 9);
 }
 
-int merge(int A[], int B[], int C[], int n, int m)
-{
+int merge(int A[], int B[], int C[], int n, int m) {
     int i = 0, j = 0, k = 0;
-    while (i < n && j < m)
-    {
-        if (A[i] <= B[j]) C[k++] = A[i++];
-        else C[k++] = B[j++];
+    while (i < n && j < m) {
+        if (A[i] <= B[j])
+            C[k++] = A[i++];
+        else
+            C[k++] = B[j++];
     }
-    while (i < n) C[k++] = A[i++];
-    while (j < m) C[k++] = B[j++];
+    while (i < n)
+        C[k++] = A[i++];
+    while (j < m)
+        C[k++] = B[j++];
     return k;
 }
 
 constexpr int MaxN = 100;
 int Tmp[MaxN];
 
-void merge(int A[], int lo, int hi, int left, int right)
-{
+void merge(int A[], int lo, int hi, int left, int right) {
     int i = lo, j = left, k = 0;
-    while (i <= hi && j <= right)
-    {
-        if (A[i] <= A[j]) Tmp[k++] = A[i++];
-        else Tmp[k++] = A[j++];
+    while (i <= hi && j <= right) {
+        if (A[i] <= A[j])
+            Tmp[k++] = A[i++];
+        else
+            Tmp[k++] = A[j++];
     }
-    while (i <= hi) Tmp[k++] = A[i++];
-    while (j <= right) Tmp[k++] = A[j++];
-    for (int w = 0; w < k; ++w)
-    {
+    while (i <= hi)
+        Tmp[k++] = A[i++];
+    while (j <= right)
+        Tmp[k++] = A[j++];
+    for (int w = 0; w < k; ++w) {
         A[lo + w] = Tmp[w];
     }
 }
 
-void mergeSort(int A[], int left, int right)
-{
-    if (left < right)
-    {
+void mergeSort(int A[], int left, int right) {
+    if (left < right) {
         int mid = (left + right) / 2;
         mergeSort(A, left, mid);
         mergeSort(A, mid + 1, right);
@@ -869,32 +730,28 @@ void mergeSort(int A[], int left, int right)
     }
 }
 
-void mergeSortNotRecursive(int A[], int n)
-{
-    for (int step = 2; step / 2 < n; step *= 2)
-    {
-        for (int i = 0; i < n; i += step)
-        {
+void mergeSortNotRecursive(int A[], int n) {
+    for (int step = 2; step / 2 < n; step *= 2) {
+        for (int i = 0; i < n; i += step) {
             insertSort(A, i, std::min(i + step, n + 1));
         }
     }
 }
 
-void testingMergeSort()
-{
+void testingMergeSort() {
     int A[] = {9, 8, 7, 6, 5, 4, 3, 2, 1, 0};
     mergeSort(A, 0, 9);
     printArray(cout, A) << endl;
 }
 
-int partition(int A[], int low, int hi)
-{
+int partition(int A[], int low, int hi) {
     int pivot = A[low];
-    while (low < hi)
-    {
-        while (low < hi && pivot <= A[hi]) --hi;
+    while (low < hi) {
+        while (low < hi && pivot <= A[hi])
+            --hi;
         A[low] = A[hi];
-        while (low < hi && A[low] <= pivot) ++low;
+        while (low < hi && A[low] <= pivot)
+            ++low;
         A[hi] = A[low];
     }
     A[low] = pivot;
@@ -913,18 +770,15 @@ int partition(int A[], int low, int hi)
  * It is always the same on these occasions.
  */
 
-void quickSort(int A[], int left, int right)
-{
-    if (left < right)
-    {
+void quickSort(int A[], int left, int right) {
+    if (left < right) {
         auto index = partition(A, left, right);
         quickSort(A, left, index - 1);
         quickSort(A, index + 1, right);
     }
 }
 
-void testingQuickSort()
-{
+void testingQuickSort() {
     int A[] = {0, 1, 2, 3, 9, 8, 7, 6, 5, 4};
     quickSort(A, 0, 9);
     printArray(cout, A) << endl;
@@ -938,24 +792,20 @@ constexpr int MaxN = 100'005;
 char str[MaxN];
 int leftNumOfP[MaxN];
 
-void entryCountNumOfPAT()
-{
+void entryCountNumOfPAT() {
     scanf("%s", str);
     int len = strlen(str);
-    for (int i = 0; i < len; ++i)
-    {
+    for (int i = 0; i < len; ++i) {
         if (i) leftNumOfP[i] = leftNumOfP[i - 1];
-        if (str[i] == 'P')
-        {
+        if (str[i] == 'P') {
             ++leftNumOfP[i];
         }
     }
     int ans = 0, rightNumOfT = 0;
-    for (int j = len - 1; j >= 0; --j)
-    {
-        if (str[j] == 'T') ++rightNumOfT;
-        else if (str[j] == 'A')
-        {
+    for (int j = len - 1; j >= 0; --j) {
+        if (str[j] == 'T')
+            ++rightNumOfT;
+        else if (str[j] == 'A') {
             ans = (ans + leftNumOfP[j] * rightNumOfT) % MOD;
         }
     }
@@ -964,8 +814,7 @@ void entryCountNumOfPAT()
 }
 }
 
-void TestingChapter_4()
-{
+void TestingChapter_4() {
     using namespace chapter_4_alg_preliminary;
     testingSelectSort();
     testingInsertSort();
@@ -1007,32 +856,26 @@ namespace chapter_5_mathematics {
 namespace pat_a1069 {
 constexpr int N = 4;
 
-void toArray(int n, int num[])
-{
-    for (int i = 0; i < N; ++i)
-    {
+void toArray(int n, int num[]) {
+    for (int i = 0; i < N; ++i) {
         num[i] = n % 10;
         n /= 10;
     }
 }
 
-int toNum(int num[])
-{
+int toNum(int num[]) {
     int sum = 0;
-    for (int i = 0; i < N; ++i)
-    {
+    for (int i = 0; i < N; ++i) {
         sum = sum * 10 + num[i];
     }
     return sum;
 }
 
-void entryBlockHoleNum()
-{
+void entryBlockHoleNum() {
     int n;
     scanf("%d", &n);
     int aux[N + 1];
-    while (n != 0 && n != 6174)
-    {
+    while (n != 0 && n != 6174) {
         toArray(n, aux);
         std::sort(aux, aux + N, std::greater<int>());
         auto max = toNum(aux);
@@ -1044,16 +887,13 @@ void entryBlockHoleNum()
 }
 }
 
-constexpr int gcd(int a, int b) noexcept
-{
+constexpr int gcd(int a, int b) noexcept {
     return b ? gcd(b, a % b) : a;
 }
 
-constexpr int gcdNotRecursive(int a, int b) noexcept
-{
+constexpr int gcdNotRecursive(int a, int b) noexcept {
     int r = 0;
-    while (b)
-    {
+    while (b) {
         r = a % b;
         a = b;
         b = r;
@@ -1061,30 +901,24 @@ constexpr int gcdNotRecursive(int a, int b) noexcept
     return a;
 }
 
-void testingGcd()
-{
-    for (int i = 0, j = 100; i < j; ++i, --j)
-    {
+void testingGcd() {
+    for (int i = 0, j = 100; i < j; ++i, --j) {
         printf("gcd(%d, %d) = %d\n", i, j, gcdNotRecursive(i, j));
     }
 }
 
-constexpr bool isPrime(int n) noexcept
-{
+constexpr bool isPrime(int n) noexcept {
     if (n <= 1) return false;
     int sqr = std::sqrt(n);
-    for (int i = 2; i <= sqr; ++i)
-    {
+    for (int i = 2; i <= sqr; ++i) {
         if (n % i == 0) return false;
     }
     return true;
 }
 
-void testingIsPrime()
-{
+void testingIsPrime() {
     std::vector<int> vi;
-    for (int i = 0; i < 100'000'000; ++i)
-    {
+    for (int i = 0; i < 100'000'000; ++i) {
         if (isPrime(i)) vi.push_back(i);
     }
     cout << vi.size() << endl;
@@ -1096,15 +930,11 @@ bool p[MaxN] = {false};
 
 std::vector<int> primes;
 
-void findPrime()
-{
-    for (int i = 2; i < MaxN; ++i)
-    {
-        if (!p[i])
-        {
+void findPrime() {
+    for (int i = 2; i < MaxN; ++i) {
+        if (!p[i]) {
             primes.push_back(i);
-            for (int j = i * 2; j < MaxN; j += i)
-            {
+            for (int j = i * 2; j < MaxN; j += i) {
                 p[j] = true;
             }
         }
@@ -1114,8 +944,7 @@ void findPrime()
 }
 }
 
-void TestingChapter_5()
-{
+void TestingChapter_5() {
     using namespace chapter_5_mathematics;
     pat_a1069::entryBlockHoleNum();
     testingGcd();
@@ -1125,115 +954,81 @@ void TestingChapter_5()
 
 namespace chapter_7_data_structure {
 namespace Stack {
-template<typename T, unsigned L = 256>
-struct S
-{
+template <typename T, unsigned L = 256> struct S {
     T data_[L];
     int top_ = -1;
 };
 
-
-template<typename T>
-void clear(S<T> &s)
-{
+template <typename T> void clear(S<T> &s) {
     s.top_ = -1;
 }
 
-template<typename T>
-int size(const S<T> &s)
-{
+template <typename T> int size(const S<T> &s) {
     return s.top_ + 1;
 }
 
-template<typename T>
-bool empty(const S<T> &s)
-{
+template <typename T> bool empty(const S<T> &s) {
     return s.top_ == -1;
 }
 
-template<typename T>
-void push(S<T> &s, const T &x)
-{
+template <typename T> void push(S<T> &s, const T &x) {
     s.data_[++s.top_] = x;
 }
 
-template<typename T>
-void pop(S<T> &s)
-{
+template <typename T> void pop(S<T> &s) {
     --s.top_;
 }
 
-template<typename T>
-T top(S<T> &s)
-{
+template <typename T> T top(S<T> &s) {
     return s.data_[s.top_];
 }
 
-void testingStack()
-{
+void testingStack() {
     S<int> s;
-    for (int i = 0; i < 100; ++i)
-    {
+    for (int i = 0; i < 100; ++i) {
         push(s, i);
     }
     cout << size(s) << endl;
-    while (!empty(s))
-    {
+    while (!empty(s)) {
         pop(s);
     }
     cout << empty(s) << endl;
 }
 }
 
-
 namespace Queue {
-template<typename T, unsigned L = 128>
-struct Q
-{
+template <typename T, unsigned L = 128> struct Q {
     T data_[L];
     int front_ = -1, rear_ = -1;
 };
 
-template<typename T>
-void clear(Q<T> &q)
-{
+template <typename T> void clear(Q<T> &q) {
     q.front_ = q.rear_ = -1;
 }
 
-template<typename T>
-int size(const Q<T> &q)
-{
+template <typename T> int size(const Q<T> &q) {
     return q.rear_ - q.front_;
 }
 
-template<typename T>
-bool empty(const Q<T> &q)
-{
+template <typename T> bool empty(const Q<T> &q) {
     return q.front_ == q.rear_;
 }
 
-template<typename T>
-void enqueue(Q<T> &q, T x)
-{
+template <typename T> void enqueue(Q<T> &q, T x) {
     q.data_[++q.rear_] = x;
 }
 
-template<typename T>
-void dequeue(Q<T> &q)
-{
+template <typename T> void dequeue(Q<T> &q) {
     ++q.front_;
 }
 
-void testingQueue()
-{
+void testingQueue() {
     Q<int> q;
-    for (int i = 0; i < 100; ++i)
-    {
+    for (int i = 0; i < 100; ++i) {
         enqueue(q, i);
     }
     cout << size(q) << endl;
-    for (int j = 0; j < 50; ++j)
-    {
+    for (int j = 0; j < 50; ++j) {
         dequeue(q);
     }
     cout << empty(q) << endl;
@@ -1244,8 +1039,7 @@ namespace pat_1097 {
 constexpr int MaxN = 100'000;
 constexpr int MaxK = 10'005;
 
-struct Node
-{
+struct Node {
     int address_, key_, next_;
 };
 
@@ -1253,44 +1047,35 @@ Node nodeList[MaxN];
 Node dupList[MaxN];
 bool hashTable[MaxK];
 
-void entryDuplicationOnLinkedList()
-{
+void entryDuplicationOnLinkedList() {
     int h, n, address, key, next;
     scanf("%d%d", &h, &n);
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         scanf("%d%d%d", &address, &key, &next);
         nodeList[address].address_ = address;
         nodeList[address].key_ = key;
         nodeList[address].next_ = next;
     }
     auto p = h, preP = -1, dpIdx = 0;
-    while (p != -1)
-    {
+    while (p != -1) {
         key = nodeList[p].key_;
-        if (!hashTable[std::abs(key)])
-        {
+        if (!hashTable[std::abs(key)]) {
             hashTable[std::abs(key)] = true;
-        }
-        else
-        {
+        } else {
             dupList[dpIdx++] = nodeList[p];
             nodeList[preP].next_ = nodeList[p].next_;
-
         }
         preP = p;
         p = nodeList[p].next_;
     }
     p = h;
-    while (nodeList[p].next_ != -1)
-    {
+    while (nodeList[p].next_ != -1) {
         printf("%05d %d %05d\n", nodeList[p].address_, nodeList[p].key_, nodeList[p].next_);
         p = nodeList[p].next_;
     }
     printf("%05d %d %d\n", nodeList[p].address_, nodeList[p].key_, nodeList[p].next_);
     int j;
-    for (j = 0; j < dpIdx - 1; ++j)
-    {
+    for (j = 0; j < dpIdx - 1; ++j) {
         printf("%05d %d %05d\n", dupList[j].address_, dupList[j].key_, dupList[j + 1].address_);
     }
     if (j == dpIdx - 1) printf("%05d %d %d", dupList[j].address_, dupList[j].key_, -1);
@@ -1298,8 +1083,7 @@ void entryDuplicationOnLinkedList()
 }
 }
 
-void TestingChapter_7()
-{
+void TestingChapter_7() {
     using namespace chapter_7_data_structure;
     Stack::testingStack();
     Queue::testingQueue();
@@ -1322,12 +1106,9 @@ constexpr int MaxN = 30;
 int n, V, maxC;
 int W[MaxN], C[MaxN];
 
-void dfs(int index, int sumW, int sumC)
-{
-    if (index == n)
-    {
-        if (sumW <= V && maxC < sumC)
-        {
+void dfs(int index, int sumW, int sumC) {
+    if (index == n) {
+        if (sumW <= V && maxC < sumC) {
             maxC = sumC;
         }
         return;
@@ -1338,33 +1119,27 @@ void dfs(int index, int sumW, int sumC)
 
 int ans = 0;
 
-void dfsOptimization(int index, int sumW, int sumC)
-{
+void dfsOptimization(int index, int sumW, int sumC) {
     if (index == n) return;
     dfsOptimization(index + 1, sumW, sumC);
-    if (sumW + W[index] <= V)
-    {
-        if (sumC + C[index] > ans)
-        {
+    if (sumW + W[index] <= V) {
+        if (sumC + C[index] > ans) {
             ans = sumC + C[index];
         }
         dfsOptimization(index + 1, sumW + W[index], sumC + C[index]);
     }
 }
 
-void entryMaxProfit()
-{
+void entryMaxProfit() {
     scanf("%d%d", &n, &V);
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         scanf("%d", &W[i]);
     }
-    for (int j = 0; j < n; ++j)
-    {
+    for (int j = 0; j < n; ++j) {
         scanf("%d", &C[j]);
     }
-//    dfs(0, 0, 0);
-//    printf("%d\n", maxC);
+    //    dfs(0, 0, 0);
+    //    printf("%d\n", maxC);
     dfsOptimization(0, 0, 0);
     printf("%d\n", ans);
 }
@@ -1375,34 +1150,29 @@ constexpr int MaxN = 100;
 int n, k, x, maxSumSqu = -1, A[MaxN];
 std::vector<int> tmp, ans;
 
-void dfs(int index, int nowK, int sum, int sumSqu)
-{
-    if (nowK == k && sum == x)
-    {
-        if (sumSqu > maxSumSqu)
-        {
+void dfs(int index, int nowK, int sum, int sumSqu) {
+    if (nowK == k && sum == x) {
+        if (sumSqu > maxSumSqu) {
             maxSumSqu = sumSqu;
             ans = tmp;
         }
         return;
     }
     if (index == n || nowK > k || sum > x) return;
-//    select index No.
+    //    select index No.
     tmp.push_back(A[index]);
     dfs(index + 1, nowK + 1, sum + A[index], sumSqu + A[index] * A[index]);
     tmp.pop_back();
-//    not select index No.
+    //    not select index No.
     dfs(index + 1, nowK, sum, sumSqu);
 }
 }
 }
 
-
 namespace BFS {
 namespace bfs_1 {
 constexpr int MaxN = 120;
-struct Node
-{
+struct Node {
     int x_, y_;
 };
 int matrix[MaxN][MaxN];
@@ -1410,27 +1180,22 @@ bool inq[MaxN][MaxN];
 constexpr int X[4] = {0, 0, 1, -1};
 constexpr int Y[4] = {1, -1, 0, 0};
 
-constexpr bool judge(int x, int y, int m, int n)
-{
+constexpr bool judge(int x, int y, int m, int n) {
     if (x >= n || x < 0 || y >= m || y < 0) return false;
     return !(matrix[x][y] == 0 || inq[x][y]);
 }
 
-void bfs(int x, int y, int m, int n)
-{
+void bfs(int x, int y, int m, int n) {
     std::queue<Node> Q;
     Q.push({x, y});
     inq[x][y] = true;
-    while (!Q.empty())
-    {
+    while (!Q.empty()) {
         auto h = Q.front();
         Q.pop();
-        for (int i = 0; i < 4; ++i)
-        {
+        for (int i = 0; i < 4; ++i) {
             auto newX = h.x_ + X[i];
             auto newY = h.y_ + Y[i];
-            if (judge(newX, newY, m, n))
-            {
+            if (judge(newX, newY, m, n)) {
                 Q.push({newX, newY});
                 inq[newX][newY] = true;
             }
@@ -1438,24 +1203,18 @@ void bfs(int x, int y, int m, int n)
     }
 }
 
-void entryZeroOneOfMatrix()
-{
+void entryZeroOneOfMatrix() {
     int m, n;
     scanf("%d%d", &m, &n);
-    for (int i = 0; i < m; ++i)
-    {
-        for (int j = 0; j < n; ++j)
-        {
+    for (int i = 0; i < m; ++i) {
+        for (int j = 0; j < n; ++j) {
             scanf("%d", &matrix[m][n]);
         }
     }
     int ans = 0;
-    for (int i = 0; i < m; ++i)
-    {
-        for (int j = 0; j < n; ++j)
-        {
-            if (matrix[i][j] == 1 && !inq[i][j])
-            {
+    for (int i = 0; i < m; ++i) {
+        for (int j = 0; j < n; ++j) {
+            if (matrix[i][j] == 1 && !inq[i][j]) {
                 ++ans;
                 bfs(i, j, m, n);
             }
@@ -1470,8 +1229,7 @@ constexpr int MaxN = 100;
 constexpr int X[4] = {0, 0, 1, -1};
 constexpr int Y[4] = {1, -1, 0, 0};
 
-struct Node
-{
+struct Node {
     int x_, y_, step_;
 };
 
@@ -1480,31 +1238,25 @@ int row, col;
 char mazeMatrix[MaxN][MaxN];
 bool inq[MaxN][MaxN];
 
-bool judge(int x, int y) noexcept
-{
+bool judge(int x, int y) noexcept {
     if (x >= row || x < 0 || y >= col || y < 0) return false;
     if (mazeMatrix[x][y] == '*') return false;
     return !inq[x][y];
 }
 
-int bfs()
-{
+int bfs() {
     std::queue<Node> Q;
     Q.push(S);
-    while (!Q.empty())
-    {
+    while (!Q.empty()) {
         auto top = Q.front();
         Q.pop();
-        if (top.x_ == T.x_ && top.y_ == T.y_)
-        {
+        if (top.x_ == T.x_ && top.y_ == T.y_) {
             return top.step_;
         }
-        for (int i = 0; i < 4; ++i)
-        {
+        for (int i = 0; i < 4; ++i) {
             int newX = top.x_ + X[i];
             int newY = top.y_ + Y[i];
-            if (judge(newX, newY))
-            {
+            if (judge(newX, newY)) {
                 Q.push({newX, newY, top.step_ + 1});
                 inq[newX][newY] = true;
             }
@@ -1513,14 +1265,11 @@ int bfs()
     return -1;
 }
 
-void entryMaze()
-{
+void entryMaze() {
     scanf("%d%d", &row, &col);
-    for (int i = 0; i < row; ++i)
-    {
+    for (int i = 0; i < row; ++i) {
         getchar();
-        for (int j = 0; j < col; ++j)
-        {
+        for (int j = 0; j < col; ++j) {
             mazeMatrix[i][j] = getchar();
         }
         mazeMatrix[i][col + 1] = '\0';
@@ -1534,20 +1283,15 @@ void entryMaze()
 }
 }
 
-void TestingChapter_8()
-{
+void TestingChapter_8() {
     using namespace chapter_8_search;
     DFS::dfs_example_1::entryMaxProfit();
     BFS::bfs_2::entryMaze();
 }
 
 namespace chapter_9_tree {
-template<typename T>
-struct Node
-{
-    explicit Node(const T &val = T()) : data_(val), left_(nullptr), right_(nullptr)
-    {
-    }
+template <typename T> struct Node {
+    explicit Node(const T &val = T()) : data_(val), left_(nullptr), right_(nullptr) {}
 
     T data_;
     Node *left_, *right_;
@@ -1557,30 +1301,21 @@ struct Node
     }*/
 };
 
-
 using INode = Node<int>;
 using SNode = Node<string>;
 
-void search(INode *root, int x, int newData)
-{
+void search(INode *root, int x, int newData) {
     if (root == nullptr) return;
-    if (root->data_ == x)
-    {
+    if (root->data_ == x) {
         root->data_ = newData;
     }
     search(root->left_, x, newData);
     search(root->right_, x, newData);
 }
 
-SNode *treeFactory()
-{
-    auto n1 = new SNode("A"),
-            n2 = new SNode("B"),
-            n3 = new SNode("C"),
-            n4 = new SNode("D"),
-            n5 = new SNode("E"),
-            n6 = new SNode("F"),
-            n7 = new SNode("G");
+SNode *treeFactory() {
+    auto n1 = new SNode("A"), n2 = new SNode("B"), n3 = new SNode("C"), n4 = new SNode("D"), n5 = new SNode("E"),
+         n6 = new SNode("F"), n7 = new SNode("G");
     n1->left_ = n2;
     n1->right_ = n3;
     n2->left_ = n4;
@@ -1590,21 +1325,16 @@ SNode *treeFactory()
     return n1;
 }
 
-template<typename T>
-void destroy(T *root) noexcept
-{
-    if (root)
-    {
+template <typename T> void destroy(T *root) noexcept {
+    if (root) {
         destroy(root->left_);
         destroy(root->right_);
         delete root;
     }
 }
 
-void preOrderTraversal(SNode *root)
-{
-    if (root)
-    {
+void preOrderTraversal(SNode *root) {
+    if (root) {
         cout << root->data_;
         preOrderTraversal(root->left_);
         preOrderTraversal(root->right_);
@@ -1613,87 +1343,69 @@ void preOrderTraversal(SNode *root)
 
 using Stack = std::stack<SNode *>;
 
-void preOrder(SNode *root)
-{
+void preOrder(SNode *root) {
     auto p = root;
     Stack S;
-    while (p || !S.empty())
-    {
-        while (p)
-        {
+    while (p || !S.empty()) {
+        while (p) {
             S.push(p);
             cout << p->data_;
             p = p->left_;
         }
-        if (!S.empty())
-        {
-            p = S.top(); S.pop();
+        if (!S.empty()) {
+            p = S.top();
+            S.pop();
             p = p->right_;
         }
     }
 }
 
-
-void inOrderTraversal(SNode *root)
-{
-    if (root)
-    {
+void inOrderTraversal(SNode *root) {
+    if (root) {
         inOrderTraversal(root->left_);
         cout << root->data_;
         inOrderTraversal(root->right_);
     }
 }
 
-void inOrder(SNode *root)
-{
+void inOrder(SNode *root) {
     Stack S;
     auto p = root;
-    while (p || !S.empty())
-    {
-        while (p)
-        {
+    while (p || !S.empty()) {
+        while (p) {
             S.push(p);
             p = p->left_;
         }
-        if (!S.empty())
-        {
-            p = S.top(); S.pop();
+        if (!S.empty()) {
+            p = S.top();
+            S.pop();
             cout << p->data_;
             p = p->right_;
         }
     }
 }
 
-void postOrderTraversal(SNode *root)
-{
-    if (root)
-    {
+void postOrderTraversal(SNode *root) {
+    if (root) {
         postOrderTraversal(root->left_);
         postOrderTraversal(root->right_);
         cout << root->data_;
     }
 }
 
-void postOrder(SNode *root)
-{
+void postOrder(SNode *root) {
     Stack S;
     SNode *p = root, *r = nullptr;
-    while (p || !S.empty())
-    {
-        while (p)
-        {
+    while (p || !S.empty()) {
+        while (p) {
             S.push(p);
             p = p->left_;
         }
-        if (!S.empty())
-        {
+        if (!S.empty()) {
             p = S.top();
-            if (p->right_ && p->right_ != r)
-            {
+            if (p->right_ && p->right_ != r) {
                 p = p->right_;
-            }
-            else
-            {
+            } else {
                 S.pop();
                 cout << p->data_;
                 r = p, p = nullptr;
@@ -1702,8 +1414,7 @@ void postOrder(SNode *root)
     }
 }
 
-void testingTraversal()
-{
+void testingTraversal() {
     auto root = treeFactory();
     cout << "pre order traversal:" << endl;
     preOrderTraversal(root);
@@ -1720,23 +1431,20 @@ void testingTraversal()
     cout << endl;
     postOrder(root);
     destroy(root);
-
 }
 
-INode *createByPreOrderAndInOrder(int pre[], int in[], int preL, int preR, int inL, int inR)
-{
+INode *createByPreOrderAndInOrder(int pre[], int in[], int preL, int preR, int inL, int inR) {
     if (preL > preR) return nullptr;
     auto root = new INode;
     root->data_ = pre[preL];
     int k;
-    for (k = inL; k <= inR; ++k)
-    {
+    for (k = inL; k <= inR; ++k) {
         if (in[k] == pre[preL]) break;
     }
     int numLeft = k - inL;
-//    left tree's preorder [preL + 1, preL + numLeft] inOrder[inL, k - 1]
+    //    left tree's preorder [preL + 1, preL + numLeft] inOrder[inL, k - 1]
     root->left_ = createByPreOrderAndInOrder(pre, in, preL + 1, preL + numLeft, inL, k - 1);
-//    right subtree's preorder[preL + numLeft + 1, preR] inorder[k+ 1, inR]
+    //    right subtree's preorder[preL + numLeft + 1, preR] inorder[k+ 1, inR]
     root->right_ = createByPreOrderAndInOrder(pre, in, preL + numLeft + 1, preR, k + 1, inR);
     return root;
 }
@@ -1749,20 +1457,17 @@ constexpr int MaxN = 35;
 int postOrder[MaxN];
 int inOrder[MaxN];
 
-struct Node
-{
+struct Node {
     int data_;
     Node *left_ = nullptr, *right = nullptr;
 };
 
-Node *createTree(int post[], int in[], int pL, int pR, int inL, int inR)
-{
+Node *createTree(int post[], int in[], int pL, int pR, int inL, int inR) {
     if (pL > pR) return nullptr;
     auto root = new Node;
     root->data_ = post[pR];
     int k;
-    for (k = inL; k <= inR; ++k)
-    {
+    for (k = inL; k <= inR; ++k) {
         if (in[k] == post[pR]) break;
     }
     int numLeft = k - inL;
@@ -1771,24 +1476,20 @@ Node *createTree(int post[], int in[], int pL, int pR, int inL, int inR)
     return root;
 }
 
-void entryLayerTraversal()
-{
+void entryLayerTraversal() {
     int n;
     scanf("%d", &n);
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         scanf("%d", &postOrder[i]);
     }
-    for (int j = 0; j < n; ++j)
-    {
+    for (int j = 0; j < n; ++j) {
         scanf("%d", &inOrder[j]);
     }
     auto root = createTree(postOrder, inOrder, 0, n - 1, 0, n - 1);
     std::queue<Node *> Q;
     Q.push(root);
     int cnt = 0;
-    while (!Q.empty())
-    {
+    while (!Q.empty()) {
         auto now = Q.front();
         Q.pop();
         ++cnt;
@@ -1802,36 +1503,30 @@ void entryLayerTraversal()
 
 namespace _9_3TreeTraversal {
 constexpr int MaxN = 1'000;
-struct Node
-{
+struct Node {
     int data_, layer_;
     std::vector<int> child_;
 };
 
 Node tree[MaxN];
 
-void preorder(int root)
-{
+void preorder(int root) {
     if (root == -1) return;
     printf("%d ", tree[root].data_);
-    for (int i = 0; i < tree[root].child_.size(); ++i)
-    {
+    for (int i = 0; i < tree[root].child_.size(); ++i) {
         preorder(tree[root].child_[i]);
     }
 }
 
-void layerOrder(int root)
-{
+void layerOrder(int root) {
     std::queue<int> Q;
     Q.push(root);
     tree[root].layer_ = 0;
-    while (!Q.empty())
-    {
+    while (!Q.empty()) {
         auto front = Q.front();
         Q.pop();
         printf("%d ", tree[front].data_);
-        for (int i = 0; i < tree[front].child_.size(); ++i)
-        {
+        for (int i = 0; i < tree[front].child_.size(); ++i) {
             auto child = tree[front].child_[i];
             tree[child].layer_ = tree[front].layer_ + 1;
             Q.push(child);
@@ -1842,57 +1537,49 @@ void layerOrder(int root)
 
 namespace pat_a1053 {
 constexpr int MaxN = 105;
-struct Node
-{
+struct Node {
     int weight_;
     std::vector<int> child_;
 };
 
 Node tree[MaxN];
 
-bool cmp(int a, int b) noexcept
-{
+bool cmp(int a, int b) noexcept {
     return tree[a].weight_ > tree[b].weight_;
 }
 
 int n, m, S;
 int path[MaxN];
 
-void dfs(int index, int numNode, int sum)
-{
+void dfs(int index, int numNode, int sum) {
     if (sum > S) return;
-    if (sum == S)
-    {
+    if (sum == S) {
         if (!tree[index].child_.empty()) return;
-        for (int i = 0; i < numNode; ++i)
-        {
+        for (int i = 0; i < numNode; ++i) {
             printf("%d", tree[path[i]].weight_);
-            if (i < numNode - 1) printf(" ");
-            else printf("\n");
+            if (i < numNode - 1)
+                printf(" ");
+            else
+                printf("\n");
         }
         return;
     }
-    for (int j = 0; j < tree[index].child_.size(); ++j)
-    {
+    for (int j = 0; j < tree[index].child_.size(); ++j) {
         int child = tree[index].child_[j];
         path[numNode] = child;
         dfs(child, numNode + 1, sum + tree[child].weight_);
     }
 }
 
-void entryPrintPathOfSumEqualsS()
-{
+void entryPrintPathOfSumEqualsS() {
     scanf("%d%d%d", &n, &m, &S);
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         scanf("%d", &tree[i].weight_);
     }
     int id, sz, child;
-    for (int j = 0; j < m; ++j)
-    {
+    for (int j = 0; j < m; ++j) {
         scanf("%d%d", &id, &sz);
-        for (int i = 0; i < sz; ++i)
-        {
+        for (int i = 0; i < sz; ++i) {
             scanf("%d", &child);
             tree[id].child_.push_back(child);
         }
@@ -1905,106 +1592,79 @@ void entryPrintPathOfSumEqualsS()
 }
 
 namespace _9_4BST {
-struct Node
-{
+struct Node {
     int data_;
     Node *left_, *right_;
 
-    explicit Node(int val = 0) : data_(0), left_(nullptr), right_(nullptr)
-    {
-    }
+    explicit Node(int val = 0) : data_(0), left_(nullptr), right_(nullptr) {}
 };
 
-void search(Node *root, int x)
-{
-    if (root == nullptr)
-    {
+void search(Node *root, int x) {
+    if (root == nullptr) {
         printf("search failed\n");
         return;
     }
-    if (x == root->data_)
-    {
+    if (x == root->data_) {
         printf("%d\n", root->data_);
-    }
-    else if (x < root->data_)
-    {
+    } else if (x < root->data_) {
         search(root->left_, x);
-    }
-    else search(root->right_, x);
+    } else
+        search(root->right_, x);
 }
 
-void insert(Node *&root, int x)
-{
-    if (root == nullptr)
-    {
+void insert(Node *&root, int x) {
+    if (root == nullptr) {
         root = new Node(x);
         return;
     }
-    if (x == root->data_) return;
-    else if (x < root->data_)
-    {
+    if (x == root->data_)
+        return;
+    else if (x < root->data_) {
         insert(root->left_, x);
-    }
-    else insert(root->right_, x);
+    } else
+        insert(root->right_, x);
 }
 
-Node *create(int data[], int n)
-{
+Node *create(int data[], int n) {
     Node *root = nullptr;
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         insert(root, data[i]);
     }
     return root;
 }
 
-Node *findMax(Node *root)
-{
-    while (root->right_)
-    {
+Node *findMax(Node *root) {
+    while (root->right_) {
         root = root->right_;
     }
     return root;
 }
 
-Node *findMin(Node *root)
-{
-    while (root->left_)
-    {
+Node *findMin(Node *root) {
+    while (root->left_) {
         root = root->left_;
     }
     return root;
 }
 
-void deleteOf(Node *&root, int x)
-{
+void deleteOf(Node *&root, int x) {
     if (root == nullptr) return;
-    if (root->data_ == x)
-    {
-        if (root->left_)
-        {
+    if (root->data_ == x) {
+        if (root->left_) {
             auto preX = findMax(root->left_);
             root->data_ = preX->data_;
             deleteOf(root->left_, x);
-        }
-        else if (root->right_)
-        {
+        } else if (root->right_) {
             auto succ = findMin(root->right_);
             root->data_ = succ->data_;
             deleteOf(root->right_, x);
-        }
-        else
-        {
+        } else {
             delete root;
             root = nullptr;
         }
-    }
-    else if (root->data_ < x)
-    {
+    } else if (root->data_ < x) {
         deleteOf(root->right_, x);
-    }
-    else
-    {
+    } else {
         deleteOf(root->left_, x);
     }
 }
@@ -2102,77 +1762,63 @@ void deleteOf(Node *&root, int x)
  */
 }
 
-
 namespace pat_a1043 {
-struct Node
-{
+struct Node {
     int data_;
     Node *left_, *right_;
 
-    explicit Node(int x = 0) : data_(x), left_(nullptr), right_(nullptr)
-    {
-    }
+    explicit Node(int x = 0) : data_(x), left_(nullptr), right_(nullptr) {}
 };
 
-void insert(Node *&root, int x)
-{
-    if (root == nullptr)
-    {
+void insert(Node *&root, int x) {
+    if (root == nullptr) {
         root = new Node(x);
         return;
     }
-    if (x < root->data_) insert(root->left_, x);
-    else insert(root->right_, x);
+    if (x < root->data_)
+        insert(root->left_, x);
+    else
+        insert(root->right_, x);
 }
 
-void preorder(Node *root, std::vector<int> &vi)
-{
-    if (root)
-    {
+void preorder(Node *root, std::vector<int> &vi) {
+    if (root) {
         vi.push_back(root->data_);
         preorder(root->left_, vi);
         preorder(root->right_, vi);
     }
 }
 
-void preorderMirror(Node *root, std::vector<int> &vi)
-{
-    if (root)
-    {
+void preorderMirror(Node *root, std::vector<int> &vi) {
+    if (root) {
         vi.push_back(root->data_);
         preorderMirror(root->right_, vi);
         preorderMirror(root->left_, vi);
     }
 }
 
-void postorder(Node *root, std::vector<int> &vi)
-{
-    if (root)
-    {
+void postorder(Node *root, std::vector<int> &vi) {
+    if (root) {
         postorder(root->left_, vi);
         postorder(root->right_, vi);
         vi.push_back(root->data_);
     }
 }
 
-void postorderMirror(Node *root, std::vector<int> &vi)
-{
-    if (root)
-    {
+void postorderMirror(Node *root, std::vector<int> &vi) {
+    if (root) {
         postorderMirror(root->right_, vi);
         postorderMirror(root->left_, vi);
         vi.push_back(root->data_);
     }
 }
 
-void entryIsBinarySearchTree()
-{
+void entryIsBinarySearchTree() {
     Node *root = nullptr;
     std::vector<int> pre, preM, post, postM, input;
     int n, x;
     scanf("%d", &n);
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         scanf("%d", &x);
         input.push_back(x);
         insert(root, x);
@@ -2181,31 +1827,24 @@ void entryIsBinarySearchTree()
     preorderMirror(root, preM);
     postorder(root, post);
     postorderMirror(root, postM);
-    if (pre == input)
-    {
+    if (pre == input) {
         printf("YES\n");
-        for (int i = 0; i < post.size(); ++i)
-        {
+        for (int i = 0; i < post.size(); ++i) {
             printf("%d", post[i]);
-            if (i < post.size() - 1)
-            {
+            if (i < post.size() - 1) {
                 printf(" ");
             }
         }
-    }
-    else if (preM == input)
-    {
+    } else if (preM == input) {
         printf("YES\n");
-        for (int i = 0; i < postM.size(); ++i)
-        {
+        for (int i = 0; i < postM.size(); ++i) {
             printf("%d", postM[i]);
-            if (i < postM.size() - 1)
-            {
+            if (i < postM.size() - 1) {
                 printf(" ");
             }
         }
-    }
-    else printf("NO");
+    } else
+        printf("NO");
 }
 }
 /*
@@ -2348,52 +1987,39 @@ void entryIsBinarySearchTree()
  */
 
 namespace _9_5AVL {
-struct Node
-{
+struct Node {
     int data_, height_;
     Node *left_, *right_;
 
-    explicit Node(int x = 0) : data_(x), height_(1), left_(nullptr), right_(nullptr)
-    {
-    }
+    explicit Node(int x = 0) : data_(x), height_(1), left_(nullptr), right_(nullptr) {}
 };
 
-int getHeight(Node *root) noexcept
-{
+int getHeight(Node *root) noexcept {
     return root ? root->height_ : 0;
 }
 
-void updateHeight(Node *root)
-{
+void updateHeight(Node *root) {
     root->height_ = std::max(getHeight(root->left_), getHeight(root->right_)) + 1;
 }
 
-int getBalanceFactor(Node *root) noexcept
-{
+int getBalanceFactor(Node *root) noexcept {
     return getHeight(root->left_) - getHeight(root->right_);
 }
 
-
-void search(Node *root, int x)
-{
-    if (root == nullptr)
-    {
+void search(Node *root, int x) {
+    if (root == nullptr) {
         printf("search failed\n");
         return;
     }
-    if (root->data_ == x)
-    {
+    if (root->data_ == x) {
         printf("%d\n", root->data_);
-    }
-    else if (x < root->data_)
-    {
+    } else if (x < root->data_) {
         search(root->left_, x);
-    }
-    else search(root->right_, x);
+    } else
+        search(root->right_, x);
 }
 
-void leftRotation(Node *&root)
-{
+void leftRotation(Node *&root) {
     auto tmp = root->right_;
     root->right_ = tmp->left_;
     tmp->left_ = root;
@@ -2402,8 +2028,7 @@ void leftRotation(Node *&root)
     root = tmp;
 }
 
-void rightRotation(Node *&root)
-{
+void rightRotation(Node *&root) {
     auto tmp = root->left_;
     root->left_ = tmp->right_;
     tmp->right_ = root;
@@ -2412,43 +2037,29 @@ void rightRotation(Node *&root)
     root = tmp;
 }
 
-
-void insert(Node *&root, int x)
-{
-    if (root == nullptr)
-    {
+void insert(Node *&root, int x) {
+    if (root == nullptr) {
         root = new Node(x);
         return;
     }
-    if (x < root->data_)
-    {
+    if (x < root->data_) {
         insert(root->left_, x);
         updateHeight(root);
-        if (getBalanceFactor(root) == 2)
-        {
-            if (getBalanceFactor(root->left_) == 1)
-            {
+        if (getBalanceFactor(root) == 2) {
+            if (getBalanceFactor(root->left_) == 1) {
                 rightRotation(root);
-            }
-            else if (getBalanceFactor(root->left_) == -1)
-            {
+            } else if (getBalanceFactor(root->left_) == -1) {
                 leftRotation(root->left_);
                 rightRotation(root);
             }
         }
-    }
-    else
-    {
+    } else {
         insert(root->right_, x);
         updateHeight(root);
-        if (getBalanceFactor(root) == -2)
-        {
-            if (getBalanceFactor(root->right_) == -1)
-            {
+        if (getBalanceFactor(root) == -2) {
+            if (getBalanceFactor(root->right_) == -1) {
                 leftRotation(root);
-            }
-            else if (getBalanceFactor(root->right_) == 1)
-            {
+            } else if (getBalanceFactor(root->right_) == 1) {
                 rightRotation(root->right_);
                 leftRotation(root);
             }
@@ -2456,22 +2067,17 @@ void insert(Node *&root, int x)
     }
 }
 
-
-void destroy(Node *root)
-{
-    if (root)
-    {
+void destroy(Node *root) {
+    if (root) {
         destroy(root->left_);
         destroy(root->right_);
         delete root;
     }
 }
 
-void testingAVL()
-{
+void testingAVL() {
     Node *root = nullptr;
-    for (int i = 0; i < 2048; ++i)
-    {
+    for (int i = 0; i < 2048; ++i) {
         insert(root, i);
     }
     printf("the tree's height is %d.\n", root->height_);
@@ -2483,30 +2089,23 @@ namespace _9_6UFS {
 constexpr int N = 2 << 16;
 int father[N];
 
-void init()
-{
-    for (int i = 0; i < N; ++i)
-    {
+void init() {
+    for (int i = 0; i < N; ++i) {
         father[i] = i;
     }
 }
 
-int findFather(int x)
-{
-    while (x != father[x])
-    {
+int findFather(int x) {
+    while (x != father[x]) {
         x = father[x];
     }
     return x;
 }
 
-
-void Union(int x, int y)
-{
+void Union(int x, int y) {
     auto fX = findFather(x);
     auto fY = findFather(y);
-    if (fX != fY)
-    {
+    if (fX != fY) {
         father[fX] = fY;
     }
 }
@@ -2514,15 +2113,12 @@ void Union(int x, int y)
 /*
  * path compression algorithm
  */
-int findFatherWithCompression(int x)
-{
+int findFatherWithCompression(int x) {
     int a = x;
-    while (x != father[x])
-    {
+    while (x != father[x]) {
         x = father[x];
     }
-    while (a != father[a])
-    {
+    while (a != father[a]) {
         auto z = a;
         a = father[a];
         father[z] = x;
@@ -2535,16 +2131,13 @@ constexpr int N = 105;
 int father[N];
 bool isRoot[N];
 
-int findFather(int x)
-{
+int findFather(int x) {
     int a = x, z;
-    while (x != father[x])
-    {
+    while (x != father[x]) {
         x = father[x];
     }
-//    path compression
-    while (a != father[a])
-    {
+    //    path compression
+    while (a != father[a]) {
         z = a;
         a = father[a];
         father[z] = x;
@@ -2552,49 +2145,40 @@ int findFather(int x)
     return x;
 }
 
-void Union(int x, int y)
-{
+void Union(int x, int y) {
     auto fX = findFather(x);
     auto fY = findFather(y);
-    if (fX != fY)
-    {
+    if (fX != fY) {
         father[fX] = fY;
     }
 }
 
-void init(int n)
-{
-    for (int i = 1; i <= n; ++i)
-    {
+void init(int n) {
+    for (int i = 1; i <= n; ++i) {
         father[i] = i;
         isRoot[i] = false;
     }
 }
 
-void entryGoodFriend()
-{
+void entryGoodFriend() {
     int n, m, a, b;
     scanf("%d%d", &n, &m);
     init(n);
-    for (int i = 0; i < m; ++i)
-    {
+    for (int i = 0; i < m; ++i) {
         scanf("%d%d", &a, &b);
         Union(a, b);
     }
-    for (int j = 1; j <= n; ++j)
-    {
+    for (int j = 1; j <= n; ++j) {
         isRoot[findFather(j)] = true;
     }
     int ans = 0;
-    for (int k = 1; k <= n; ++k)
-    {
+    for (int k = 1; k <= n; ++k) {
         ans += isRoot[k];
     }
     printf("%d\n", ans);
 }
 }
 }
-
 
 namespace _9_7Heap {
 constexpr int MaxN = 2 << 16;
@@ -2603,35 +2187,28 @@ int Heap[MaxN], Len = 0;
 /*
  * Heap[lo, hi]
  */
-void adjustDown(int lo, int hi)
-{
+void adjustDown(int lo, int hi) {
     int i = lo, j = 2 * i;
-    while (j <= hi)
-    {
-        if (j + 1 <= hi && Heap[j + 1] > Heap[j])
-        {
+    while (j <= hi) {
+        if (j + 1 <= hi && Heap[j + 1] > Heap[j]) {
             ++j;
         }
-        if (Heap[j] > Heap[i])
-        {
+        if (Heap[j] > Heap[i]) {
             std::swap(Heap[j], Heap[i]);
             i = j;
             j = 2 * i;
-        }
-        else break;
+        } else
+            break;
     }
 }
 
-void createHeap()
-{
-    for (int i = Len / 2; i > 0; --i)
-    {
+void createHeap() {
+    for (int i = Len / 2; i > 0; --i) {
         adjustDown(i, Len);
     }
 }
 
-void deleteTop()
-{
+void deleteTop() {
     Heap[1] = Heap[Len--];
     adjustDown(1, Len);
 }
@@ -2639,32 +2216,26 @@ void deleteTop()
 /*
  * Heap[lo, hi]
  */
-void adjustUp(int lo, int hi)
-{
+void adjustUp(int lo, int hi) {
     int i = hi, j = i / 2;
-    while (j >= lo)
-    {
-        if (Heap[j] < Heap[i])
-        {
+    while (j >= lo) {
+        if (Heap[j] < Heap[i]) {
             std::swap(Heap[j], Heap[i]);
             i = j;
             j = i / 2;
-        }
-        else break;
+        } else
+            break;
     }
 }
 
-void insert(int x)
-{
+void insert(int x) {
     Heap[++Len] = x;
     adjustUp(1, Len);
 }
 
-void heapSort()
-{
+void heapSort() {
     createHeap();
-    for (int i = Len; i > 1; --i)
-    {
+    for (int i = Len; i > 1; --i) {
         std::swap(Heap[1], Heap[i]);
         adjustDown(1, i - 1);
     }
@@ -2675,18 +2246,15 @@ namespace _9_8Huffman {
 namespace codeup_21142 {
 std::priority_queue<int, std::vector<int>, std::greater<>> Q;
 
-void entryAddFruit()
-{
+void entryAddFruit() {
     int n, x, y;
     scanf("%d", &n);
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         scanf("%d", &x);
         Q.push(x);
     }
     int ans = 0;
-    while (Q.size() > 1)
-    {
+    while (Q.size() > 1) {
         x = Q.top();
         Q.pop();
         y = Q.top();
@@ -2700,8 +2268,7 @@ void entryAddFruit()
 }
 }
 
-void TestingChapter_9()
-{
+void TestingChapter_9() {
     using namespace chapter_9_tree;
     testingTraversal();
     pat_a1020::entryLayerTraversal();
@@ -2721,24 +2288,18 @@ constexpr int INF = 1 << 30;
 int G[MaxV][MaxV], n;
 bool visit[MaxV];
 
-void dfs(int u, int depth)
-{
+void dfs(int u, int depth) {
     visit[u] = true;
-    for (int v = 0; v < n; ++v)
-    {
-        if (!visit[v] && G[u][v] != INF)
-        {
+    for (int v = 0; v < n; ++v) {
+        if (!visit[v] && G[u][v] != INF) {
             dfs(v, depth + 1);
         }
     }
 }
 
-void dfsGraph()
-{
-    for (int u = 0; u < n; ++u)
-    {
-        if (!visit[u])
-        {
+void dfsGraph() {
+    for (int u = 0; u < n; ++u) {
+        if (!visit[u]) {
             dfs(u, 1);
         }
     }
@@ -2753,25 +2314,19 @@ std::vector<int> G[MaxV];
 int n;
 bool visit[MaxV];
 
-void dfs(int u, int depth)
-{
+void dfs(int u, int depth) {
     visit[u] = true;
-    for (int i = 0; i < G[u].size(); ++i)
-    {
+    for (int i = 0; i < G[u].size(); ++i) {
         int v = G[u][i];
-        if (!visit[u])
-        {
+        if (!visit[u]) {
             dfs(v, depth + 1);
         }
     }
 }
 
-void dfsGraph()
-{
-    for (int u = 0; u < n; ++u)
-    {
-        if (!visit[u])
-        {
+void dfsGraph() {
+    for (int u = 0; u < n; ++u) {
+        if (!visit[u]) {
             dfs(u, 1);
         }
     }
@@ -2790,66 +2345,50 @@ int G[MaxN][MaxN], weight[MaxN];
 int n, k, numPerson = 0;
 bool visit[MaxN];
 
-void dfs(int nowV, int &h, int &num, int &totalValue)
-{
+void dfs(int nowV, int &h, int &num, int &totalValue) {
     ++num;
     visit[nowV] = true;
-    if (weight[nowV] > weight[h])
-    {
+    if (weight[nowV] > weight[h]) {
         h = nowV;
     }
-    for (int i = 0; i < numPerson; ++i)
-    {
-        if (G[nowV][i] > 0)
-        {
+    for (int i = 0; i < numPerson; ++i) {
+        if (G[nowV][i] > 0) {
             totalValue += G[nowV][i];
             G[nowV][i] = G[i][nowV] = 0;
-            if (!visit[i])
-            {
+            if (!visit[i]) {
                 dfs(i, h, num, totalValue);
             }
         }
     }
 }
 
-void dfsGraph()
-{
-    for (int i = 0; i < numPerson; ++i)
-    {
-        if (!visit[i])
-        {
+void dfsGraph() {
+    for (int i = 0; i < numPerson; ++i) {
+        if (!visit[i]) {
             int h = i, num = 0, totalValue = 0;
             dfs(i, h, num, totalValue);
-            if (num > 2 && totalValue > k)
-            {
+            if (num > 2 && totalValue > k) {
                 gangMap[numToStr[h]] = num;
             }
         }
-
     }
 }
 
-int doNumber(const string &name)
-{
-    if (strToNum.find(name) != strToNum.end())
-    {
+int doNumber(const string &name) {
+    if (strToNum.find(name) != strToNum.end()) {
         return strToNum[name];
-    }
-    else
-    {
+    } else {
         strToNum[name] = numPerson;
         numToStr[numPerson] = name;
         return numPerson++;
     }
 }
 
-void entryFindGangAndHeaders()
-{
+void entryFindGangAndHeaders() {
     int w;
     string name1, name2;
     cin >> n >> k;
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         cin >> name1 >> name2 >> w;
         int id1 = doNumber(name1);
         int id2 = doNumber(name2);
@@ -2860,8 +2399,7 @@ void entryFindGangAndHeaders()
     }
     dfsGraph();
     cout << gangMap.size() << endl;
-    for (const auto &itM : gangMap)
-    {
+    for (const auto &itM : gangMap) {
         cout << itM.first << " " << itM.second << endl;
     }
 }
@@ -2874,19 +2412,15 @@ constexpr int INF = 1 << 30;
 int G[MaxV][MaxV], n;
 bool inq[MaxV];
 
-void bfs(int u)
-{
+void bfs(int u) {
     std::queue<int> Q;
     Q.push(u);
     inq[u] = true;
-    while (!Q.empty())
-    {
+    while (!Q.empty()) {
         auto v = Q.front();
         Q.pop();
-        for (int w = 0; w < n; ++w)
-        {
-            if (!inq[w] && G[v][w] != INF)
-            {
+        for (int w = 0; w < n; ++w) {
+            if (!inq[w] && G[v][w] != INF) {
                 Q.push(w);
                 inq[w] = true;
             }
@@ -2894,12 +2428,9 @@ void bfs(int u)
     }
 }
 
-void bfsGraph()
-{
-    for (int u = 0; u < n; ++u)
-    {
-        if (!inq[u])
-        {
+void bfsGraph() {
+    for (int u = 0; u < n; ++u) {
+        if (!inq[u]) {
             bfs(u);
         }
     }
@@ -2913,20 +2444,16 @@ std::vector<int> G[MaxV];
 int n;
 bool inq[MaxV];
 
-void bfs(int u)
-{
+void bfs(int u) {
     std::queue<int> Q;
     Q.push(u);
     inq[u] = true;
-    while (!Q.empty())
-    {
+    while (!Q.empty()) {
         auto h = Q.front();
         Q.pop();
-        for (int i = 0; i < G[h].size(); ++i)
-        {
+        for (int i = 0; i < G[h].size(); ++i) {
             auto w = G[h][i];
-            if (!inq[w])
-            {
+            if (!inq[w]) {
                 Q.push(w);
                 inq[w] = true;
             }
@@ -2934,12 +2461,9 @@ void bfs(int u)
     }
 }
 
-void bfsGraph()
-{
-    for (int u = 0; u < n; ++u)
-    {
-        if (!inq[u])
-        {
+void bfsGraph() {
+    for (int u = 0; u < n; ++u) {
+        if (!inq[u]) {
             bfs(u);
         }
     }
@@ -2948,31 +2472,26 @@ void bfsGraph()
 
 namespace pat_a1076 {
 constexpr int MaxV = 1005;
-struct Node
-{
+struct Node {
     int id_, layer_;
 };
 
 std::vector<Node> G[MaxV];
 bool inq[MaxV];
 
-int bfs(int v, int layer)
-{
+int bfs(int v, int layer) {
     int numForward = 0;
     std::queue<Node> Q;
     Q.push({v, 0});
     inq[v] = true;
-    while (!Q.empty())
-    {
+    while (!Q.empty()) {
         auto topNode = Q.front();
         Q.pop();
         int u = topNode.id_;
-        for (int i = 0; i < G[u].size(); ++i)
-        {
+        for (int i = 0; i < G[u].size(); ++i) {
             auto nextLayerNode = G[u][i];
             nextLayerNode.layer_ = topNode.layer_ + 1;
-            if (!inq[nextLayerNode.id_] && nextLayerNode.layer_ <= layer)
-            {
+            if (!inq[nextLayerNode.id_] && nextLayerNode.layer_ <= layer) {
                 Q.push(nextLayerNode);
                 inq[nextLayerNode.id_] = true;
                 ++numForward;
@@ -2982,17 +2501,14 @@ int bfs(int v, int layer)
     return numForward;
 }
 
-void entryCountingNumOfForward()
-{
+void entryCountingNumOfForward() {
     Node user;
     int n, layer, numFollow, idFollow;
     scanf("%d%d", &n, &layer);
-    for (int i = 1; i <= n; ++i)
-    {
+    for (int i = 1; i <= n; ++i) {
         user.id_ = i;
         scanf("%d", &numFollow);
-        for (int j = 0; j < numFollow; ++j)
-        {
+        for (int j = 0; j < numFollow; ++j) {
             scanf("%d", &idFollow);
             G[idFollow].push_back(user);
         }
@@ -3000,8 +2516,7 @@ void entryCountingNumOfForward()
 
     int numQuery, s;
     scanf("%d", &numQuery);
-    for (int k = 0; k < numQuery; ++k)
-    {
+    for (int k = 0; k < numQuery; ++k) {
         std::memset(inq, false, sizeof(inq));
         scanf("%d", &s);
         auto numForward = bfs(s, layer);
@@ -3009,7 +2524,6 @@ void entryCountingNumOfForward()
     }
 }
 }
-
 
 namespace _10_4ShortestPath {
 namespace Dijkstra_AdjMatrix {
@@ -3020,27 +2534,21 @@ int G[MaxV][MaxV], n;
 int d[MaxV];
 bool visit[MaxV];
 
-void dijkstra(int s)
-{
+void dijkstra(int s) {
     std::fill(d, d + MaxV, INF);
     d[s] = 0;
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         int u = -1, min = INF;
-        for (int j = 0; j < n; ++j)
-        {
-            if (!visit[j] && d[j] < min)
-            {
+        for (int j = 0; j < n; ++j) {
+            if (!visit[j] && d[j] < min) {
                 u = j;
                 min = d[j];
             }
         }
         if (u == -1) return;
         visit[u] = true;
-        for (int v = 0; v < n; ++v)
-        {
-            if (!visit[v] && G[u][v] != INF && d[u] + G[u][v] < d[v])
-            {
+        for (int v = 0; v < n; ++v) {
+            if (!visit[v] && G[u][v] != INF && d[u] + G[u][v] < d[v]) {
                 d[v] = d[u] + G[u][v];
             }
         }
@@ -3051,8 +2559,7 @@ void dijkstra(int s)
 namespace Dijkstra_AdjList {
 constexpr int MaxV = 1005;
 constexpr int INF = 0x3ffffff;
-struct Node
-{
+struct Node {
     int v_, dis_;
 };
 
@@ -3060,28 +2567,22 @@ std::vector<Node> G[MaxV];
 int d[MaxV], n;
 bool visit[MaxV];
 
-void dijkstra(int s)
-{
+void dijkstra(int s) {
     std::fill(d, d + MaxV, INF);
     d[s] = 0;
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         int u = -1, min = INF;
-        for (int j = 0; j < n; ++j)
-        {
-            if (!visit[j] && d[j] < min)
-            {
+        for (int j = 0; j < n; ++j) {
+            if (!visit[j] && d[j] < min) {
                 u = j;
                 min = d[j];
             }
         }
         if (u == -1) return;
         visit[u] = true;
-        for (int j = 0; j < G[u].size(); ++j)
-        {
+        for (int j = 0; j < G[u].size(); ++j) {
             int v = G[u][j].v_;
-            if (!visit[v] && d[u] + G[u][j].dis_ < d[v])
-            {
+            if (!visit[v] && d[u] + G[u][j].dis_ < d[v]) {
                 d[v] = d[u] + G[u][j].dis_;
             }
         }
@@ -3096,39 +2597,29 @@ constexpr int INF = 0x3ffffff;
 int G[MaxV][MaxV], d[MaxV], weight[MaxV], w[MaxV], num[MaxV];
 bool visit[MaxV];
 
-void dijkstra(int s, int n)
-{
+void dijkstra(int s, int n) {
     std::fill(d, d + MaxV, INF);
     d[s] = 0;
     w[s] = weight[s];
     num[s] = 1;
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         int u = -1, min = INF;
-        for (int j = 0; j < n; ++j)
-        {
-            if (!visit[j] && d[j] < min)
-            {
+        for (int j = 0; j < n; ++j) {
+            if (!visit[j] && d[j] < min) {
                 u = j;
                 min = d[j];
             }
         }
         if (u == -1) return;
         visit[u] = true;
-        for (int v = 0; v < n; ++v)
-        {
-            if (!visit[v] && G[u][v] != INF)
-            {
-                if (d[u] + G[u][v] < d[v])
-                {
+        for (int v = 0; v < n; ++v) {
+            if (!visit[v] && G[u][v] != INF) {
+                if (d[u] + G[u][v] < d[v]) {
                     d[v] = d[u] + G[u][v];
                     num[v] = num[u];
                     w[v] = w[u] + weight[v];
-                }
-                else if (d[u] + G[u][v] == d[v])
-                {
-                    if (w[u] + weight[v] > w[v])
-                    {
+                } else if (d[u] + G[u][v] == d[v]) {
+                    if (w[u] + weight[v] > w[v]) {
                         w[v] = w[u] + weight[v];
                     }
                     num[v] += num[u];
@@ -3138,18 +2629,15 @@ void dijkstra(int s, int n)
     }
 }
 
-void entryEmergency()
-{
+void entryEmergency() {
     int n, m, s, e;
     scanf("%d%d%d%d", &n, &m, &s, &e);
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         scanf("%d", &weight[i]);
     }
     std::fill(G[0], G[0] + MaxV * MaxV, INF);
     int u, v;
-    for (int j = 0; j < m; ++j)
-    {
+    for (int j = 0; j < m; ++j) {
         scanf("%d%d", &u, &v);
         scanf("%d", &G[u][v]);
         G[v][u] = G[u][v];
@@ -3163,46 +2651,36 @@ namespace pat_a1003_bellman {
 constexpr int MaxV = 510;
 constexpr int INF = 0x3ffffff;
 
-struct Node
-{
+struct Node {
     int v_, dis_;
 };
 std::vector<Node> G[MaxV];
 int d[MaxV], w[MaxV], num[MaxV], weight[MaxV];
 std::set<int> pre[MaxV];
 
-void bellman(int s, int n)
-{
+void bellman(int s, int n) {
     std::fill(d, d + MaxV, INF);
     d[s] = 0;
     w[s] = weight[s];
     num[s] = 1;
-    for (int i = 0; i < n - 1; ++i)
-    {
-        for (int u = 0; u < n; ++u)
-        {
-            for (int j = 0; j < G[u].size(); ++j)
-            {
+    for (int i = 0; i < n - 1; ++i) {
+        for (int u = 0; u < n; ++u) {
+            for (int j = 0; j < G[u].size(); ++j) {
                 int v = G[u][j].v_;
                 int dis = G[u][j].dis_;
-                if (d[u] + dis < d[v])
-                {
+                if (d[u] + dis < d[v]) {
                     d[v] = d[u] + dis;
                     w[v] = w[u] + weight[v];
                     num[v] = num[u];
                     pre[v].clear();
                     pre[v].insert(u);
-                }
-                else if (d[u] + dis == d[v])
-                {
-                    if (w[u] + weight[v] > w[v])
-                    {
+                } else if (d[u] + dis == d[v]) {
+                    if (w[u] + weight[v] > w[v]) {
                         w[v] = w[u] + weight[v];
                     }
                     pre[v].insert(u);
                     num[v] = 0;
-                    for (const auto &item : pre[v])
-                    {
+                    for (const auto &item : pre[v]) {
                         num[v] += num[item];
                     }
                 }
@@ -3211,17 +2689,14 @@ void bellman(int s, int n)
     }
 }
 
-void entryEmergency()
-{
+void entryEmergency() {
     int n, m, s, e;
     scanf("%d%d%d%d", &n, &m, &s, &e);
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         scanf("%d", &weight[i]);
     }
     int u, v, wt;
-    for (int j = 0; j < m; ++j)
-    {
+    for (int j = 0; j < m; ++j) {
         scanf("%d%d%d", &u, &v, &wt);
         G[u].push_back({v, wt});
         G[v].push_back({u, wt});
@@ -3239,43 +2714,32 @@ int G[MaxV][MaxV], cost[MaxV][MaxV];
 int d[MaxV], c[MaxV], pre[MaxV];
 bool visit[MaxV];
 
-void dijkstra(int s, int n)
-{
+void dijkstra(int s, int n) {
     std::fill(d, d + MaxV, INF);
     std::fill(c, c + MaxV, INF);
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         pre[i] = i;
     }
     d[s] = 0;
     c[s] = 0;
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         int u = -1, min = INF;
-        for (int j = 0; j < n; ++j)
-        {
-            if (!visit[j] && d[j] < min)
-            {
+        for (int j = 0; j < n; ++j) {
+            if (!visit[j] && d[j] < min) {
                 u = j;
                 min = d[j];
             }
         }
         if (u == -1) return;
         visit[u] = true;
-        for (int v = 0; v < n; ++v)
-        {
-            if (!visit[v] && G[u][v] != INF)
-            {
-                if (d[u] + G[u][v] < d[v])
-                {
+        for (int v = 0; v < n; ++v) {
+            if (!visit[v] && G[u][v] != INF) {
+                if (d[u] + G[u][v] < d[v]) {
                     d[v] = d[u] + G[u][v];
                     c[v] = c[u] + cost[u][v];
                     pre[v] = u;
-                }
-                else if (d[u] + G[u][v] == d[v])
-                {
-                    if (c[u] + cost[u][v] < c[v])
-                    {
+                } else if (d[u] + G[u][v] == d[v]) {
+                    if (c[u] + cost[u][v] < c[v]) {
                         c[v] = c[u] + cost[u][v];
                         pre[v] = u;
                     }
@@ -3285,10 +2749,8 @@ void dijkstra(int s, int n)
     }
 }
 
-void dfsPrintPre(int v, int s)
-{
-    if (v == s)
-    {
+void dfsPrintPre(int v, int s) {
+    if (v == s) {
         printf("%d ", v);
         return;
     }
@@ -3296,14 +2758,12 @@ void dfsPrintPre(int v, int s)
     printf("%d ", v);
 }
 
-void entryTravelPlan()
-{
+void entryTravelPlan() {
     std::fill(G[0], G[0] + MaxV * MaxV, INF);
     int n, m, s, e;
     scanf("%d%d%d%d", &n, &m, &s, &e);
     int u, v;
-    for (int i = 0; i < m; ++i)
-    {
+    for (int i = 0; i < m; ++i) {
         scanf("%d%d", &u, &v);
         scanf("%d%d", &G[u][v], &cost[u][v]);
         G[v][u] = G[u][v];
@@ -3319,41 +2779,32 @@ namespace BellmanFord {
 constexpr int MaxV = 1005;
 constexpr int INF = 0x3ffffff;
 
-struct Node
-{
+struct Node {
     int v_, dis_;
 };
 
 std::vector<Node> G[MaxV];
 int d[MaxV], n;
 
-bool bellman(int s)
-{
+bool bellman(int s) {
     std::fill(d, d + MaxV, INF);
     d[s] = 0;
-    for (int i = 0; i < n - 1; ++i)
-    {
-        for (int u = 0; u < n; ++u)
-        {
-            for (int j = 0; j < G[u].size(); ++j)
-            {
+    for (int i = 0; i < n - 1; ++i) {
+        for (int u = 0; u < n; ++u) {
+            for (int j = 0; j < G[u].size(); ++j) {
                 int v = G[u][j].v_;
                 int dis = G[u][j].dis_;
-                if (d[u] + dis < d[v])
-                {
+                if (d[u] + dis < d[v]) {
                     d[v] = d[u] + dis;
                 }
             }
         }
     }
-    for (int u = 0; u < n; ++u)
-    {
-        for (int j = 0; j < G[u].size(); ++j)
-        {
+    for (int u = 0; u < n; ++u) {
+        for (int j = 0; j < G[u].size(); ++j) {
             int v = G[u][j].v_;
             int dis = G[u][j].dis_;
-            if (d[u] + dis < d[v])
-            {
+            if (d[u] + dis < d[v]) {
                 return false;
             }
         }
@@ -3366,8 +2817,7 @@ namespace SPFA {
 constexpr int MaxV = 1005;
 constexpr int INF = 0x3ffffff;
 
-struct Node
-{
+struct Node {
     int v_, dis_;
 };
 
@@ -3375,28 +2825,23 @@ std::vector<Node> G[MaxV];
 int d[MaxV], num[MaxV], n;
 bool inq[MaxV];
 
-bool spfa(int s)
-{
+bool spfa(int s) {
     std::fill(d, d + MaxV, INF);
     std::queue<int> Q;
     Q.push(s);
     inq[s] = true;
     ++num[s];
     d[s] = 0;
-    while (!Q.empty())
-    {
+    while (!Q.empty()) {
         int u = Q.front();
         Q.pop();
         inq[u] = false;
-        for (int j = 0; j < G[u].size(); ++j)
-        {
+        for (int j = 0; j < G[u].size(); ++j) {
             int v = G[u][j].v_;
             int dis = G[u][j].dis_;
-            if (d[u] + dis < d[v])
-            {
+            if (d[u] + dis < d[v]) {
                 d[v] = d[u] + dis;
-                if (!inq[v])
-                {
+                if (!inq[v]) {
                     Q.push(v);
                     inq[v] = true;
                     ++num[v];
@@ -3415,16 +2860,11 @@ constexpr int MaxV = 205;
 
 int dist[MaxV][MaxV], n, m;
 
-void floyd()
-{
-    for (int k = 0; k < n; ++k)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            for (int j = 0; j < n; ++j)
-            {
-                if (dist[i][k] != INF && dist[k][j] != INF && dist[i][k] + dist[k][j] < dist[i][j])
-                {
+void floyd() {
+    for (int k = 0; k < n; ++k) {
+        for (int i = 0; i < n; ++i) {
+            for (int j = 0; j < n; ++j) {
+                if (dist[i][k] != INF && dist[k][j] != INF && dist[i][k] + dist[k][j] < dist[i][j]) {
                     dist[i][j] = dist[i][k] + dist[k][j];
                 }
             }
@@ -3432,25 +2872,20 @@ void floyd()
     }
 }
 
-void entry()
-{
+void entry() {
     std::fill(dist[0], dist[0] + MaxV * MaxV, INF);
     int u, v, w;
     scanf("%d%d", &n, &m);
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         dist[i][i] = 0;
     }
-    for (int i = 0; i < m; ++i)
-    {
+    for (int i = 0; i < m; ++i) {
         scanf("%d%d%d", &u, &v, &w);
         dist[u][v] = w;
     }
     floyd();
-    for (int i = 0; i < n; ++i)
-    {
-        for (int j = 0; j < n; ++j)
-        {
+    for (int i = 0; i < n; ++i) {
+        for (int j = 0; j < n; ++j) {
             printf("%d ", dist[i][j]);
         }
         printf("\n");
@@ -3468,18 +2903,14 @@ int G[MaxV][MaxV], n;
 int d[MaxV];
 bool visit[MaxV];
 
-int prim()
-{
+int prim() {
     std::fill(d, d + MaxV, INF);
     d[0] = 0;
     int ans = 0;
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         int u = -1, min = INF;
-        for (int j = 0; j < n; ++j)
-        {
-            if (!visit[j] && d[j] < min)
-            {
+        for (int j = 0; j < n; ++j) {
+            if (!visit[j] && d[j] < min) {
                 u = j;
                 min = d[j];
             }
@@ -3487,10 +2918,8 @@ int prim()
         if (u == -1) return -1;
         visit[u] = true;
         ans += d[u];
-        for (int v = 0; v < n; ++v)
-        {
-            if (!visit[v] && G[u][v] != INF && G[u][v] < d[v])
-            {
+        for (int v = 0; v < n; ++v) {
+            if (!visit[v] && G[u][v] != INF && G[u][v] < d[v]) {
                 d[v] = G[u][v];
             }
         }
@@ -3500,26 +2929,21 @@ int prim()
 }
 
 namespace AdjList_Prim {
-struct Node
-{
+struct Node {
     int v_, dis_;
 };
 std::vector<Node> G[MaxV];
 int d[MaxV], n;
 bool visit[MaxV];
 
-int prim()
-{
+int prim() {
     std::fill(d, d + MaxV, INF);
     d[0] = 0;
     int ans = 0;
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         int u = -1, min = INF;
-        for (int j = 0; j < n; ++j)
-        {
-            if (!visit[j] && d[j] < min)
-            {
+        for (int j = 0; j < n; ++j) {
+            if (!visit[j] && d[j] < min) {
                 u = j;
                 min = d[j];
             }
@@ -3527,11 +2951,9 @@ int prim()
         if (u == -1) return -1;
         visit[u] = true;
         ans += d[u];
-        for (int j = 0; j < G[u].size(); ++j)
-        {
+        for (int j = 0; j < G[u].size(); ++j) {
             int v = G[u][j].v_;
-            if (!visit[v] && G[u][j].dis_ < d[v])
-            {
+            if (!visit[v] && G[u][j].dis_ < d[v]) {
                 d[v] = G[u][j].dis_;
             }
         }
@@ -3544,18 +2966,14 @@ namespace Exercise_Prim {
 int G[MaxV][MaxV], d[MaxV];
 bool visit[MaxV];
 
-int prim(int n)
-{
+int prim(int n) {
     std::fill(d, d + MaxV, INF);
     d[0] = 0;
     int ans = 0;
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         int u = -1, min = INF;
-        for (int j = 0; j < n; ++j)
-        {
-            if (!visit[j] && d[j] < min)
-            {
+        for (int j = 0; j < n; ++j) {
+            if (!visit[j] && d[j] < min) {
                 u = j;
                 min = d[j];
             }
@@ -3563,10 +2981,8 @@ int prim(int n)
         if (u == -1) return -1;
         visit[u] = true;
         ans += d[u];
-        for (int v = 0; v < n; ++v)
-        {
-            if (!visit[v] && G[u][v] != INF && G[u][v] < d[v])
-            {
+        for (int v = 0; v < n; ++v) {
+            if (!visit[v] && G[u][v] != INF && G[u][v] < d[v]) {
                 d[v] = G[u][v];
             }
         }
@@ -3574,13 +2990,11 @@ int prim(int n)
     return ans;
 }
 
-void entryExercise()
-{
+void entryExercise() {
     int n, m, u, v, w;
     scanf("%d%d", &n, &m);
     std::fill(G[0], G[0] + MaxV * MaxV, INF);
-    for (int i = 0; i < m; ++i)
-    {
+    for (int i = 0; i < m; ++i) {
         scanf("%d%d%d", &u, &v, &w);
         G[u][v] = G[v][u] = w;
     }
@@ -3592,29 +3006,24 @@ void entryExercise()
 namespace Kruskal_Alg {
 constexpr int MaxV = 110;
 constexpr int MaxE = 10010;
-struct Edge
-{
+struct Edge {
     int u_, v_, eWeight_;
 };
 
 Edge edges[MaxE];
 
-bool operator<(const Edge &lhs, const Edge &rhs) noexcept
-{
+bool operator<(const Edge &lhs, const Edge &rhs) noexcept {
     return lhs.eWeight_ < rhs.eWeight_;
 }
 
 int father[MaxV];
 
-int findFather(int x)
-{
+int findFather(int x) {
     int a = x;
-    while (x != father[x])
-    {
+    while (x != father[x]) {
         x = father[x];
     }
-    while (a != father[a])
-    {
+    while (a != father[a]) {
         auto z = a;
         a = father[a];
         father[z] = x;
@@ -3622,20 +3031,16 @@ int findFather(int x)
     return x;
 }
 
-int kruskal(int n, int m)
-{
+int kruskal(int n, int m) {
     int ans = 0, numE = 0;
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         father[i] = i;
     }
     std::sort(edges, edges + m);
-    for (int j = 0; j < m; ++j)
-    {
+    for (int j = 0; j < m; ++j) {
         int faU = findFather(edges[j].u_);
         int faV = findFather(edges[j].v_);
-        if (faU != faV)
-        {
+        if (faU != faV) {
             father[faU] = faV;
             ans += edges[j].eWeight_;
             ++numE;
@@ -3646,12 +3051,10 @@ int kruskal(int n, int m)
     return ans;
 }
 
-void entryKruskal()
-{
+void entryKruskal() {
     int n, m;
     scanf("%d%d", &n, &m);
-    for (int i = 0; i < m; ++i)
-    {
+    for (int i = 0; i < m; ++i) {
         scanf("%d%d%d", &edges[i].u_, &edges[i].v_, &edges[i].eWeight_);
     }
     int ans = kruskal(n, m);
@@ -3666,27 +3069,21 @@ constexpr int MaxV = 1005;
 std::vector<int> G[MaxV];
 int n, m, inDegree[MaxV];
 
-bool topologicalSort()
-{
+bool topologicalSort() {
     int num = 0;
     std::queue<int> Q;
-    for (int i = 0; i < n; ++i)
-    {
-        if (inDegree[i] == 0)
-        {
+    for (int i = 0; i < n; ++i) {
+        if (inDegree[i] == 0) {
             Q.push(i);
         }
     }
-    while (!Q.empty())
-    {
+    while (!Q.empty()) {
         int u = Q.front();
         Q.pop();
-        for (int j = 0; j < G[u].size(); ++j)
-        {
+        for (int j = 0; j < G[u].size(); ++j) {
             int v = G[u][j];
             --inDegree[v];
-            if (inDegree[v] == 0)
-            {
+            if (inDegree[v] == 0) {
                 Q.push(v);
             }
         }
@@ -3700,8 +3097,7 @@ bool topologicalSort()
 namespace _10_7AOV_AOE {}
 }
 
-void TestingChapter_10()
-{
+void TestingChapter_10() {
     using namespace chapter_10_graph;
     pat_a1034::entryFindGangAndHeaders();
     pat_a1076::entryCountingNumOfForward();
@@ -3718,19 +3114,17 @@ namespace Fibonacci {
 constexpr int N = 1005;
 int dp[N];
 
-int F(int n)
-{
+int F(int n) {
     if (n == 0 || n == 1) return 1;
-    if (dp[n]) return dp[n];
-    else
-    {
+    if (dp[n])
+        return dp[n];
+    else {
         dp[n] = F(n - 1) + F(n - 2);
         return dp[n];
     }
 }
 
-void entryFibonacci()
-{
+void entryFibonacci() {
     auto ans = F(47);
     printf("%d\n", ans);
 }
@@ -3740,25 +3134,19 @@ namespace CountingTower {
 constexpr int N = 1000;
 int nt[N][N], dp[N][N];
 
-void entryCountingTower()
-{
+void entryCountingTower() {
     int n;
     scanf("%d", &n);
-    for (int i = 1; i <= n; ++i)
-    {
-        for (int j = 1; j <= i; ++j)
-        {
+    for (int i = 1; i <= n; ++i) {
+        for (int j = 1; j <= i; ++j) {
             scanf("%d", &nt[i][j]);
         }
     }
-    for (int k = 0; k <= n; ++k)
-    {
+    for (int k = 0; k <= n; ++k) {
         dp[n][k] = nt[n][k];
     }
-    for (int i = n - 1; i >= 1; --i)
-    {
-        for (int j = 1; j <= i; ++j)
-        {
+    for (int i = n - 1; i >= 1; --i) {
+        for (int j = 1; j <= i; ++j) {
             dp[i][j] = std::max(dp[i + 1][j], dp[i + 1][j + 1]) + nt[i][j];
         }
     }
@@ -3773,24 +3161,19 @@ namespace MCS {
 constexpr int N = 100'005;
 int A[N], dp[N];
 
-void entry()
-{
+void entry() {
     int n;
     scanf("%d", &n);
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         scanf("%d", &A[i]);
     }
     dp[0] = A[0];
-    for (int i = 1; i < n; ++i)
-    {
+    for (int i = 1; i < n; ++i) {
         dp[i] = std::max(A[i], dp[i - 1] + A[i]);
     }
     int k = 0;
-    for (int j = 1; j < n; ++j)
-    {
-        if (dp[j] > dp[k])
-        {
+    for (int j = 1; j < n; ++j) {
+        if (dp[j] > dp[k]) {
             k = j;
         }
     }
@@ -3802,22 +3185,17 @@ namespace LIS {
 constexpr int N = 105;
 int A[N], dp[N];
 
-void entry()
-{
+void entry() {
     int n;
     scanf("%d", &n);
-    for (int i = 1; i <= n; ++i)
-    {
+    for (int i = 1; i <= n; ++i) {
         scanf("%d", &A[i]);
     }
     int ans = -1;
-    for (int i = 1; i <= n; ++i)
-    {
+    for (int i = 1; i <= n; ++i) {
         dp[i] = 1;
-        for (int j = 1; j < i; ++j)
-        {
-            if (A[i] > A[j] && dp[j] + 1 > dp[i])
-            {
+        for (int j = 1; j < i; ++j) {
+            if (A[i] > A[j] && dp[j] + 1 > dp[i]) {
                 dp[i] = dp[j] + 1;
             }
         }
@@ -3832,29 +3210,21 @@ constexpr int N = 1005;
 char A[N], B[N];
 int dp[N][N];
 
-void entry()
-{
+void entry() {
     getLine(A + 1, N);
     getLine(B + 1, N);
     int lenA = strlen(A + 1), lenB = strlen(B + 1);
-    for (int i = 0; i <= lenA; ++i)
-    {
+    for (int i = 0; i <= lenA; ++i) {
         dp[i][0] = 0;
     }
-    for (int j = 0; j <= lenB; ++j)
-    {
+    for (int j = 0; j <= lenB; ++j) {
         dp[0][j] = 0;
     }
-    for (int i = 1; i <= lenA; ++i)
-    {
-        for (int j = 1; j <= lenB; ++j)
-        {
-            if (A[i] == B[j])
-            {
+    for (int i = 1; i <= lenA; ++i) {
+        for (int j = 1; j <= lenB; ++j) {
+            if (A[i] == B[j]) {
                 dp[i][j] = dp[i - 1][j - 1] + 1;
-            }
-            else
-            {
+            } else {
                 dp[i][j] = std::max(dp[i - 1][j], dp[i][j - 1]);
             }
         }
@@ -3872,31 +3242,24 @@ constexpr int N = 1005;
 char S[N];
 int dp[N][N];
 
-void entry()
-{
+void entry() {
     getLine(S, N);
     int len = strlen(S), ans = 1;
-//    boundary
-    for (int i = 0; i < len; ++i)
-    {
+    //    boundary
+    for (int i = 0; i < len; ++i) {
         dp[i][i] = 1;
-        if (i < len - 1)
-        {
-            if (S[i] == S[i + 1])
-            {
+        if (i < len - 1) {
+            if (S[i] == S[i + 1]) {
                 dp[i][i + 1] = 1;
                 ans = 2;
             }
         }
     }
-//    state transition equation
-    for (int L = 3; L <= len; ++L)
-    {
-        for (int i = 0; i + L - 1 < len; ++i)
-        {
+    //    state transition equation
+    for (int L = 3; L <= len; ++L) {
+        for (int i = 0; i + L - 1 < len; ++i) {
             int j = i + L - 1;
-            if (S[i] == S[j] && dp[i + 1][j - 1] == 1)
-            {
+            if (S[i] == S[j] && dp[i + 1][j - 1] == 1) {
                 dp[i][j] = 1;
                 ans = L;
             }
@@ -3912,36 +3275,27 @@ constexpr int MaxN = 1005;
 
 int G[MaxN][MaxN], dp[MaxN], n;
 
-int calcDp(int i)
-{
+int calcDp(int i) {
     if (dp[i] > 0) return dp[i];
-    for (int j = 0; j < n; ++j)
-    {
-        if (G[i][j] != INF)
-        {
+    for (int j = 0; j < n; ++j) {
+        if (G[i][j] != INF) {
             dp[i] = std::max(dp[i], calcDp(j) + G[i][j]);
         }
     }
     return dp[i];
 }
 
-int calcDp(int i, std::vector<int> choice[], int num[])
-{
+int calcDp(int i, std::vector<int> choice[], int num[]) {
     if (dp[i] > 0) return dp[i];
-    for (int j = 0; j < n; ++j)
-    {
-        if (G[i][j] != INF)
-        {
+    for (int j = 0; j < n; ++j) {
+        if (G[i][j] != INF) {
             int tmp = calcDp(j, choice, num) + G[i][j];
-            if (tmp > dp[i])
-            {
+            if (tmp > dp[i]) {
                 dp[i] = tmp;
                 choice[i].clear();
                 choice[i].push_back(j);
                 num[j] = num[i];
-            }
-            else if (tmp == dp[i])
-            {
+            } else if (tmp == dp[i]) {
                 choice[i].push_back(j);
                 num[j] += num[i];
             }
@@ -3950,14 +3304,11 @@ int calcDp(int i, std::vector<int> choice[], int num[])
     return dp[i];
 }
 
-int calcDp(int i, bool visit[])
-{
+int calcDp(int i, bool visit[]) {
     if (visit[i]) return dp[i];
     visit[i] = true;
-    for (int j = 0; j < n; ++j)
-    {
-        if (G[i][j] != INF)
-        {
+    for (int j = 0; j < n; ++j) {
+        if (G[i][j] != INF) {
             dp[i] = std::max(dp[i], calcDp(j, visit) + G[i][j]);
         }
     }
@@ -3971,35 +3322,27 @@ constexpr int MaxV = 1005;
 
 int w[MaxN], c[MaxN], dp[MaxV];
 
-void entry()
-{
+void entry() {
     int n, V;
     scanf("%d%d", &n, &V);
-    for (int i = 1; i <= n; ++i)
-    {
+    for (int i = 1; i <= n; ++i) {
         scanf("%d", &w[i]);
     }
-    for (int j = 1; j <= n; ++j)
-    {
+    for (int j = 1; j <= n; ++j) {
         scanf("%d", &c[j]);
     }
-//    boundary
-    for (int v = 0; v <= V; ++v)
-    {
+    //    boundary
+    for (int v = 0; v <= V; ++v) {
         dp[v] = 0;
     }
-    for (int i = 1; i <= n; ++i)
-    {
-        for (int v = V; v >= w[i]; --v)
-        {
+    for (int i = 1; i <= n; ++i) {
+        for (int v = V; v >= w[i]; --v) {
             dp[v] = std::max(dp[v], dp[v - w[i]] + c[i]);
         }
     }
     int max = 0;
-    for (int v = 0; v <= V; ++v)
-    {
-        if (dp[v] > max)
-        {
+    for (int v = 0; v <= V; ++v) {
+        if (dp[v] > max) {
             max = dp[v];
         }
     }
@@ -4013,11 +3356,9 @@ constexpr int Mod = 1'000'000'007;
 constexpr int P = 10'000'019;
 
 namespace _12_1Hash {
-int hashCode(string s) noexcept
-{
+int hashCode(string s) noexcept {
     int h = 0;
-    for (int i = 0; i < s.size(); ++i)
-    {
+    for (int i = 0; i < s.size(); ++i) {
         h = (h * P + s[i] - 'a') % Mod;
     }
     return h;
@@ -4025,18 +3366,14 @@ int hashCode(string s) noexcept
 }
 
 namespace _12_2KMP {
-int *getNext(char pattern[], int len)
-{
+int *getNext(char pattern[], int len) {
     int *next = new int[len];
     int j = next[0] = -1;
-    for (int i = 1; i < len; ++i)
-    {
-        while (j != -1 && pattern[i] != pattern[j + 1])
-        {
+    for (int i = 1; i < len; ++i) {
+        while (j != -1 && pattern[i] != pattern[j + 1]) {
             j = next[j];
         }
-        if (pattern[i] == pattern[j + 1])
-        {
+        if (pattern[i] == pattern[j + 1]) {
             ++j;
         }
         next[i] = j;
@@ -4044,19 +3381,15 @@ int *getNext(char pattern[], int len)
     return next;
 }
 
-bool kmpAlg(char text[], char pattern[])
-{
+bool kmpAlg(char text[], char pattern[]) {
     int n = strlen(text), m = strlen(pattern);
     auto next = getNext(pattern, m);
     int j = -1;
-    for (int i = 0; i < n; ++i)
-    {
-        while (j != -1 && text[i] != pattern[j + 1])
-        {
+    for (int i = 0; i < n; ++i) {
+        while (j != -1 && text[i] != pattern[j + 1]) {
             j = next[j];
         }
-        if (text[i] == pattern[j + 1])
-        {
+        if (text[i] == pattern[j + 1]) {
             ++j;
         }
         if (j == m - 1) return true;
@@ -4065,23 +3398,18 @@ bool kmpAlg(char text[], char pattern[])
     return false;
 }
 
-int kmpCountingTimes(char text[], char pattern[])
-{
+int kmpCountingTimes(char text[], char pattern[]) {
     int n = std::strlen(text), m = std::strlen(pattern);
     auto next = getNext(pattern, m);
     int j = -1, ans = 0;
-    for (int i = 0; i < n; ++i)
-    {
-        while (j != -1 && text[i] != pattern[j + 1])
-        {
+    for (int i = 0; i < n; ++i) {
+        while (j != -1 && text[i] != pattern[j + 1]) {
             j = next[j];
         }
-        if (text[i] == pattern[j + 1])
-        {
+        if (text[i] == pattern[j + 1]) {
             ++j;
         }
-        if (j == m - 1)
-        {
+        if (j == m - 1) {
             ++ans;
             j = next[j];
         }
@@ -4090,26 +3418,19 @@ int kmpCountingTimes(char text[], char pattern[])
     return ans;
 }
 
-int *getNextval(const char s[], int len)
-{
+int *getNextval(const char s[], int len) {
     auto next = new int[len];
     int j = next[0] = -1;
-    for (int i = 1; i < len; ++i)
-    {
-        while (j != -1 && s[i] != s[j + 1])
-        {
+    for (int i = 1; i < len; ++i) {
+        while (j != -1 && s[i] != s[j + 1]) {
             j = next[j];
         }
-        if (s[i] == s[j + 1])
-        {
+        if (s[i] == s[j + 1]) {
             ++j;
         }
-        if (j == -1 || s[i + 1] != s[j + 1])
-        {
+        if (j == -1 || s[i + 1] != s[j + 1]) {
             next[i] = j;
-        }
-        else
-        {
+        } else {
             next[i] = next[j];
         }
     }
@@ -4124,35 +3445,29 @@ namespace pat_a1057 {
 constexpr int N = 100'010;
 constexpr int NB = 316, NT = 317;
 
-
 std::stack<int> S;
 int block[NB], table[N];
 
-void peekMedian(int k)
-{
+void peekMedian(int k) {
     int sum = 0;
     int idx = 0;
-    while (sum + block[idx] < k)
-    {
+    while (sum + block[idx] < k) {
         sum += block[idx++];
     }
     int num = idx * NB;
-    while (sum + table[num] < k)
-    {
+    while (sum + table[num] < k) {
         sum += table[num++];
     }
     printf("%d\n", num);
 }
 
-void push(int x)
-{
+void push(int x) {
     S.push(x);
     ++block[x / NB];
     ++table[x];
 }
 
-void pop()
-{
+void pop() {
     int x = S.top();
     S.pop();
     --block[x / NB];
@@ -4160,32 +3475,29 @@ void pop()
     printf("%d\n", x);
 }
 
-void entry()
-{
+void entry() {
     int x, query;
     char cmd[20];
     scanf("%d", &query);
-    for (int i = 0; i < query; ++i)
-    {
+    for (int i = 0; i < query; ++i) {
         scanf("%s", cmd);
-        if (std::strcmp(cmd, "Push") == 0)
-        {
+        if (std::strcmp(cmd, "Push") == 0) {
             scanf("%d", &x);
             push(x);
-        }
-        else if (std::strcmp(cmd, "Pop") == 0)
-        {
-            if (S.empty()) printf("Invalid\n");
-            else pop();
-        }
-        else
-        {
-            if (S.empty()) printf("Invalid\n");
+        } else if (std::strcmp(cmd, "Pop") == 0) {
+            if (S.empty())
+                printf("Invalid\n");
             else
-            {
+                pop();
+        } else {
+            if (S.empty())
+                printf("Invalid\n");
+            else {
                 int k = S.size();
-                if (k % 2) k = (k + 1) / 2;
-                else k = k / 2;
+                if (k % 2)
+                    k = (k + 1) / 2;
+                else
+                    k = k / 2;
                 peekMedian(k);
             }
         }
@@ -4196,34 +3508,27 @@ void entry()
 
 namespace _13_2BIT {
 
-constexpr inline int lowBit(int x) noexcept
-{
+constexpr inline int lowBit(int x) noexcept {
     return x & (-x);
 }
 
-void testingLowBit()
-{
-    for (int i = 0; i < 100; ++i)
-    {
+void testingLowBit() {
+    for (int i = 0; i < 100; ++i) {
         printf("%d ", lowBit(i));
     }
     printf("\n");
 }
 
-int getSum(int x, int *c)
-{
+int getSum(int x, int *c) {
     int sum = 0;
-    for (int i = x; i > 0; i -= lowBit(i))
-    {
+    for (int i = x; i > 0; i -= lowBit(i)) {
         sum += c[i];
     }
     return sum;
 }
 
-void update(int x, int v, int *c, int n)
-{
-    for (int i = 0; i <= n; i += lowBit(i))
-    {
+void update(int x, int v, int *c, int n) {
+    for (int i = 0; i <= n; i += lowBit(i)) {
         c[i] += v;
     }
 }
@@ -4232,36 +3537,28 @@ namespace apply_1 {
 constexpr int MaxN = 100'010;
 int c[MaxN];
 
-constexpr inline int lowbit(int x) noexcept
-{
+constexpr inline int lowbit(int x) noexcept {
     return x & (-x);
 }
 
-
-void update(int x, int v, int n)
-{
-    for (int i = x; i <= n; i += lowbit(x))
-    {
+void update(int x, int v, int n) {
+    for (int i = x; i <= n; i += lowbit(x)) {
         c[i] += v;
     }
 }
 
-int getSum(int x)
-{
+int getSum(int x) {
     int sum = 0;
-    for (int i = x; i > 0; i -= lowbit(i))
-    {
+    for (int i = x; i > 0; i -= lowbit(i)) {
         sum += c[i];
     }
     return sum;
 }
 
-void entry()
-{
+void entry() {
     int x, n;
     scanf("%d", &n);
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         scanf("%d", &x);
         update(x, 1, n);
         printf("%d\n", getSum(x - 1));
@@ -4271,75 +3568,59 @@ void entry()
 
 namespace apply_2 {
 constexpr int MaxN = 100'010;
-struct Node
-{
+struct Node {
     int val_, pos_;
 };
 
-bool operator<(const Node &lhs, const Node &rhs) noexcept
-{
+bool operator<(const Node &lhs, const Node &rhs) noexcept {
     return lhs.val_ < rhs.val_;
 }
 
 Node tmp[MaxN];
 int A[MaxN], c[MaxN];
 
-constexpr inline int lowbit(int x) noexcept
-{
+constexpr inline int lowbit(int x) noexcept {
     return x & (-x);
 }
 
-void update(int x, int v, int n)
-{
-    for (int i = x; i <= n; i += lowbit(i))
-    {
+void update(int x, int v, int n) {
+    for (int i = x; i <= n; i += lowbit(i)) {
         c[i] += v;
     }
 }
 
-int getSum(int x)
-{
+int getSum(int x) {
     int sum = 0;
-    for (int i = x; i > 0; i -= lowbit(x))
-    {
+    for (int i = x; i > 0; i -= lowbit(x)) {
         sum += c[i];
     }
     return sum;
 }
 
-void entry()
-{
+void entry() {
     int n;
     scanf("%d", &n);
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         scanf("%d", &tmp[i].val_);
         tmp[i].pos_ = i;
     }
     std::sort(tmp, tmp + n);
-    for (int i = 0; i < n; ++i)
-    {
-        if (i == 0 || tmp[i].val_ != tmp[i - 1].val_)
-        {
+    for (int i = 0; i < n; ++i) {
+        if (i == 0 || tmp[i].val_ != tmp[i - 1].val_) {
             A[tmp[i].pos_] = i + 1;
-        }
-        else
-        {
+        } else {
             A[tmp[i].pos_] = A[tmp[i - 1].pos_];
         }
     }
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         update(A[i], 1, n);
         printf("%d\n", getSum(A[i] - 1));
     }
 }
 
-int findKthElement(int K)
-{
+int findKthElement(int K) {
     int lo = 1, hi = MaxN, mid;
-    while (lo < hi)
-    {
+    while (lo < hi) {
         mid = (lo + hi) / 2;
         getSum(mid) >= K ? hi = mid : lo = mid + 1;
     }
@@ -4349,8 +3630,7 @@ int findKthElement(int K)
 }
 }
 
-void TestingChapter_11_12_13()
-{
+void TestingChapter_11_12_13() {
     using namespace chapter_11_dynamic_programming;
     using namespace chapter_12_string;
     using namespace chapter_13_special_topic;
@@ -4367,8 +3647,7 @@ void TestingChapter_11_12_13()
     _13_2BIT::apply_2::entry();
 }
 
-int main(int argc, char *argv[])
-{
+int main(int argc, char *argv[]) {
     TestingChapter_3();
     TestingChapter_4();
     TestingChapter_5();

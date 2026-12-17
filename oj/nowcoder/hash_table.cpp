@@ -3,34 +3,25 @@
 //
 #include "../utilities.hpp"
 
-class hash_table
-{
+class hash_table {
 public:
-
-    void put(int k, int v)
-    {
-        if (data.contains(k))
-        {
+    void put(int k, int v) {
+        if (data.contains(k)) {
             data[k].value = v;
             data[k].time_stamp = ++cnt;
-        }
-        else
-        {
+        } else {
             data.insert({k, {v, ++cnt}});
         }
     }
 
-    void setAll(int v)
-    {
+    void setAll(int v) {
         set_all_value = v;
         set_all_time = ++cnt;
     }
 
     [[nodiscard]]
-    int get(int k) const
-    {
-        if (!data.contains(k))
-            return -1;
+    int get(int k) const {
+        if (!data.contains(k)) return -1;
 
         auto tmp = data.at(k);
         if (tmp.time_stamp > set_all_time)
@@ -38,9 +29,9 @@ public:
         else
             return set_all_value;
     }
+
 private:
-    struct node
-    {
+    struct node {
         int value;
         int time_stamp;
     };
@@ -51,16 +42,13 @@ private:
     int cnt{0};
 };
 
-void entry()
-{
+void entry() {
     int n, op, key, val;
     scanf("%d", &n);
     hash_table kv;
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         scanf("%d", &op);
-        switch (op)
-        {
+        switch (op) {
             case 1:
                 scanf("%d%d", &key, &val);
                 kv.put(key, val);
@@ -78,16 +66,7 @@ void entry()
     }
 }
 
-
-
-
-
-
-
-
-
-int main()
-{
+int main() {
     entry();
     return 0;
 }

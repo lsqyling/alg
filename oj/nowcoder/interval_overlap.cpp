@@ -16,60 +16,42 @@ namespace lso {
 
 constexpr int N = 10'005;
 
-struct node
-{
+struct node {
     int start;
     int end;
 };
 
 node line[N];
 
-auto cmp = [](node a, node b) {
-    return a.start < b.start;
-};
+auto cmp = [](node a, node b) { return a.start < b.start; };
 
-void entry()
-{
+void entry() {
     int n;
     scanf("%d", &n);
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         scanf("%d%d", &line[i].start, &line[i].end);
     }
 
     std::sort(line, line + n, cmp);
 
-
     std::priority_queue<int, std::vector<int>, std::greater<>> queue;
     int max = 0;
 
-    for (int i = 0; i < n; ++i)
-    {
-        while (!queue.empty())
-        {
+    for (int i = 0; i < n; ++i) {
+        while (!queue.empty()) {
             auto tmp = queue.top();
-            if (tmp > line[i].start)
-                break;
+            if (tmp > line[i].start) break;
             queue.pop();
         }
         queue.push(line[i].end);
-        if (max < queue.size())
-            max = (int)queue.size();
+        if (max < queue.size()) max = (int)queue.size();
     }
 
     std::cout << max;
 }
 }
 
-
-
-
-
-
-
-int main()
-{
+int main() {
     lso::entry();
     return 0;
 }
-

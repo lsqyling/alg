@@ -9,11 +9,9 @@
  */
 
 // find x in arr[L, R], returns the pos of x, otherwise returns -1;
-int find(const std::vector<int> &arr, int x)
-{
+int find(const std::vector<int> &arr, int x) {
     int l = 0, r = arr.size() - 1, m;
-    while (l <= r)
-    {
+    while (l <= r) {
         m = l + ((r - l) >> 1);
         if (x < arr[m])
             r = m - 1;
@@ -25,47 +23,37 @@ int find(const std::vector<int> &arr, int x)
     return -1;
 }
 
-
 //  find >= x in arr[L, R], returns the pos, otherwise -1 instead.
-int find_left(const std::vector<int> &arr, int x)
-{
+int find_left(const std::vector<int> &arr, int x) {
     int l = 0, r = arr.size() - 1, m;
     int pos = -1;
-    while (l <= r)
-    {
+    while (l <= r) {
         m = l + (r - l) / 2;
-        if (x <= arr[m])
-        {
+        if (x <= arr[m]) {
             pos = m;
             r = m - 1;
-        }
-        else
+        } else
             l = m + 1;
     }
     return pos;
 }
 
 //  find <= x in arr[L, R], returns the rightmost pos, otherwise -1 instead.
-int find_right(const std::vector<int> &arr, int x)
-{
+int find_right(const std::vector<int> &arr, int x) {
     int l = 0, r = arr.size() - 1, m;
     int pos = -1;
-    while (l <= r)
-    {
+    while (l <= r) {
         m = l + (r - l) / 2;
-        if (arr[m] <= x)
-        {
+        if (arr[m] <= x) {
             pos = m;
             l = m + 1;
-        }
-        else
+        } else
             r = m - 1;
     }
     return pos;
 }
 
-void test_finds()
-{
+void test_finds() {
     std::vector<int> arr{0, 3, 4, 6, 8, 12, 15, 21, 21, 21, 23, 25};
     std::cout << std::format("23 pos: {}\n", find(arr, 23));
     std::cout << std::format("22 pos: {}\n", find(arr, 22));
@@ -78,7 +66,7 @@ namespace leetcode_33 {
 // 33. Search in Rotated Sorted Array
 class Solution {
 public:
-    int search(std::vector<int>& nums, int target) {
+    int search(std::vector<int> &nums, int target) {
         int left = 0, right = nums.size() - 1;
         while (left <= right) {
             int mid = left + (right - left) / 2;
@@ -91,17 +79,14 @@ public:
                 // 左部分 [left, mid] 有序
                 if (nums[left] <= target && target < nums[mid]) {
                     right = mid - 1;
-                }
-                else {
+                } else {
                     left = mid + 1;
                 }
-            }
-            else {
+            } else {
                 // 右部分有序
                 if (nums[mid] < target && target <= nums[right]) {
                     left = mid + 1;
-                }
-                else {
+                } else {
                     right = mid - 1;
                 }
             }
@@ -115,7 +100,7 @@ namespace leetcode_34 {
 // 34. Find First and Last Position of Element in Sorted Array
 class Solution {
 public:
-    std::vector<int> searchRange(std::vector<int>& nums, int target) {
+    std::vector<int> searchRange(std::vector<int> &nums, int target) {
         if (nums.empty()) {
             return {-1, -1};
         }
@@ -134,11 +119,9 @@ public:
             if (target == nums[mid]) {
                 pos = mid;
                 right = mid - 1;
-            }
-            else if (nums[mid] < target) {
+            } else if (nums[mid] < target) {
                 left = mid + 1;
-            }
-            else {
+            } else {
                 right = mid - 1;
             }
         }
@@ -152,11 +135,9 @@ public:
             if (nums[mid] == target) {
                 pos = mid;
                 left = mid + 1;
-            }
-            else if (nums[mid] < target) {
+            } else if (nums[mid] < target) {
                 left = mid + 1;
-            }
-            else {
+            } else {
                 right = mid - 1;
             }
         }
@@ -169,14 +150,13 @@ namespace leetcode_35 {
 // 35. Search Insert Position
 class Solution {
 public:
-    int searchInsert(std::vector<int>& nums, int target) {
+    int searchInsert(std::vector<int> &nums, int target) {
         int left = 0, right = nums.size();
         while (left < right) {
             int mid = left + (right - left) / 2;
             if (nums[mid] >= target) {
                 right = mid;
-            }
-            else {
+            } else {
                 left = mid + 1;
             }
         }
@@ -187,31 +167,25 @@ public:
 
 namespace leetcode_162 {
 //162. Find Peak Element
-class Solution
-{
+class Solution {
 public:
-    int findPeakElement(std::vector<int> &nums)
-    {
+    int findPeakElement(std::vector<int> &nums) {
         int n = nums.size();
-        if (n == 1)
-            return 0;
-        if (nums[0] > nums[1])
-            return 0;
-        if (nums[n-1] > nums[n-2])
-            return n - 1;
+        if (n == 1) return 0;
+        if (nums[0] > nums[1]) return 0;
+        if (nums[n - 1] > nums[n - 2]) return n - 1;
 
         int l = 0, r = n - 1, m;
-        while (l <= r)
-        {
+        while (l <= r) {
             m = l + (r - l) / 2;
-            if (nums[m+1] > nums[m])
-                l = m;
-            else if (nums[m-1] > nums[m])
-                r = m;
+            if (nums[m + 1] > nums[m])
+                l = m + 1;
+            else if (nums[m - 1] > nums[m])
+                r = m - 1;
             else
                 return m;
         }
-        return  -1;
+        return -1;
     }
 };
 }
@@ -229,8 +203,7 @@ public:
             if (mid * mid <= x) {
                 ans = mid;
                 left = mid + 1;
-            }
-            else {
+            } else {
                 right = mid - 1;
             }
         }
@@ -242,8 +215,8 @@ public:
             return x;
         }
         int64_t r = x;
-        // 收敛的条件是 f(r) >= 0 => r > r / x;
-        while (r > r / x) {
+        // 收敛的条件是 r <= x / r（整数除法下等价于 r*r <= x）
+        while (r > x / r) {
             r = (r + x / r) / 2;
         }
         return static_cast<int>(r);
@@ -255,7 +228,7 @@ namespace leetcode_74 {
 // 74. 搜索二维矩阵
 class Solution {
 public:
-    bool searchMatrix(std::vector<std::vector<int>>& matrix, int target) {
+    bool searchMatrix(std::vector<std::vector<int>> &matrix, int target) {
         int m = matrix.size();
         int n = matrix[0].size();
 
@@ -266,9 +239,12 @@ public:
             int row = mid / n;
             int col = mid % n;
             int val = matrix[row][col];
-            if (val == target) return true;
-            else if (val < target) left = mid + 1;
-            else right = mid - 1;
+            if (val == target)
+                return true;
+            else if (val < target)
+                left = mid + 1;
+            else
+                right = mid - 1;
         }
         return false;
     }
@@ -279,7 +255,7 @@ namespace leetcode_81 {
 // 81. 搜索旋转排序数组 II
 class Solution {
 public:
-    bool search(std::vector<int>& nums, int target) {
+    bool search(std::vector<int> &nums, int target) {
         int left = 0;
         int right = nums.size() - 1;
 
@@ -290,20 +266,16 @@ public:
             if (nums[left] == nums[mid] && nums[mid] == nums[right]) {
                 ++left;
                 --right;
-            }
-            else if (nums[left] <= nums[mid]) {
+            } else if (nums[left] <= nums[mid]) {
                 if (nums[left] <= target && target < nums[mid]) {
                     right = mid - 1;
-                }
-                else {
+                } else {
                     left = mid + 1;
                 }
-            }
-            else {
+            } else {
                 if (nums[mid] < target && target <= nums[right]) {
                     left = mid + 1;
-                }
-                else {
+                } else {
                     right = mid - 1;
                 }
             }
@@ -314,30 +286,8 @@ public:
 };
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-int main()
-{
+int main() {
     test_finds();
 
     return 0;
 }
-
-
-
-
-
-
-
-
-

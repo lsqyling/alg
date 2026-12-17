@@ -16,11 +16,9 @@ namespace leetcode_56 {
 // 56. 合并区间
 class Solution {
 public:
-    std::vector<std::vector<int>> merge(std::vector<std::vector<int>>& intervals) {
+    std::vector<std::vector<int>> merge(std::vector<std::vector<int>> &intervals) {
         // 第一步：按起始位置排序
-        auto cmp = [](const std::vector<int> &a, const std::vector<int> &b) {
-            return a[0] < b[0];
-        };
+        auto cmp = [](const std::vector<int> &a, const std::vector<int> &b) { return a[0] < b[0]; };
         std::sort(intervals.begin(), intervals.end(), cmp);
 
         // 第二步：合并重叠区间
@@ -35,8 +33,7 @@ public:
             if (curr_start <= lastend) {
                 // 重叠或相连，合并
                 last_overlap[1] = std::max(lastend, curr_end);
-            }
-            else {
+            } else {
                 // 不重叠，加入新区间
                 overlap.push_back(intervals[i]);
             }
@@ -50,7 +47,7 @@ namespace leetcode_57 {
 // v57. 插入区间
 class Solution {
 public:
-    std::vector<std::vector<int>> insert(std::vector<std::vector<int>>& intervals, std::vector<int>& newInterval) {
+    std::vector<std::vector<int>> insert(std::vector<std::vector<int>> &intervals, std::vector<int> &newInterval) {
         std::vector<std::vector<int>> result;
         int i = 0, n = intervals.size();
 
@@ -61,9 +58,9 @@ public:
         }
         // 2. Merge all overlapping intervals with newInterval
         // Now intervals[i][0] <= newInterval[1] (they may overlap)
-        while (i < n && intervals[i][0] < newInterval[1]) {
+        while (i < n && intervals[i][0] <= newInterval[1]) {
             newInterval[0] = std::min(newInterval[0], intervals[i][0]);
-            newInterval[1] = std::min(newInterval[1], intervals[i][1]);
+            newInterval[1] = std::max(newInterval[1], intervals[i][1]);
             ++i;
         }
         result.push_back(newInterval);
@@ -76,35 +73,6 @@ public:
     }
 };
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 int main() {
     return 0;

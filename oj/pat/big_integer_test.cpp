@@ -11,58 +11,46 @@ const std::string data_sum = "../pat/big_number_sum.data";
 const std::string data_multi = "../pat/big_number_multi.data";
 const std::string data_multi_by_long = "../pat/big_number_multi_bylong.data";
 
-void generate_bignum_datafile(long many)
-{
+void generate_bignum_datafile(long many) {
     std::ofstream fout(src_data, std::ofstream::out);
     static std::default_random_engine e;
-    static std::uniform_int_distribution<uint64_t > u(0x3fff'ffff'ffff'ffffL,
-                                                      0x7fff'ffff'ffff'ffffL);
-    for (int i = 0; i < many; ++i)
-    {
+    static std::uniform_int_distribution<uint64_t> u(0x3fff'ffff'ffff'ffffL, 0x7fff'ffff'ffff'ffffL);
+    for (int i = 0; i < many; ++i) {
         fout << u(e) << " " << u(e) << "\n";
     }
 }
 
-void generate_bignum_sum_multi_datafile()
-{
+void generate_bignum_sum_multi_datafile() {
     std::ifstream fin(src_data, std::ifstream::in);
     std::ofstream fout(data_sum, std::ofstream::out);
     std::ofstream fos(data_multi, std::ofstream::out);
     bigi::big_integer n1, n2;
-    while (fin >> n1 >> n2)
-    {
+    while (fin >> n1 >> n2) {
         fout << n1 << " " << n2 << " " << (n1 + n2) << "\n";
         fos << n1 << " " << n2 << " " << (n1 * n2) << "\n";
     }
 }
 
-
-void generate_bignum_multi_bylong_datafile()
-{
+void generate_bignum_multi_bylong_datafile() {
     std::ifstream fin(src_data, std::ifstream::in);
     std::ofstream fout(data_multi_by_long, std::ofstream::out);
     bigi::big_integer n1;
     long n2;
-    while (fin >> n1 >> n2)
-    {
+    while (fin >> n1 >> n2) {
         fout << n1 << " " << n2 << " " << (n1 * n2) << "\n";
     }
 }
 
-bool judge_same(const std::string &path1, const std::string &path2)
-{
+bool judge_same(const std::string &path1, const std::string &path2) {
     std::ifstream if1(path1, std::ifstream::in);
     std::ifstream if2(path2, std::ifstream::in);
     std::string line1, line2;
-    while (1)
-    {
+    while (1) {
 
         std::getline(if1, line1);
         std::getline(if2, line2);
-        if (if1.eof() && if2.eof())
-            break;
-        if (line1 != line2)
-        {
+        if (if1.eof() && if2.eof()) break;
+        if (line1 != line2) {
             std::cout << line1 << std::endl;
             std::cout << line2 << std::endl;
             return false;
@@ -71,8 +59,7 @@ bool judge_same(const std::string &path1, const std::string &path2)
     return true;
 }
 
-void test_bignum_file()
-{
+void test_bignum_file() {
     generate_bignum_datafile(N);
     generate_bignum_sum_multi_datafile();
     generate_bignum_multi_bylong_datafile();
@@ -83,8 +70,7 @@ void test_bignum_file()
         std::cout << "No" << std::endl;
 }
 
-void test_remove_front_zero()
-{
+void test_remove_front_zero() {
     std::string s = "0000abcdefj0";
     std::string s1 = "0c0101010";
     std::string s2 = "abc00000";
@@ -95,18 +81,10 @@ void test_remove_front_zero()
     bigi::remove_front_zero(s2);
     bigi::remove_front_zero(s3);
     bigi::remove_front_zero(s4);
-    std::cout << s << "\n"
-              << s1 << "\n"
-              << s2 << "\n"
-              << s3 << "\n"
-              << s4 << "\n";
+    std::cout << s << "\n" << s1 << "\n" << s2 << "\n" << s3 << "\n" << s4 << "\n";
 }
 
-
-
-
-int main(int argc, char **argv)
-{
+int main(int argc, char **argv) {
 
     bigi::big_integer n1 = 0, n2 = 10;
     std::string sn1 = "5218296995529832183", sn2 = "7068641233167674308";
@@ -118,7 +96,4 @@ int main(int argc, char **argv)
     test_remove_front_zero();
 
     return 0;
-
 }
-
-

@@ -1,8 +1,7 @@
 #include <iostream>
 using namespace std;
 
-void combination(int a[], int n, int m, int b[], int M)
-{
+void combination(int a[], int n, int m, int b[], int M) {
     if (m == 0) {
         for (int i = 0; i < M; i++) {
             cout << b[i] << " ";
@@ -17,8 +16,7 @@ void combination(int a[], int n, int m, int b[], int M)
     }
 }
 
-int main()
-{
+int main() {
     int a[6] = {3, 4, 5, 6, 8, 9};
     int b[4];
     combination(a, 6, 4, b, 4);

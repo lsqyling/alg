@@ -1,6 +1,5 @@
 #include "../utilities.hpp"
 
-
 /**
  * 回溯算法（Backtracking）是一种系统地搜索所有（或部分）候选解的算法策略，
  * 常用于解决组合、排列、子集、约束满足等问题。它的核心思想是： “试错 + 撤销” —— 尝试每一种可能的选择，
@@ -18,10 +17,10 @@ namespace leetcode_37 {
 // 37. Sudoku Solver
 class Solution {
 public:
-    void solveSudoku(std::vector<std::vector<char>>& board) {
+    void solveSudoku(std::vector<std::vector<char>> &board) {
         backtrack(board);
     }
-    bool backtrack(std::vector<std::vector<char>>& board) {
+    bool backtrack(std::vector<std::vector<char>> &board) {
         for (int i = 0; i < 9; ++i) {
             for (int j = 0; j < 9; ++j) {
                 if (board[i][j] == '.') {
@@ -58,7 +57,7 @@ public:
         int startcol = (col / 3) * 3;
         for (int i = 0; i < 3; ++i) {
             for (int j = 0; j < 3; ++j) {
-                if (board[startrow+i][startcol+j] == c) {
+                if (board[startrow + i][startcol + j] == c) {
                     return false;
                 }
             }
@@ -72,7 +71,7 @@ namespace leetcode_39 {
 // 39. Combination Sum
 class Solution {
 public:
-    std::vector<std::vector<int>> combinationSum(std::vector<int>& candidates, int target) {
+    std::vector<std::vector<int>> combinationSum(std::vector<int> &candidates, int target) {
         std::vector<std::vector<int>> result;
         std::vector<int> path;
         // 用于剪枝优化
@@ -81,8 +80,8 @@ public:
         return result;
     }
 
-    void backtrack(const std::vector<int> &candidates, int target,
-                   int index, std::vector<int> &path, std::vector<std::vector<int>> &result) {
+    void backtrack(const std::vector<int> &candidates, int target, int index, std::vector<int> &path,
+                   std::vector<std::vector<int>> &result) {
         if (target == 0) {
             result.push_back(path);
             return;
@@ -94,9 +93,8 @@ public:
             }
             path.push_back(candidates[i]);
             backtrack(candidates, target - candidates[i], i, path, result);
-            path.pop_back();// 回溯
+            path.pop_back(); // 回溯
         }
-
     }
 };
 }
@@ -105,7 +103,7 @@ namespace leetcode_40 {
 // 40. Combination Sum II
 class Solution {
 public:
-    std::vector<std::vector<int>> combinationSum2(std::vector<int>& candidates, int target) {
+    std::vector<std::vector<int>> combinationSum2(std::vector<int> &candidates, int target) {
         std::vector<int> path;
         std::vector<std::vector<int>> result;
         // 排序是去重和剪枝的前提
@@ -113,8 +111,8 @@ public:
         backtrack(candidates, target, 0, path, result);
         return result;
     }
-    void backtrack(const std::vector<int> &candidates, int target,
-                   int index, std::vector<int> &path, std::vector<std::vector<int>> &result) {
+    void backtrack(const std::vector<int> &candidates, int target, int index, std::vector<int> &path,
+                   std::vector<std::vector<int>> &result) {
         if (target == 0) {
             result.push_back(path);
             return;
@@ -125,7 +123,7 @@ public:
                 break;
             }
             // 去重：跳过同一层中重复的元素
-            if (i > index && candidates[i] == candidates[i-1]) {
+            if (i > index && candidates[i] == candidates[i - 1]) {
                 continue;
             }
             path.push_back(candidates[i]);
@@ -152,12 +150,11 @@ public:
         return result;
     }
 
-    void backtrack(int row, int n, std::vector<std::string> &board,
-                   std::vector<bool> &col, std::vector<bool> &diag1, std::vector<bool> &diag2,
-                   std::vector<std::vector<std::string>> &result) {
+    void backtrack(int row, int n, std::vector<std::string> &board, std::vector<bool> &col, std::vector<bool> &diag1,
+                   std::vector<bool> &diag2, std::vector<std::vector<std::string>> &result) {
         if (row == n) {
             result.push_back(board); // 找到一个解
-            return ;
+            return;
         }
         for (int j = 0; j < n; ++j) {
             if (col[j] || diag1[row - j + n - 1] || diag2[row + j]) {
@@ -167,16 +164,16 @@ public:
             // 放置皇后
             board[row][j] = 'Q';
             col[j] = true;
-            diag1[row-j+n-1] = true;
-            diag2[row+j] = true;
+            diag1[row - j + n - 1] = true;
+            diag2[row + j] = true;
             // 递归下一行
             backtrack(row + 1, n, board, col, diag1, diag2, result);
 
             // 回溯
             board[row][j] = '.';
             col[j] = false;
-            diag1[row-j+n-1] = false;
-            diag2[row+j] = false;
+            diag1[row - j + n - 1] = false;
+            diag2[row + j] = false;
         }
     }
 };
@@ -195,12 +192,11 @@ public:
         return count;
     }
 
-    void backtrack(int row, int n,
-                   std::vector<bool> &col, std::vector<bool> &diag1, std::vector<bool> &diag2,
+    void backtrack(int row, int n, std::vector<bool> &col, std::vector<bool> &diag1, std::vector<bool> &diag2,
                    int &count) {
         if (row == n) {
             ++count;
-            return ;
+            return;
         }
         for (int j = 0; j < n; ++j) {
             int d1 = row - j + n - 1;
@@ -233,6 +229,7 @@ public:
         backtrack(1, n, k, path, result);
         return result;
     }
+
 private:
     void backtrack(int start, int n, int k, std::vector<int> &path, std::vector<std::vector<int>> &result) {
         if (path.size() == k) {
@@ -255,7 +252,7 @@ namespace leetcode_78 {
 // 78. 子集
 class Solution {
 public:
-    std::vector<std::vector<int>> subsets(std::vector<int>& nums) {
+    std::vector<std::vector<int>> subsets(std::vector<int> &nums) {
         std::vector<std::vector<int>> result;
         std::vector<int> path;
 
@@ -264,7 +261,7 @@ public:
     }
 
     // 迭代法-二进制枚举
-    std::vector<std::vector<int>> subsets_binary_enumeration(std::vector<int>& nums) {
+    std::vector<std::vector<int>> subsets_binary_enumeration(std::vector<int> &nums) {
         std::vector<std::vector<int>> result;
         int n = static_cast<int>(nums.size());
 
@@ -281,9 +278,9 @@ public:
         return result;
     }
 
-
 private:
-    void backtrack(int start, const std::vector<int> &nums, std::vector<int> &path, std::vector<std::vector<int>> &result) {
+    void backtrack(int start, const std::vector<int> &nums, std::vector<int> &path,
+                   std::vector<std::vector<int>> &result) {
         // 每个递归状态都是一个子集
         result.push_back(path);
         for (int i = start; i < nums.size(); ++i) {
@@ -294,24 +291,6 @@ private:
     }
 };
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 int main(int argc, char *argv[]) {
     return 0;

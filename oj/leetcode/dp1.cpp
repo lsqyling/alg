@@ -7,34 +7,32 @@
  *
 */
 
-
 namespace leetcode_44 {
 // 44. Wildcard Matching
 class Solution {
 public:
     bool isMatch(std::string s, std::string p) {
-         int m = s.size(), n = p.size();
-         // 定义 dp[i][j] 表示 s 的前 i 个字符和 p 的前 j 个字符是否匹配。
-         std::vector<std::vector<bool>> dp(m + 1, std::vector<bool>(n + 1, false));
-         // 空字符串和空模式匹配
-         dp[0][0] = true;
-         // 处理模式以 * 开头的情况，例如 "***a"
-         for (int j = 1; j <= n; ++j) {
-             if (p[j-1] == '*') {
-                 dp[0][j] = dp[0][j-1];
-             }
-         }
-         for (int i = 1; i <= m; ++i) {
-             for (int j = 1; j <= n; ++j) {
-                 if (p[j-1] == '?' || p[j-1] == s[i-1]) {
-                     dp[i][j] = dp[i-1][j-1];
-                 }
-                 else if (p[j-1] == '*') {
-                     dp[i][j] = dp[i-1][j] || dp[i][j-1];
-                 }
-             }
-         }
-         return dp[m][n];
+        int m = s.size(), n = p.size();
+        // 定义 dp[i][j] 表示 s 的前 i 个字符和 p 的前 j 个字符是否匹配。
+        std::vector<std::vector<bool>> dp(m + 1, std::vector<bool>(n + 1, false));
+        // 空字符串和空模式匹配
+        dp[0][0] = true;
+        // 处理模式以 * 开头的情况，例如 "***a"
+        for (int j = 1; j <= n; ++j) {
+            if (p[j - 1] == '*') {
+                dp[0][j] = dp[0][j - 1];
+            }
+        }
+        for (int i = 1; i <= m; ++i) {
+            for (int j = 1; j <= n; ++j) {
+                if (p[j - 1] == '?' || p[j - 1] == s[i - 1]) {
+                    dp[i][j] = dp[i - 1][j - 1];
+                } else if (p[j - 1] == '*') {
+                    dp[i][j] = dp[i - 1][j] || dp[i][j - 1];
+                }
+            }
+        }
+        return dp[m][n];
     }
 };
 }
@@ -53,11 +51,11 @@ public:
         // dp[i][j] = dp[i-1][j] + dp[i][j-1]
         for (int i = 1; i < m; ++i) {
             for (int j = 1; j < n; ++j) {
-                dp[i][j] = dp[i-1][j] + dp[i][j-1];
+                dp[i][j] = dp[i - 1][j] + dp[i][j - 1];
             }
         }
 
-        return dp[m-1][n-1];
+        return dp[m - 1][n - 1];
     }
 };
 }
@@ -66,12 +64,12 @@ namespace leetcode_63 {
 // 63. 不同路径 II
 class Solution {
 public:
-    int uniquePathsWithObstacles(std::vector<std::vector<int>>& obstacleGrid) {
+    int uniquePathsWithObstacles(std::vector<std::vector<int>> &obstacleGrid) {
         int m = obstacleGrid.size();
         int n = obstacleGrid[0].size();
 
         // 起点或终点有障碍，直接返回 0
-        if (obstacleGrid[0][0] == 1 || obstacleGrid[m-1][n-1] == 1) {
+        if (obstacleGrid[0][0] == 1 || obstacleGrid[m - 1][n - 1] == 1) {
             return 0;
         }
         // 设 dp[i][j] 表示从 (0,0) 到 (i,j) 的不同路径数。
@@ -81,14 +79,14 @@ public:
         // 初始化第一行
         for (int j = 1; j < n; ++j) {
             if (obstacleGrid[0][j] == 0) {
-                dp[0][j] = dp[0][j-1]; // 只能从左边来
+                dp[0][j] = dp[0][j - 1]; // 只能从左边来
             }
             // 否则保持0（有障碍）
         }
         // 初始化第一列
         for (int i = 1; i < m; ++i) {
             if (obstacleGrid[i][0] == 0) {
-                dp[i][0] = dp[i-1][0]; // 只能从上面来
+                dp[i][0] = dp[i - 1][0]; // 只能从上面来
             }
             // 否则保持0 （有障碍）
         }
@@ -96,13 +94,13 @@ public:
         for (int i = 1; i < m; ++i) {
             for (int j = 1; j < n; ++j) {
                 if (obstacleGrid[i][j] == 0) {
-                    dp[i][j] = dp[i-1][j] + dp[i][j-1];
+                    dp[i][j] = dp[i - 1][j] + dp[i][j - 1];
                 }
                 // 否则 dp[i][j] 保持 0
             }
         }
 
-        return dp[m-1][n-1];
+        return dp[m - 1][n - 1];
     }
 };
 }
@@ -131,24 +129,22 @@ class Solution {
 public:
     bool isInterleave(std::string s1, std::string s2, std::string s3) {
         int m = s1.size(), n = s2.size();
-        if (m + n != s3.size())
-            return false;
-        // dp[i][j]: s1 前 i 个 + s2 前 j 个 能否交错形成 s3 前 i + j个? 
+        if (m + n != s3.size()) return false;
+        // dp[i][j]: s1 前 i 个 + s2 前 j 个 能否交错形成 s3 前 i + j个?
         std::vector<std::vector<bool>> dp(m + 1, std::vector<bool>(n + 1, false));
         dp[0][0] = true;
 
         for (int i = 0; i <= m; ++i) {
             for (int j = 0; j <= n; ++j) {
-                if (i == 0 && j == 0)
-                    continue;
+                if (i == 0 && j == 0) continue;
                 int k = i + j - 1; // s3 当前下标
 
                 // 从 s1 取
-                if (i > 0 && dp[i-1][j] && s1[i-1] == s3[k]) {
+                if (i > 0 && dp[i - 1][j] && s1[i - 1] == s3[k]) {
                     dp[i][j] = true;
                 }
                 // 从 s2 取
-                if (j > 0 && dp[i][j-1] && s2[j-1] == s3[k]) {
+                if (j > 0 && dp[i][j - 1] && s2[j - 1] == s3[k]) {
                     dp[i][j] = true;
                 }
             }
@@ -158,40 +154,6 @@ public:
     }
 };
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 int main(int argc, char *argv[]) {
     return 0;

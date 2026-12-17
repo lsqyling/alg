@@ -15,12 +15,9 @@ constexpr int kN = 25;
 int n, V, max_value = 0;
 int w[kN], c[kN];
 
-void Dfs(int index, int sum_w, int sum_c)
-{
-    if (index == n)
-    {
-        if (sum_w <= V && sum_c > max_value)
-        {
+void Dfs(int index, int sum_w, int sum_c) {
+    if (index == n) {
+        if (sum_w <= V && sum_c > max_value) {
             max_value = sum_c;
         }
         return;
@@ -29,47 +26,37 @@ void Dfs(int index, int sum_w, int sum_c)
     Dfs(index + 1, sum_w + w[index], sum_c + c[index]);
 }
 
-void DfsMoreEfficient(int index, int sum_w, int sum_c)
-{
-    if (index == n)
-    {
+void DfsMoreEfficient(int index, int sum_w, int sum_c) {
+    if (index == n) {
         return;
     }
     DfsMoreEfficient(index + 1, sum_w, sum_c);
-    if (sum_w + w[index] <= V)
-    {
-        if (sum_c + c[index] > max_value)
-        {
+    if (sum_w + w[index] <= V) {
+        if (sum_c + c[index] > max_value) {
             max_value = sum_c + c[index];
         }
         DfsMoreEfficient(index + 1, sum_w + w[index], sum_c + c[index]);
     }
 }
 
-void TestingDfs()
-{
+void TestingDfs() {
     scanf("%d%d", &n, &V);
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         scanf("%d", &w[i]);
     }
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         scanf("%d", &c[i]);
     }
     Dfs(0, 0, 0);
     printf("max_value = %d\n", max_value);
 }
 
-void TestingDfsMoreEfficient()
-{
+void TestingDfsMoreEfficient() {
     scanf("%d%d", &n, &V);
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         scanf("%d", &w[i]);
     }
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         scanf("%d", &c[i]);
     }
     DfsMoreEfficient(0, 0, 0);
@@ -87,19 +74,15 @@ constexpr int kMaxN = 15;
 int n, k, x, max_sum_squ = -1, A[kMaxN];
 std::vector<int> tmp, ans;
 
-void Dfs(int index, int now_k, int sum, int sum_squ)
-{
-    if (now_k == k && sum == x)
-    {
-        if (sum_squ > max_sum_squ)
-        {
+void Dfs(int index, int now_k, int sum, int sum_squ) {
+    if (now_k == k && sum == x) {
+        if (sum_squ > max_sum_squ) {
             max_sum_squ = sum_squ;
             ans = tmp;
         }
         return;
     }
-    if (index == n || now_k > k || sum > x)
-    {
+    if (index == n || now_k > k || sum > x) {
         return;
     }
     tmp.push_back(A[index]);
@@ -115,42 +98,34 @@ constexpr int kN = 105;
 int matrix[kN][kN], n, m;
 bool inq[kN][kN];
 
-struct Node
-{
+struct Node {
     int x_, y_;
 };
 
 int X[4] = {0, 0, 1, -1};
 int Y[4] = {-1, 1, 0, 0};
 
-bool judgeVisited(int x, int y)
-{
-    if (x >= m || x < 0 || y >= n || y < 0)
-    {
+bool judgeVisited(int x, int y) {
+    if (x >= m || x < 0 || y >= n || y < 0) {
         return false;
     }
-    if (matrix[x][y] == 0 || inq[x][y])
-    {
+    if (matrix[x][y] == 0 || inq[x][y]) {
         return false;
     }
     return true;
 }
 
-void Bfs(int x, int y)
-{
+void Bfs(int x, int y) {
     std::queue<Node> Q;
     Q.push({x, y});
     inq[x][y] = true;
-    while (!Q.empty())
-    {
+    while (!Q.empty()) {
         auto top = Q.front();
         Q.pop();
-        for (int i = 0; i < 4; ++i)
-        {
+        for (int i = 0; i < 4; ++i) {
             int new_x = top.x_ + X[i];
             int new_y = top.y_ + Y[i];
-            if (judgeVisited(new_x, new_y))
-            {
+            if (judgeVisited(new_x, new_y)) {
                 Q.push({new_x, new_y});
                 inq[new_x][new_y] = true;
             }
@@ -158,23 +133,17 @@ void Bfs(int x, int y)
     }
 }
 
-void Entry()
-{
+void Entry() {
     scanf("%d%d", &m, &n);
-    for (int i = 0; i < m; ++i)
-    {
-        for (int j = 0; j < n; ++j)
-        {
+    for (int i = 0; i < m; ++i) {
+        for (int j = 0; j < n; ++j) {
             scanf("%d", &matrix[i][j]);
         }
     }
     int ans = 0;
-    for (int i = 0; i < m; ++i)
-    {
-        for (int j = 0; j < n; ++j)
-        {
-            if (matrix[i][j] == 1 && !inq[i][j])
-            {
+    for (int i = 0; i < m; ++i) {
+        for (int j = 0; j < n; ++j) {
+            if (matrix[i][j] == 1 && !inq[i][j]) {
                 Bfs(i, j);
                 ++ans;
             }
@@ -193,45 +162,36 @@ bool inq[kN][kN];
 int X[4] = {0, 0, 1, -1};
 int Y[4] = {-1, 1, 0, 0};
 
-struct Node
-{
+struct Node {
     int x_, y_;
     int step;
 };
 
-bool IsValid(int x, int y)
-{
-    if (x >= m || x < 0 || y >= n || y < 0)
-    {
+bool IsValid(int x, int y) {
+    if (x >= m || x < 0 || y >= n || y < 0) {
         return false;
     }
-    if (matrix[x][y] == '*')
-    {
+    if (matrix[x][y] == '*') {
         return false;
     }
     if (inq[x][y]) return false;
     return true;
 }
 
-int Bfs(int x, int y, int x_end, int y_end)
-{
+int Bfs(int x, int y, int x_end, int y_end) {
     std::queue<Node> Q;
     Q.push({x, y, 0});
     inq[x][y] = true;
-    while (!Q.empty())
-    {
+    while (!Q.empty()) {
         auto top = Q.front();
         Q.pop();
-        if (top.x_ == x_end && top.y_ == y_end)
-        {
+        if (top.x_ == x_end && top.y_ == y_end) {
             return top.step;
         }
-        for (int i = 0; i < 4; ++i)
-        {
+        for (int i = 0; i < 4; ++i) {
             int new_x = top.x_ + X[i];
             int new_y = top.y_ + Y[i];
-            if (IsValid(new_x, new_y))
-            {
+            if (IsValid(new_x, new_y)) {
                 Q.push({new_x, new_y, top.step + 1});
                 inq[new_x][new_y] = true;
             }
@@ -240,11 +200,9 @@ int Bfs(int x, int y, int x_end, int y_end)
     return -1;
 }
 
-void Entry()
-{
+void Entry() {
     scanf("%d%d", &m, &n);
-    for (int i = 0; i < m; ++i)
-    {
+    for (int i = 0; i < m; ++i) {
         scanf("%s", matrix[i]);
     }
     Node S, T;
@@ -254,9 +212,7 @@ void Entry()
 }
 }
 
-
-int main(int argc, char *argv[])
-{
+int main(int argc, char *argv[]) {
     bag::TestingDfs();
     bag::TestingDfsMoreEfficient();
     matrix_search_1_block::Entry();

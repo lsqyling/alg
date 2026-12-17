@@ -1,4 +1,4 @@
-﻿cmake_minimum_required(VERSION 3.20)
+cmake_minimum_required(VERSION 3.20)
 
 project(alg VERSION 1.0 LANGUAGES CXX)
 
@@ -39,3 +39,8 @@ endfunction()
 
 add_subdirectory(alg_notes)
 add_subdirectory(oj)
+
+include(CTest)
+if (BUILD_TESTING)
+    add_subdirectory(tests)
+endif ()

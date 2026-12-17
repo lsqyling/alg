@@ -14,13 +14,13 @@ namespace leetcode_36 {
 // 36. Valid Sudoku
 class Solution {
 public:
-    bool isValidSudoku(std::vector<std::vector<char>>& board) {
-        std::array<std::array<int, 10>, 10> a, b, c;
+    bool isValidSudoku(std::vector<std::vector<char>> &board) {
+        std::array<std::array<int, 10>, 10> a{}, b{}, c{};
         for (int i = 0; i < 9; ++i) {
             for (int j = 0; j < 9; ++j) {
                 if (std::isdigit(board[i][j])) {
                     int k = board[i][j] - '0';
-                    if (++a[i][k] == 2 || ++b[j][k] == 2 || ++c[i/3*3+j/3][k] == 2) {
+                    if (++a[i][k] == 2 || ++b[j][k] == 2 || ++c[i / 3 * 3 + j / 3][k] == 2) {
                         return false;
                     }
                 }
@@ -35,7 +35,7 @@ namespace leetcode_48 {
 // 48. Rotate Image
 class Solution {
 public:
-    void rotate(std::vector<std::vector<int>>& matrix) {
+    void rotate(std::vector<std::vector<int>> &matrix) {
         int n = matrix.size();
 
         // 转置
@@ -56,7 +56,7 @@ namespace leetcode_54 {
 // 54. 螺旋矩阵
 class Solution {
 public:
-    std::vector<int> spiralOrder(std::vector<std::vector<int>>& matrix) {
+    std::vector<int> spiralOrder(std::vector<std::vector<int>> &matrix) {
         int m = matrix.size();
         int n = matrix[0].size();
 
@@ -146,13 +146,11 @@ public:
         while (std::getline(iss, token, '/')) {
             if (token.empty() || token == ".") {
                 continue;
-            }
-            else if (token == "..") {
+            } else if (token == "..") {
                 if (!stack.empty()) {
                     stack.pop_back();
                 }
-            }
-            else {
+            } else {
                 stack.push_back(token);
             }
         }
@@ -169,38 +167,6 @@ public:
     }
 };
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 int main(int argc, char *argv[]) {
     return 0;

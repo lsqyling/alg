@@ -1,7 +1,6 @@
 #ifndef OJ_PAT_PAT_H
 #define OJ_PAT_PAT_H
 
-
 #include <cstdio>
 #include <iostream>
 #include <vector>
@@ -17,17 +16,5 @@
 #include <sstream>
 
 using std::string;
-
-
-
-
-
-
-
-
-
-
-
-
 
 #endif

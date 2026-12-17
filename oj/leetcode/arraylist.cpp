@@ -16,19 +16,17 @@ namespace leetcode_2208 {
 
 class Solution {
 public:
-     static int halveArray(std::vector<int>& nums) {
+    static int halveArray(std::vector<int> &nums) {
         std::priority_queue<long> heap;
         long sum = 0;
-        for (auto item: nums)
-        {
+        for (auto item : nums) {
             heap.push((long)item << 20);
             sum += ((long)item << 20);
         }
         sum /= 2;
 
         int ans = 0;
-        for (long minus = 0, tmp; minus < sum; ++ans)
-        {
+        for (long minus = 0, tmp; minus < sum; ++ans) {
             tmp = heap.top();
             heap.pop();
             tmp /= 2;
@@ -45,7 +43,7 @@ namespace leetcode_73 {
 // 73. 矩阵置零
 class Solution {
 public:
-    void setZeroes(std::vector<std::vector<int>>& matrix) {
+    void setZeroes(std::vector<std::vector<int>> &matrix) {
         int m = matrix.size();
         int n = matrix[0].size();
 
@@ -98,20 +96,6 @@ public:
 };
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-int main()
-{
+int main() {
     return 0;
 }
-

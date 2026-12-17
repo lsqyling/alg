@@ -5,7 +5,6 @@ struct Data {
     int b[2]{};
 };
 
-
 int main() {
     Data data;
     printf("data.a = %d\n", data.a); // a = 3;
@@ -14,32 +13,3 @@ int main() {
 
     return 0;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

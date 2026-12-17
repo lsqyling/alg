@@ -1,13 +1,8 @@
 #include "glob.h"
 
-struct mysinglton
-{
-};
+struct mysinglton {};
 
-
-
-int main(int argc, char **argv)
-{
+int main(int argc, char **argv) {
     single::glob<mysinglton> glob;
     glob.new_();
     mysinglton *ptr = glob.get();

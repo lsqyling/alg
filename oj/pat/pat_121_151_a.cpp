@@ -16,38 +16,32 @@ int guest[N];
 
 bool visible[N];
 
-void entry()
-{
+void entry() {
     int n, k, c, p;
     scanf("%d", &n);
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         scanf("%d%d", &c, &p);
         couple[c] = p;
         couple[p] = c;
     }
     scanf("%d", &k);
     std::vector<int> dogs;
-    for (int i = 0; i < k; ++i)
-    {
+    for (int i = 0; i < k; ++i) {
         scanf("%d", &p);
         guest[i] = p;
         visible[p] = true;
     }
 
-    for (int i = 0; i < k; ++i)
-    {
+    for (int i = 0; i < k; ++i) {
         c = guest[i];
         p = couple[c];
-        if (!visible[p])
-            dogs.push_back(c);
+        if (!visible[p]) dogs.push_back(c);
     }
 
     std::sort(dogs.begin(), dogs.end());
     n = dogs.size();
     printf("%d\n", n);
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         printf("%05d", dogs[i]);
         if (i < n - 1)
             printf(" ");
@@ -63,45 +57,36 @@ constexpr int N = 205;
 int G[N][N];
 bool visit[N];
 
-bool is_circle_hamilton(const std::vector<int> &path, int n)
-{
+bool is_circle_hamilton(const std::vector<int> &path, int n) {
     int sz = path.size();
-    if (sz <= n || path[0] != path[sz-1])
-        return false;
+    if (sz <= n || path[0] != path[sz - 1]) return false;
     memset(visit, false, sizeof(visit));
     int u = path[0], s = u, v;
     visit[u] = true;
-    for (int i = 1; i < sz - 1; ++i)
-    {
+    for (int i = 1; i < sz - 1; ++i) {
         v = path[i];
-        if (G[u][v] == 1 && !visit[v])
-        {
+        if (G[u][v] == 1 && !visit[v]) {
             visit[v] = true;
             u = v;
-        }
-        else
+        } else
             return false;
     }
     return G[u][s] == 1;
 }
 
-void entry()
-{
+void entry() {
     int n, m, u, v;
     scanf("%d%d", &n, &m);
-    for (int i = 0; i < m; ++i)
-    {
+    for (int i = 0; i < m; ++i) {
         scanf("%d%d", &u, &v);
         G[u][v] = G[v][u] = 1;
     }
     int k;
     scanf("%d", &k);
-    for (int i = 0; i < k; ++i)
-    {
+    for (int i = 0; i < k; ++i) {
         std::vector<int> tmp;
         scanf("%d", &m);
-        for (int j = 0; j < m; ++j)
-        {
+        for (int j = 0; j < m; ++j) {
             scanf("%d", &v);
             tmp.push_back(v);
         }
@@ -116,31 +101,25 @@ void entry()
 namespace pat_a1123 {
 constexpr int N = 25;
 
-struct avl_node
-{
+struct avl_node {
     int data, height;
     avl_node *left, *right;
 };
 
-int get_height(avl_node *root)
-{
-    if (root == nullptr)
-        return 0;
+int get_height(avl_node *root) {
+    if (root == nullptr) return 0;
     return root->height;
 }
 
-int get_balance_factor(avl_node *root)
-{
+int get_balance_factor(avl_node *root) {
     return get_height(root->left) - get_height(root->right);
 }
 
-void update_height(avl_node *root)
-{
+void update_height(avl_node *root) {
     root->height = 1 + std::max(get_height(root->left), get_height(root->right));
 }
 
-void turn_left(avl_node *&root)
-{
+void turn_left(avl_node *&root) {
     avl_node *tmp = root->right;
     root->right = tmp->left;
     tmp->left = root;
@@ -149,8 +128,7 @@ void turn_left(avl_node *&root)
     root = tmp;
 }
 
-void turn_right(avl_node *&root)
-{
+void turn_right(avl_node *&root) {
     avl_node *tmp = root->left;
     root->left = tmp->right;
     tmp->right = root;
@@ -159,41 +137,32 @@ void turn_right(avl_node *&root)
     root = tmp;
 }
 
-void insert(avl_node *&root, int x)
-{
-    if (root == nullptr)
-    {
+void insert(avl_node *&root, int x) {
+    if (root == nullptr) {
         root = new avl_node;
         root->data = x;
         root->height = 1;
         root->left = root->right = nullptr;
-        return ;
+        return;
     }
-    if (x < root->data)
-    {
+    if (x < root->data) {
         insert(root->left, x);
         update_height(root);
-        if (get_balance_factor(root) == 2)
-        {
+        if (get_balance_factor(root) == 2) {
             if (get_balance_factor(root->left) == 1)
                 turn_right(root);
-            else if (get_balance_factor(root->left) == -1)
-            {
+            else if (get_balance_factor(root->left) == -1) {
                 turn_left(root->left);
                 turn_right(root);
             }
         }
-    }
-    else
-    {
+    } else {
         insert(root->right, x);
         update_height(root);
-        if (get_balance_factor(root) == -2)
-        {
+        if (get_balance_factor(root) == -2) {
             if (get_balance_factor(root->right) == -1)
                 turn_left(root);
-            else if (get_balance_factor(root->right) == 1)
-            {
+            else if (get_balance_factor(root->right) == 1) {
                 turn_right(root->right);
                 turn_left(root);
             }
@@ -201,41 +170,31 @@ void insert(avl_node *&root, int x)
     }
 }
 
-bool is_complete_binary_tree(avl_node *root)
-{
-    if (root == nullptr)
-        return true;
+bool is_complete_binary_tree(avl_node *root) {
+    if (root == nullptr) return true;
     std::queue<avl_node *> q;
     q.push(root);
-    while (!q.empty())
-    {
+    while (!q.empty()) {
         auto h = q.front();
         q.pop();
-        if (h)
-        {
+        if (h) {
             q.push(h->left);
             q.push(h->right);
-        }
-        else
-        {
-            while (!q.empty())
-            {
+        } else {
+            while (!q.empty()) {
                 h = q.front();
                 q.pop();
-                if (h)
-                    return false;
+                if (h) return false;
             }
         }
     }
     return true;
 }
 
-void level_traversal(avl_node *root, int &n)
-{
+void level_traversal(avl_node *root, int &n) {
     std::queue<avl_node *> q;
     q.push(root);
-    while (!q.empty())
-    {
+    while (!q.empty()) {
         auto h = q.front();
         q.pop();
         printf("%d", h->data);
@@ -243,21 +202,17 @@ void level_traversal(avl_node *root, int &n)
             printf(" ");
         else
             printf("\n");
-        if (h->left)
-            q.push(h->left);
-        if (h->right)
-            q.push(h->right);
+        if (h->left) q.push(h->left);
+        if (h->right) q.push(h->right);
     }
 }
 
-void entry()
-{
+void entry() {
     int n, x;
     scanf("%d", &n);
 
     avl_node *root = nullptr;
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         scanf("%d", &x);
         insert(root, x);
     }
@@ -276,31 +231,25 @@ constexpr int N = 25;
 char candidate_winners[M][N];
 using std::string;
 
-void entry()
-{
+void entry() {
     int n, step, index;
     scanf("%d%d%d", &n, &step, &index);
     for (int i = 1; i <= n; ++i)
         scanf("%s", candidate_winners[i]);
 
     std::map<string, bool> winner;
-    if (index > n)
-    {
+    if (index > n) {
         printf("Keep going...\n");
         return;
     }
-    for (int i = index; i <= n; i += step)
-    {
-        if (!winner[candidate_winners[i]])
-        {
+    for (int i = index; i <= n; i += step) {
+        if (!winner[candidate_winners[i]]) {
             winner[candidate_winners[i]] = true;
             printf("%s\n", candidate_winners[i]);
-        }
-        else
-        {
-            while (i <= n && winner[candidate_winners[++i]]);
-            if (i <= n)
-            {
+        } else {
+            while (i <= n && winner[candidate_winners[++i]])
+                ;
+            if (i <= n) {
                 winner[candidate_winners[i]] = true;
                 printf("%s\n", candidate_winners[i]);
             }
@@ -314,18 +263,15 @@ constexpr int N = 10005;
 
 int num[N];
 
-void entry()
-{
+void entry() {
     int n;
     scanf("%d", &n);
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         scanf("%d", &num[i]);
     }
     std::sort(num, num + n);
     int sum = num[0];
-    for (int i = 1; i < n; ++i)
-    {
+    for (int i = 1; i < n; ++i) {
         sum += num[i];
         sum /= 2;
     }
@@ -341,24 +287,19 @@ int G[N][N], n;
 int degree[N];
 bool visit[N];
 
-void dfs(int v, int &sum)
-{
+void dfs(int v, int &sum) {
     visit[v] = true;
     ++sum;
-    for (int u = 1; u <= n; ++u)
-    {
-        if (!visit[u] && G[v][u] != INF)
-            dfs(u, sum);
+    for (int u = 1; u <= n; ++u) {
+        if (!visit[u] && G[v][u] != INF) dfs(u, sum);
     }
 }
 
-void entry()
-{
+void entry() {
     int m, u, v;
     scanf("%d%d", &n, &m);
     std::fill(G[0], G[0] + N * N, INF);
-    for (int i = 0; i < m; ++i)
-    {
+    for (int i = 0; i < m; ++i) {
         scanf("%d%d", &u, &v);
         G[u][v] = G[v][u] = 1;
         ++degree[u];
@@ -366,19 +307,15 @@ void entry()
     }
     int sum = 0, cnt = 0;
     dfs(1, sum);
-    for (int i = 1; i <= n; ++i)
-    {
-        if (degree[i] % 2 == 1)
-            ++cnt;
+    for (int i = 1; i <= n; ++i) {
+        if (degree[i] % 2 == 1) ++cnt;
     }
-    for (int i = 1; i <= n; ++i)
-    {
+    for (int i = 1; i <= n; ++i) {
         printf("%d", degree[i]);
         if (i < n)
             printf(" ");
         else
             printf("\n");
-
     }
     if (sum == n && cnt == 2)
         printf("Semi-Eulerian\n");
@@ -392,26 +329,21 @@ void entry()
 namespace pat_a1127 {
 constexpr int N = 35;
 
-struct node
-{
+struct node {
     int data;
     node *left, *right;
 };
 
 int in[N], post[N];
 
-node *build_tree(int inL, int inR, int pL, int pR)
-{
-    if (inL > inR)
-        return nullptr;
+node *build_tree(int inL, int inR, int pL, int pR) {
+    if (inL > inR) return nullptr;
     node *root = new node;
     root->data = post[pR];
 
     int k;
-    for (k = inL; k <= inR; ++k)
-    {
-        if (post[pR] == in[k])
-            break;
+    for (k = inL; k <= inR; ++k) {
+        if (post[pR] == in[k]) break;
     }
     int n_left = k - inL;
 
@@ -420,15 +352,12 @@ node *build_tree(int inL, int inR, int pL, int pR)
     return root;
 }
 
-void zigzag_traversal(node *root, int &n)
-{
-    if (root == nullptr)
-        return ;
+void zigzag_traversal(node *root, int &n) {
+    if (root == nullptr) return;
     std::stack<node *> S[2];
     int cur = 0, next = 1;
     S[cur].push(root);
-    while (!S[cur].empty() || !S[next].empty())
-    {
+    while (!S[cur].empty() || !S[next].empty()) {
         node *top = S[cur].top();
         S[cur].pop();
         printf("%d", top->data);
@@ -436,38 +365,27 @@ void zigzag_traversal(node *root, int &n)
             printf(" ");
         else
             printf("\n");
-        if (cur == 0)
-        {
-            if (top->right)
-                S[next].push(top->right);
-            if (top->left)
-                S[next].push(top->left);
+        if (cur == 0) {
+            if (top->right) S[next].push(top->right);
+            if (top->left) S[next].push(top->left);
+        } else {
+            if (top->left) S[next].push(top->left);
+            if (top->right) S[next].push(top->right);
         }
-        else
-        {
-            if (top->left)
-                S[next].push(top->left);
-            if (top->right)
-                S[next].push(top->right);
-        }
-        if (S[cur].empty())
-        {
+        if (S[cur].empty()) {
             cur = 1 - cur;
             next = 1 - next;
         }
     }
 }
 
-void entry()
-{
+void entry() {
     int n;
     scanf("%d", &n);
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         scanf("%d", &in[i]);
     }
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         scanf("%d", &post[i]);
     }
     node *root = build_tree(0, n - 1, 0, n - 1);
@@ -478,33 +396,28 @@ void entry()
 namespace pat_a1128 {
 constexpr int N = 1005;
 
-bool is_queue(int x1, int y1, int x2, int y2)
-{
+bool is_queue(int x1, int y1, int x2, int y2) {
     return (x1 != x2) && (y1 != y2) && (x1 - y1 != x2 - y2) && (x1 + y1 != x2 + y2);
 }
 
 int row[N];
 
-void entry()
-{
+void entry() {
     int m, n;
     scanf("%d", &m);
-    for (int k = 0; k < m; ++k)
-    {
+    for (int k = 0; k < m; ++k) {
         scanf("%d", &n);
         for (int j = 1; j <= n; ++j)
             scanf("%d", &row[j]);
         bool flag = true;
-        for (int i = 1; i <= n; ++i)
-        {
+        for (int i = 1; i <= n; ++i) {
             for (int j = i + 1; j <= n; ++j)
-                if (!is_queue(row[i], i, row[j], j))
-                {
+                if (!is_queue(row[i], i, row[j], j)) {
                     flag = false;
                     goto label;
                 }
         }
-        label:
+    label:
         if (flag)
             printf("YES\n");
         else
@@ -520,28 +433,21 @@ int times[N];
 int index[N], len = 0;
 bool is_at[N];
 
-bool cmp(int a, int b)
-{
-    if (times[a] != times[b])
-    {
+bool cmp(int a, int b) {
+    if (times[a] != times[b]) {
         return times[a] > times[b];
-    }
-    else
-    {
+    } else {
         return a < b;
     }
 }
 
-void entry()
-{
+void entry() {
     int n, k;
     scanf("%d%d", &n, &k);
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         int x;
         scanf("%d", &x);
-        if (i > 0)
-        {
+        if (i > 0) {
             std::sort(index, index + len, cmp);
             printf("%d:", x);
             for (int j = 0; j < k && j < len; ++j)
@@ -549,25 +455,18 @@ void entry()
             printf("\n");
         }
         ++times[x];
-        if (!is_at[x])
-        {
-            if (len < k)
-            {
+        if (!is_at[x]) {
+            if (len < k) {
                 index[len++] = x;
                 is_at[x] = true;
-            }
-            else
-            {
-                if (times[index[k-1]] < times[x])
-                {
-                    is_at[index[k-1]] = false;
-                    index[k-1] = x;
+            } else {
+                if (times[index[k - 1]] < times[x]) {
+                    is_at[index[k - 1]] = false;
+                    index[k - 1] = x;
                     is_at[x] = true;
-                }
-                else if (times[index[k-1]] == times[x] && x < index[k-1])
-                {
-                    is_at[index[k-1]] = false;
-                    index[k-1] = x;
+                } else if (times[index[k - 1]] == times[x] && x < index[k - 1]) {
+                    is_at[index[k - 1]] = false;
+                    index[k - 1] = x;
                     is_at[x] = true;
                 }
             }
@@ -580,8 +479,7 @@ namespace pat_a1130 {
 constexpr int N = 25;
 constexpr int M = 15;
 
-struct node
-{
+struct node {
     char data[M];
     int left, right;
 };
@@ -589,56 +487,43 @@ bool visited[N];
 node tree[N];
 int n, tree_root;
 
-void dfs(int index)
-{
-    if (index == -1)
-        return ;
+void dfs(int index) {
+    if (index == -1) return;
     visited[index] = true;
     dfs(tree[index].left);
     dfs(tree[index].right);
 }
 
-int find_root()
-{
-    for (int i = 1; i <= n; ++i)
-    {
+int find_root() {
+    for (int i = 1; i <= n; ++i) {
         dfs(i);
         bool flag = true;
-        for (int j = 1; j <= n; ++j)
-        {
-            if (!visited[j])
-            {
+        for (int j = 1; j <= n; ++j) {
+            if (!visited[j]) {
                 flag = false;
                 break;
             }
         }
-        if (flag)
-            return i;
+        if (flag) return i;
         memset(visited, false, n);
     }
     return -1;
 }
 
-void infix_expr(int root)
-{
-    if (root == -1)
-        return;
+void infix_expr(int root) {
+    if (root == -1) return;
     if (tree[root].left != -1 || tree[root].right != -1)
-        if (root != tree_root)
-            printf("(");
+        if (root != tree_root) printf("(");
     infix_expr(tree[root].left);
     printf("%s", tree[root].data);
     infix_expr(tree[root].right);
     if (tree[root].left != -1 || tree[root].right != -1)
-        if (root != tree_root)
-            printf(")");
+        if (root != tree_root) printf(")");
 }
 
-void entry()
-{
+void entry() {
     scanf("%d", &n);
-    for (int i = 1; i <= n; ++i)
-    {
+    for (int i = 1; i <= n; ++i) {
         scanf("%s%d%d", tree[i].data, &tree[i].left, &tree[i].right);
     }
     tree_root = find_root();
@@ -650,8 +535,7 @@ namespace pat_a1131_part_right_run_timeout {
 constexpr int N = 10'005;
 constexpr int INF = 0x3fff'ffff;
 
-struct node
-{
+struct node {
     int v;
     int dis;
     int line_no;
@@ -663,18 +547,14 @@ int d[N];
 int pre[N];
 int times[N];
 
-int get_line_num(int u, int v)
-{
-    for (auto e : G[u])
-    {
-        if (e.v == v)
-            return e.line_no;
+int get_line_num(int u, int v) {
+    for (auto e : G[u]) {
+        if (e.v == v) return e.line_no;
     }
     return -1;
 }
 
-void dijkstra(int s)
-{
+void dijkstra(int s) {
     std::fill(d, d + N, INF);
     std::fill(times, times + N, INF);
     std::fill(visit, visit + N, false);
@@ -682,27 +562,20 @@ void dijkstra(int s)
         pre[i] = i;
     times[s] = 0;
     d[s] = 0;
-    for (int i = 0; i < N; ++i)
-    {
+    for (int i = 0; i < N; ++i) {
         int u = -1, min = INF;
-        for (int j = 0; j < N; ++j)
-        {
-            if (!visit[j] && d[j] < min)
-            {
+        for (int j = 0; j < N; ++j) {
+            if (!visit[j] && d[j] < min) {
                 u = j;
                 min = d[j];
             }
         }
-        if (u == -1)
-            return ;
+        if (u == -1) return;
         visit[u] = true;
-        for (auto e : G[u])
-        {
+        for (auto e : G[u]) {
             int v = e.v;
-            if (!visit[v])
-            {
-                if (d[u] + e.dis < d[v])
-                {
+            if (!visit[v]) {
+                if (d[u] + e.dis < d[v]) {
                     d[v] = d[u] + e.dis;
                     pre[v] = u;
                     if (get_line_num(u, v) == get_line_num(pre[u], u))
@@ -710,21 +583,14 @@ void dijkstra(int s)
                     else
                         times[v] = times[u] + 1;
 
-                }
-                else if (d[u] + e.dis == d[v])
-                {
-                    if (get_line_num(u, v) == get_line_num(pre[u], u))
-                    {
-                        if (times[u] < times[v])
-                        {
+                } else if (d[u] + e.dis == d[v]) {
+                    if (get_line_num(u, v) == get_line_num(pre[u], u)) {
+                        if (times[u] < times[v]) {
                             times[v] = times[u];
                             pre[v] = u;
                         }
-                    }
-                    else
-                    {
-                        if (times[u] + 1 < times[v])
-                        {
+                    } else {
+                        if (times[u] + 1 < times[v]) {
                             times[v] = times[u] + 1;
                             pre[v] = u;
                         }
@@ -735,30 +601,23 @@ void dijkstra(int s)
     }
 }
 
-void dfs(int s, int v, std::vector<int> &path)
-{
-    if (v == s)
-    {
+void dfs(int s, int v, std::vector<int> &path) {
+    if (v == s) {
         path.push_back(v);
-        return ;
+        return;
     }
     dfs(s, pre[v], path);
     path.push_back(v);
 }
 
-
-
-void print_path(const std::vector<int> &path)
-{
+void print_path(const std::vector<int> &path) {
     int n = path.size();
     printf("%d\n", n - 1);
     int i, j, p_num, n_num;
-    for (i = 0, j = 1; j < n - 1; ++j)
-    {
-        p_num = get_line_num(path[j-1], path[j]);
-        n_num = get_line_num(path[j], path[j+1]);
-        if (n_num != p_num)
-        {
+    for (i = 0, j = 1; j < n - 1; ++j) {
+        p_num = get_line_num(path[j - 1], path[j]);
+        n_num = get_line_num(path[j], path[j + 1]);
+        if (n_num != p_num) {
             printf("Take Line#%d from %04d to %04d.\n", p_num, path[i], path[j]);
             i = j;
         }
@@ -766,15 +625,12 @@ void print_path(const std::vector<int> &path)
     printf("Take Line#%d from %04d to %04d.\n", n_num, path[i], path[j]);
 }
 
-void entry()
-{
+void entry() {
     int m, n, u, v;
     scanf("%d", &m);
-    for (int i = 1; i <= m; ++i)
-    {
+    for (int i = 1; i <= m; ++i) {
         scanf("%d%d", &n, &u);
-        for (int j = 1; j < n; ++j)
-        {
+        for (int j = 1; j < n; ++j) {
             scanf("%d", &v);
             G[u].push_back({.v = v, .dis = 1, .line_no = i});
             G[v].push_back({.v = u, .dis = 1, .line_no = i});
@@ -783,13 +639,12 @@ void entry()
     }
     int s, e, k;
     scanf("%d", &k);
-    for (int i = 0; i < k; ++i)
-    {
+    for (int i = 0; i < k; ++i) {
         scanf("%d%d", &s, &e);
         std::vector<int> path;
         dijkstra(s);
         dfs(s, e, path);
-/*        int stops = path.size();
+        /*        int stops = path.size();
         printf("%d\n", stops - 1);
         for (int j = 0; j < stops; ++j)
         {
@@ -811,8 +666,7 @@ namespace pat_a1131_run_timeout {
 constexpr int N = 10'005;
 constexpr int INF = 0x3fff'ffff;
 
-struct node
-{
+struct node {
     int v;
     int dis;
     int line_no;
@@ -823,48 +677,35 @@ bool visit[N];
 int d[N];
 std::vector<int> pre[N];
 
-int get_line_num(int u, int v)
-{
-    for (auto e : G[u])
-    {
-        if (e.v == v)
-            return e.line_no;
+int get_line_num(int u, int v) {
+    for (auto e : G[u]) {
+        if (e.v == v) return e.line_no;
     }
     return -1;
 }
 
-void dijkstra(int s)
-{
+void dijkstra(int s) {
     std::fill(d, d + N, INF);
     std::fill(visit, visit + N, false);
     d[s] = 0;
-    for (int i = 0; i < N; ++i)
-    {
+    for (int i = 0; i < N; ++i) {
         int u = -1, min = INF;
-        for (int j = 0; j < N; ++j)
-        {
-            if (!visit[j] && d[j] < min)
-            {
+        for (int j = 0; j < N; ++j) {
+            if (!visit[j] && d[j] < min) {
                 u = j;
                 min = d[j];
             }
         }
-        if (u == -1)
-            return ;
+        if (u == -1) return;
         visit[u] = true;
-        for (auto e : G[u])
-        {
+        for (auto e : G[u]) {
             int v = e.v;
-            if (!visit[v])
-            {
-                if (d[u] + e.dis < d[v])
-                {
+            if (!visit[v]) {
+                if (d[u] + e.dis < d[v]) {
                     d[v] = d[u] + e.dis;
                     pre[v].clear();
                     pre[v].push_back(u);
-                }
-                else if (d[u] + e.dis == d[v])
-                {
+                } else if (d[u] + e.dis == d[v]) {
                     pre[v].push_back(u);
                 }
             }
@@ -872,39 +713,31 @@ void dijkstra(int s)
     }
 }
 
-
-int calc_transfer_times(std::vector<int> tmp_path)
-{
+int calc_transfer_times(std::vector<int> tmp_path) {
     std::reverse(tmp_path.begin(), tmp_path.end());
     int n = tmp_path.size();
     int j, p_num, n_num;
     int cnt = 0;
-    for (j = 1; j < n - 1; ++j)
-    {
-        p_num = get_line_num(tmp_path[j-1], tmp_path[j]);
-        n_num = get_line_num(tmp_path[j], tmp_path[j+1]);
-        if (n_num != p_num)
-            ++cnt;
+    for (j = 1; j < n - 1; ++j) {
+        p_num = get_line_num(tmp_path[j - 1], tmp_path[j]);
+        n_num = get_line_num(tmp_path[j], tmp_path[j + 1]);
+        if (n_num != p_num) ++cnt;
     }
     return cnt;
 }
 
-
 int min_times = INF;
 
-void dfs(int s, int v, std::vector<int> &path, std::vector<int> &tmp)
-{
-    if (v == s)
-    {
+void dfs(int s, int v, std::vector<int> &path, std::vector<int> &tmp) {
+    if (v == s) {
         tmp.push_back(v);
         int times = calc_transfer_times(tmp);
-        if (times < min_times)
-        {
+        if (times < min_times) {
             min_times = times;
             path = tmp;
         }
         tmp.pop_back();
-        return ;
+        return;
     }
     tmp.push_back(v);
     for (auto u : pre[v])
@@ -912,20 +745,15 @@ void dfs(int s, int v, std::vector<int> &path, std::vector<int> &tmp)
     tmp.pop_back();
 }
 
-
-
-void print_path(std::vector<int> &path)
-{
+void print_path(std::vector<int> &path) {
     int n = path.size();
     std::reverse(path.begin(), path.end());
     printf("%d\n", n - 1);
     int i, j, p_num, n_num;
-    for (i = 0, j = 1; j < n - 1; ++j)
-    {
-        p_num = get_line_num(path[j-1], path[j]);
-        n_num = get_line_num(path[j], path[j+1]);
-        if (n_num != p_num)
-        {
+    for (i = 0, j = 1; j < n - 1; ++j) {
+        p_num = get_line_num(path[j - 1], path[j]);
+        n_num = get_line_num(path[j], path[j + 1]);
+        if (n_num != p_num) {
             printf("Take Line#%d from %04d to %04d.\n", p_num, path[i], path[j]);
             i = j;
         }
@@ -933,15 +761,12 @@ void print_path(std::vector<int> &path)
     printf("Take Line#%d from %04d to %04d.\n", n_num, path[i], path[j]);
 }
 
-void entry()
-{
+void entry() {
     int m, n, u, v;
     scanf("%d", &m);
-    for (int i = 1; i <= m; ++i)
-    {
+    for (int i = 1; i <= m; ++i) {
         scanf("%d%d", &n, &u);
-        for (int j = 1; j < n; ++j)
-        {
+        for (int j = 1; j < n; ++j) {
             scanf("%d", &v);
             G[u].push_back({.v = v, .dis = 1, .line_no = i});
             G[v].push_back({.v = u, .dis = 1, .line_no = i});
@@ -950,8 +775,7 @@ void entry()
     }
     int s, e, k;
     scanf("%d", &k);
-    for (int i = 0; i < k; ++i)
-    {
+    for (int i = 0; i < k; ++i) {
         scanf("%d%d", &s, &e);
         dijkstra(s);
         std::vector<int> path, tmp;
@@ -966,8 +790,7 @@ namespace pat_a1131_x {
 constexpr int N = 10'005;
 constexpr int INF = 0x3fff'ffff;
 
-struct node
-{
+struct node {
     int v;
     int line_no;
 };
@@ -979,50 +802,36 @@ int min_stops = INF;
 int min_transfers = INF;
 std::vector<int> path, tmp;
 
-int get_line_num(int u, int v)
-{
-    for (auto e : G[u])
-    {
-        if (e.v == v)
-            return e.line_no;
+int get_line_num(int u, int v) {
+    for (auto e : G[u]) {
+        if (e.v == v) return e.line_no;
     }
     return -1;
 }
 
-void dfs(int ed, int u, int line_num, int transfer_num)
-{
-    if (u == ed)
-    {
+void dfs(int ed, int u, int line_num, int transfer_num) {
+    if (u == ed) {
         tmp.push_back(u);
-        if (tmp.size() < min_stops)
-        {
+        if (tmp.size() < min_stops) {
             min_stops = tmp.size();
             path = tmp;
             min_transfers = transfer_num;
-        }
-        else if (tmp.size() == min_stops)
-        {
-            if (transfer_num < min_transfers)
-            {
+        } else if (tmp.size() == min_stops) {
+            if (transfer_num < min_transfers) {
                 min_transfers = transfer_num;
                 path = tmp;
             }
         }
         tmp.pop_back();
-        return ;
+        return;
     }
     visit[u] = true;
     tmp.push_back(u);
-    for (auto e : G[u])
-    {
-        if (!visit[e.v])
-        {
-            if (line_num == e.line_no)
-            {
+    for (auto e : G[u]) {
+        if (!visit[e.v]) {
+            if (line_num == e.line_no) {
                 dfs(ed, e.v, e.line_no, transfer_num);
-            }
-            else
-            {
+            } else {
                 dfs(ed, e.v, e.line_no, transfer_num + 1);
             }
         }
@@ -1031,17 +840,14 @@ void dfs(int ed, int u, int line_num, int transfer_num)
     visit[u] = false;
 }
 
-void print_path(const std::vector<int> &path)
-{
+void print_path(const std::vector<int> &path) {
     int n = path.size();
     printf("%d\n", n - 1);
     int i, j, p_num, n_num;
-    for (i = 0, j = 1; j < n - 1; ++j)
-    {
-        p_num = get_line_num(path[j-1], path[j]);
-        n_num = get_line_num(path[j], path[j+1]);
-        if (n_num != p_num)
-        {
+    for (i = 0, j = 1; j < n - 1; ++j) {
+        p_num = get_line_num(path[j - 1], path[j]);
+        n_num = get_line_num(path[j], path[j + 1]);
+        if (n_num != p_num) {
             printf("Take Line#%d from %04d to %04d.\n", p_num, path[i], path[j]);
             i = j;
         }
@@ -1049,15 +855,12 @@ void print_path(const std::vector<int> &path)
     printf("Take Line#%d from %04d to %04d.\n", n_num, path[i], path[j]);
 }
 
-void entry()
-{
+void entry() {
     int m, n, u, v;
     scanf("%d", &m);
-    for (int i = 1; i <= m; ++i)
-    {
+    for (int i = 1; i <= m; ++i) {
         scanf("%d%d", &n, &u);
-        for (int j = 1; j < n; ++j)
-        {
+        for (int j = 1; j < n; ++j) {
             scanf("%d", &v);
             G[u].push_back({v, i});
             G[v].push_back({u, i});
@@ -1066,8 +869,7 @@ void entry()
     }
     int s, e, k;
     scanf("%d", &k);
-    for (int i = 0; i < k; ++i)
-    {
+    for (int i = 0; i < k; ++i) {
         scanf("%d%d", &s, &e);
         min_stops = INF;
         min_transfers = INF;
@@ -1081,29 +883,24 @@ namespace pat_a1132 {
 constexpr int N = 35;
 int num[N], len;
 
-void trans_num(int n)
-{
+void trans_num(int n) {
     len = 0;
-    do
-    {
+    do {
         num[len++] = n % 10;
         n /= 10;
     } while (n > 0);
 }
 
-void cut_two_num(int n, int &n1, int &n2)
-{
+void cut_two_num(int n, int &n1, int &n2) {
     trans_num(n);
-    for (int i = 0, j = len - 1; i < j; ++i, --j)
-    {
+    for (int i = 0, j = len - 1; i < j; ++i, --j) {
         int tmp = num[i];
         num[i] = num[j];
         num[j] = tmp;
     }
     n1 = 0;
     n2 = 0;
-    for (int i = 0; i < len; ++i)
-    {
+    for (int i = 0; i < len; ++i) {
         if (i < len / 2)
             n1 = n1 * 10 + num[i];
         else
@@ -1111,12 +908,10 @@ void cut_two_num(int n, int &n1, int &n2)
     }
 }
 
-void entry()
-{
+void entry() {
     int k, n, n1, n2;
     scanf("%d", &k);
-    for (int i = 0; i < k; ++i)
-    {
+    for (int i = 0; i < k; ++i) {
         scanf("%d", &n);
         cut_two_num(n, n1, n2);
         long product = 1L * n1 * n2;
@@ -1131,8 +926,7 @@ void entry()
 namespace pat_a1133 {
 constexpr int N = 100'005;
 
-struct node
-{
+struct node {
     int addr;
     int data;
     int next;
@@ -1140,12 +934,10 @@ struct node
 
 node list[N];
 
-void entry()
-{
+void entry() {
     int h, n, k;
     scanf("%d%d%d", &h, &n, &k);
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         int ad, data, next;
         scanf("%d%d%d", &ad, &data, &next);
         list[ad].addr = ad;
@@ -1153,8 +945,7 @@ void entry()
         list[ad].next = next;
     }
     std::vector<node> list1, list2, list3;
-    while (h != -1)
-    {
+    while (h != -1) {
         if (list[h].data < 0)
             list1.push_back(list[h]);
         else if (list[h].data <= k)
@@ -1168,9 +959,8 @@ void entry()
     for (auto &node : list3)
         list1.push_back(node);
     int i;
-    for (i = 0; i < list1.size() - 1; ++i)
-    {
-        printf("%05d %d %05d\n", list1[i].addr, list1[i].data, list1[i+1].addr);
+    for (i = 0; i < list1.size() - 1; ++i) {
+        printf("%05d %d %05d\n", list1[i].addr, list1[i].data, list1[i + 1].addr);
     }
     printf("%05d %d -1\n", list1[i].addr, list1[i].data);
 }
@@ -1179,41 +969,34 @@ void entry()
 namespace pat_a1134 {
 constexpr int N = 10'005;
 
-struct edge
-{
+struct edge {
     int u, v;
 };
 
 edge graph[N];
 bool visit[N];
 
-void entry()
-{
+void entry() {
     int n, m;
     scanf("%d%d", &n, &m);
-    for (int i = 0; i < m; ++i)
-    {
+    for (int i = 0; i < m; ++i) {
         scanf("%d%d", &graph[i].u, &graph[i].v);
     }
     int k;
     scanf("%d", &k);
-    while (k-- > 0)
-    {
+    while (k-- > 0) {
         int t, index;
         scanf("%d", &t);
         memset(visit, false, sizeof(visit));
-        for (int j = 0; j < t; ++j)
-        {
+        for (int j = 0; j < t; ++j) {
             scanf("%d", &index);
             visit[index] = true;
         }
         bool flag = true;
-        for (int j = 0; j < m; ++j)
-        {
+        for (int j = 0; j < m; ++j) {
             int u = graph[j].u;
             int v = graph[j].v;
-            if (!visit[u] && !visit[v])
-            {
+            if (!visit[u] && !visit[v]) {
                 flag = false;
                 break;
             }
@@ -1230,27 +1013,22 @@ namespace pat_a1135 {
 
 enum { BLACK, RED };
 
-struct rb_node
-{
+struct rb_node {
     int color;
     int data;
     rb_node *left, *right;
 };
 
-int abs(int x)
-{
+int abs(int x) {
     return x < 0 ? -x : x;
 }
 
-int max(int x, int y)
-{
+int max(int x, int y) {
     return x < y ? y : x;
 }
 
-void insert(rb_node *&root, int data)
-{
-    if (root == nullptr)
-    {
+void insert(rb_node *&root, int data) {
+    if (root == nullptr) {
         root = new rb_node;
         root->data = abs(data);
         if (data < 0)
@@ -1258,7 +1036,7 @@ void insert(rb_node *&root, int data)
         else
             root->color = BLACK;
         root->left = root->right = nullptr;
-        return ;
+        return;
     }
     if (abs(data) < root->data)
         insert(root->left, data);
@@ -1266,52 +1044,39 @@ void insert(rb_node *&root, int data)
         insert(root->right, data);
 }
 
-bool is_f_red_c_black(rb_node *root)
-{
-    if (root == nullptr)
-        return true;
-    if (root->color == RED)
-    {
-        if ((root->left != nullptr && root->left->color == RED)
-            || (root->right != nullptr && root->right->color == RED))
+bool is_f_red_c_black(rb_node *root) {
+    if (root == nullptr) return true;
+    if (root->color == RED) {
+        if ((root->left != nullptr && root->left->color == RED) ||
+            (root->right != nullptr && root->right->color == RED))
             return false;
     }
-    return is_f_red_c_black(root->left)
-            && is_f_red_c_black(root->right);
+    return is_f_red_c_black(root->left) && is_f_red_c_black(root->right);
 }
 
-int black_num(rb_node *root)
-{
-    if (root == nullptr)
-        return 0;
+int black_num(rb_node *root) {
+    if (root == nullptr) return 0;
     int left_n = black_num(root->left);
     int right_n = black_num(root->right);
     return root->color == BLACK ? max(left_n, right_n) + 1 : max(left_n, right_n);
 }
 
-bool is_equal_path_black_num(rb_node *root)
-{
-    if (root == nullptr)
-        return true;
+bool is_equal_path_black_num(rb_node *root) {
+    if (root == nullptr) return true;
     int left_n = black_num(root->left);
     int right_n = black_num(root->right);
-    if (left_n != right_n)
-        return false;
-    return is_equal_path_black_num(root->left)
-            && is_equal_path_black_num(root->right);
+    if (left_n != right_n) return false;
+    return is_equal_path_black_num(root->left) && is_equal_path_black_num(root->right);
 }
 
-void entry()
-{
+void entry() {
     int k;
     scanf("%d", &k);
-    while (k--)
-    {
+    while (k--) {
         int n, x;
         rb_node *root = nullptr;
         scanf("%d", &n);
-        for (int i = 0; i < n; ++i)
-        {
+        for (int i = 0; i < n; ++i) {
             scanf("%d", &x);
             insert(root, x);
         }
@@ -1326,81 +1091,65 @@ void entry()
 namespace pat_a1136 {
 constexpr int N = 1005;
 
-struct big_integer
-{
+struct big_integer {
     int data[N], len;
 };
 
-big_integer add(big_integer a, big_integer b)
-{
+big_integer add(big_integer a, big_integer b) {
     big_integer c;
     c.len = 0;
     int r = 0;
-    for (int i = 0; i < a.len || i < b.len; ++i)
-    {
+    for (int i = 0; i < a.len || i < b.len; ++i) {
         int tmp = a.data[i] + b.data[i] + r;
         c.data[c.len++] = tmp % 10;
         r = tmp / 10;
     }
-    if (r > 0)
-        c.data[c.len++] = r;
+    if (r > 0) c.data[c.len++] = r;
     return c;
 }
 
-big_integer str_to_num(const char *str, int n)
-{
+big_integer str_to_num(const char *str, int n) {
     big_integer c;
     c.len = 0;
-    for (int i = n - 1; i >= 0; --i)
-    {
+    for (int i = n - 1; i >= 0; --i) {
         c.data[c.len++] = str[i] - '0';
     }
     return c;
 }
 
-big_integer reverse_of(big_integer a)
-{
-    for (int i = 0, j = a.len - 1; i < j; ++i, --j)
-    {
+big_integer reverse_of(big_integer a) {
+    for (int i = 0, j = a.len - 1; i < j; ++i, --j) {
         std::swap(a.data[i], a.data[j]);
     }
     return a;
 }
 
-std::string to_string(big_integer a)
-{
+std::string to_string(big_integer a) {
     std::string s;
     for (int i = a.len - 1; i >= 0; --i)
         s.push_back(a.data[i] + '0');
     return s;
 }
 
-bool is_palindromic_num(big_integer a)
-{
-    while (a.len > 0 && a.data[a.len-1] == 0)
+bool is_palindromic_num(big_integer a) {
+    while (a.len > 0 && a.data[a.len - 1] == 0)
         --a.len;
-    if (a.len == 1 && a.data[0] == 0)
-        return true;
-    for (int i = 0, j = a.len - 1; i < j; ++i, --j)
-    {
-        if (a.data[i] != a.data[j])
-            return false;
+    if (a.len == 1 && a.data[0] == 0) return true;
+    for (int i = 0, j = a.len - 1; i < j; ++i, --j) {
+        if (a.data[i] != a.data[j]) return false;
     }
     return true;
 }
 
-void entry()
-{
+void entry() {
     char str[N];
     scanf("%s", str);
     int str_len = strlen(str);
     big_integer a, b;
     big_integer c = str_to_num(str, str_len);
     int k = 10;
-    while (k-- > 0)
-    {
-        if (is_palindromic_num(c))
-        {
+    while (k-- > 0) {
+        if (is_palindromic_num(c)) {
             printf("%s is a palindromic number.\n", to_string(c).c_str());
             break;
         }
@@ -1409,8 +1158,7 @@ void entry()
         c = add(a, b);
         printf("%s + %s = %s\n", to_string(a).c_str(), to_string(b).c_str(), to_string(c).c_str());
     }
-    if (k == -1)
-        printf("Not found in 10 iterations.\n");
+    if (k == -1) printf("Not found in 10 iterations.\n");
 }
 }
 
@@ -1419,8 +1167,7 @@ constexpr int N = 10'005 * 3;
 
 using std::string;
 
-struct record
-{
+struct record {
     char id[25];
     int gp = -1;
     int gm = -1;
@@ -1433,47 +1180,40 @@ std::map<string, int> id_index;
 record list[N];
 static int n = 0;
 
-int get_index(const string &id)
-{
+int get_index(const string &id) {
     auto it = id_index.find(id);
-    if (it == id_index.end())
-    {
+    if (it == id_index.end()) {
         id_index[id] = n;
         return n++;
     }
     return it->second;
 }
 
-
-bool cmp(record a, record b)
-{
+bool cmp(record a, record b) {
     if (a.g != b.g)
         return a.g > b.g;
     else
         return strcmp(a.id, b.id) < 0;
 }
 
-void entry()
-{
+void entry() {
     int p, m, s;
     scanf("%d%d%d", &p, &m, &s);
-    char id[25]; int score;
-    while (p--)
-    {
+    char id[25];
+    int score;
+    while (p--) {
         scanf("%s%d", id, &score);
         int i = get_index(id);
         strcpy(list[i].id, id);
         list[i].gp = score;
     }
-    while (m--)
-    {
+    while (m--) {
         scanf("%s%d", id, &score);
         int i = get_index(id);
         strcpy(list[i].id, id);
         list[i].gm = score;
     }
-    while (s--)
-    {
+    while (s--) {
         scanf("%s%d", id, &score);
         int i = get_index(id);
         strcpy(list[i].id, id);
@@ -1484,15 +1224,9 @@ void entry()
             list[i].g = list[i].gf;
     }
     std::sort(list, list + n, cmp);
-    for (int i = 0; i < n; ++i)
-    {
-        if (list[i].gp < 200 || list[i].g < 60)
-            continue;
-        printf("%s %d %d %d %d\n",
-               list[i].id, list[i].gp,
-               list[i].gm,
-               list[i].gf,
-               list[i].g);
+    for (int i = 0; i < n; ++i) {
+        if (list[i].gp < 200 || list[i].g < 60) continue;
+        printf("%s %d %d %d %d\n", list[i].id, list[i].gp, list[i].gm, list[i].gf, list[i].g);
     }
 }
 }
@@ -1502,14 +1236,11 @@ constexpr int N = 50'005;
 
 int pre[N], in[N], n;
 
-int first_in_postorder(int preL, int preR, int inL, int inR)
-{
-    if (preL == preR)
-        return pre[preL];
+int first_in_postorder(int preL, int preR, int inL, int inR) {
+    if (preL == preR) return pre[preL];
     int k;
     for (k = inL; k <= inR; ++k)
-        if (pre[preL] == in[k])
-            break;
+        if (pre[preL] == in[k]) break;
     int left_n = k - inL;
     if (left_n > 0)
         return pre[preL + left_n];
@@ -1517,15 +1248,12 @@ int first_in_postorder(int preL, int preR, int inL, int inR)
         return first_in_postorder(preL + 1, preR, inL + 1, inR);
 }
 
-void entry()
-{
+void entry() {
     scanf("%d", &n);
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         scanf("%d", &pre[i]);
     }
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         scanf("%d", &in[i]);
     }
     int x = first_in_postorder(0, n - 1, 0, n - 1);
@@ -1536,34 +1264,26 @@ void entry()
 namespace pat_a1139 {
 constexpr int N = 10'000;
 
-struct node
-{
+struct node {
     int c, p;
 };
 
-auto cmp = [](node a, node b)
-{
-    if (a.c != b.c)
-        return a.c < b.c;
+auto cmp = [](node a, node b) {
+    if (a.c != b.c) return a.c < b.c;
     return a.p < b.p;
 };
 
 std::map<int, bool> table;
 std::vector<int> friends[N];
 
-void process_relations(int c, int p)
-{
+void process_relations(int c, int p) {
     c = abs(c);
     p = abs(p);
     std::vector<node> ans;
-    for (auto c_ : friends[c])
-    {
-        for (auto p_ : friends[p])
-        {
-            if (c_ == p || p_ == c)
-                continue;
-            if (table[c_ * N + p_])
-                ans.push_back({c_, p_});
+    for (auto c_ : friends[c]) {
+        for (auto p_ : friends[p]) {
+            if (c_ == p || p_ == c) continue;
+            if (table[c_ * N + p_]) ans.push_back({c_, p_});
         }
     }
     std::sort(ans.begin(), ans.end(), cmp);
@@ -1572,27 +1292,23 @@ void process_relations(int c, int p)
         printf("%04d %04d\n", e.c, e.p);
 }
 
-void entry()
-{
+void entry() {
     int n, m;
     scanf("%d%d", &n, &m);
     char str_c[10], str_p[10];
     int c, p;
-    for (int i = 0; i < m; ++i)
-    {
+    for (int i = 0; i < m; ++i) {
         scanf("%s%s", str_c, str_p);
         c = std::abs(std::stoi(str_c));
         p = std::abs(std::stoi(str_p));
         table[c * N + p] = table[p * N + c] = true;
-        if (strlen(str_c) == strlen(str_p))
-        {
+        if (strlen(str_c) == strlen(str_p)) {
             friends[c].push_back(p);
             friends[p].push_back(c);
         }
     }
     scanf("%d", &n);
-    while (n-- > 0)
-    {
+    while (n-- > 0) {
         scanf("%d%d", &c, &p);
         process_relations(c, p);
     }
@@ -1601,14 +1317,11 @@ void entry()
 
 namespace pat_a1140 {
 
-std::vector<int> look_say_seq(const std::vector<int> &seq)
-{
+std::vector<int> look_say_seq(const std::vector<int> &seq) {
     std::vector<int> ans;
-    for (int i = 0, j = 0; j < seq.size(); )
-    {
+    for (int i = 0, j = 0; j < seq.size();) {
         int cnt = 0;
-        while (j < seq.size() && seq[i] == seq[j])
-        {
+        while (j < seq.size() && seq[i] == seq[j]) {
             ++cnt;
             ++j;
         }
@@ -1619,14 +1332,12 @@ std::vector<int> look_say_seq(const std::vector<int> &seq)
     return ans;
 }
 
-void entry()
-{
+void entry() {
     int d, n;
     scanf("%d%d", &d, &n);
     std::vector<int> seq;
     seq.push_back(d);
-    for (int i = 1; i < n; ++i)
-    {
+    for (int i = 1; i < n; ++i) {
         seq = look_say_seq(seq);
     }
     for (auto e : seq)
@@ -1639,14 +1350,12 @@ namespace pat_a1141 {
 constexpr int N = 100'005;
 using std::string;
 
-struct record
-{
-   char id[10];
-   int score;
+struct record {
+    char id[10];
+    int score;
 };
 
-struct school
-{
+struct school {
     char name[10];
     int tws;
     int ns;
@@ -1657,26 +1366,21 @@ school list[N];
 static int len = 0;
 std::map<string, int> str_num;
 
-int get_index(char *name)
-{
+int get_index(char *name) {
     char *p = name;
-    while (*p)
-    {
+    while (*p) {
         *p = tolower(*p);
         ++p;
     }
     auto it = str_num.find(name);
-    if (it == str_num.end())
-    {
+    if (it == str_num.end()) {
         str_num[name] = len;
         return len++;
-    }
-    else
+    } else
         return str_num[name];
 }
 
-bool cmp_rank(const school &a, const school &b)
-{
+bool cmp_rank(const school &a, const school &b) {
     if (a.tws != b.tws)
         return a.tws > b.tws;
     else if (a.ns != b.ns)
@@ -1685,26 +1389,22 @@ bool cmp_rank(const school &a, const school &b)
         return strcmp(a.name, b.name) < 0;
 }
 
-void entry()
-{
+void entry() {
     int n;
     scanf("%d", &n);
     char code[10];
     record tmp;
-    while (n--)
-    {
+    while (n--) {
         scanf("%s%d%s", tmp.id, &tmp.score, code);
         int i = get_index(code);
         strcpy(list[i].name, code);
         list[i].records.push_back(tmp);
     }
 
-    for (int j = 0; j < len; ++j)
-    {
+    for (int j = 0; j < len; ++j) {
         list[j].ns = list[j].records.size();
         int score_a = 0, score_b = 0, score_t = 0;
-        for (auto &r : list[j].records)
-        {
+        for (auto &r : list[j].records) {
             if (r.id[0] == 'A')
                 score_a += r.score;
             else if (r.id[0] == 'B')
@@ -1717,10 +1417,8 @@ void entry()
     std::sort(list, list + len, cmp_rank);
     printf("%d\n", len);
     int r = 1;
-    for (int i = 0; i < len; ++i)
-    {
-        if (i > 0 && list[i].tws != list[i-1].tws)
-            r = i + 1;
+    for (int i = 0; i < len; ++i) {
+        if (i > 0 && list[i].tws != list[i - 1].tws) r = i + 1;
         printf("%d %s %d %d\n", r, list[i].name, list[i].tws, list[i].ns);
     }
 }
@@ -1733,61 +1431,46 @@ constexpr int INF = 0x3fff'ffff;
 int G[N][N], n;
 bool inset[N];
 
-bool is_clique(const std::vector<int> &set)
-{
+bool is_clique(const std::vector<int> &set) {
     int u, v;
-    if (set.size() == 1)
-        return true;
-    for (int i = 0; i < set.size(); ++i)
-    {
-        for (int j = i + 1; j < set.size(); ++j)
-        {
+    if (set.size() == 1) return true;
+    for (int i = 0; i < set.size(); ++i) {
+        for (int j = i + 1; j < set.size(); ++j) {
             u = set[i], v = set[j];
-            if (G[u][v] == INF)
-                return false;
+            if (G[u][v] == INF) return false;
         }
     }
     return true;
 }
 
-
-bool is_max_clique(std::vector<int> set)
-{
-    if (!is_clique(set))
-        return false;
-    for (int i = 1; i <= n; ++i)
-    {
-        if (!inset[i])
-        {
+bool is_max_clique(std::vector<int> set) {
+    if (!is_clique(set)) return false;
+    for (int i = 1; i <= n; ++i) {
+        if (!inset[i]) {
             set.push_back(i);
-            if (is_clique(set))
-                return false;
+            if (is_clique(set)) return false;
             set.pop_back();
         }
     }
     return true;
 }
 
-void entry()
-{
+void entry() {
     int m;
     scanf("%d%d", &n, &m);
     std::fill(G[0], G[0] + N * N, INF);
     int u, v;
-    while (m--)
-    {
+    while (m--) {
         scanf("%d%d", &u, &v);
         G[u][v] = G[v][u] = 1;
     }
     scanf("%d", &m);
     int k;
-    while (m--)
-    {
+    while (m--) {
         scanf("%d", &k);
         memset(inset, false, sizeof(inset));
         std::vector<int> set;
-        for (int i = 0; i < k; ++i)
-        {
+        for (int i = 0; i < k; ++i) {
             scanf("%d", &u);
             set.push_back(u);
             inset[u] = true;
@@ -1804,17 +1487,13 @@ void entry()
 
 namespace pat_a1143_runtime_out {
 
-struct bst_node
-{
+struct bst_node {
     int data;
     bst_node *left, *right;
 };
 
-
-void insert(bst_node *&root, int x)
-{
-    if (root == nullptr)
-    {
+void insert(bst_node *&root, int x) {
+    if (root == nullptr) {
         root = new bst_node;
         root->data = x;
         root->left = root->right = nullptr;
@@ -1826,47 +1505,38 @@ void insert(bst_node *&root, int x)
         insert(root->right, x);
 }
 
-void dfs_path(bst_node *root, std::vector<int> &path, int data)
-{
-    if (root == nullptr)
-        return ;
-    if (root->data == data)
-    {
+void dfs_path(bst_node *root, std::vector<int> &path, int data) {
+    if (root == nullptr) return;
+    if (root->data == data) {
         path.push_back(root->data);
-        return ;
+        return;
     }
     path.push_back(root->data);
     if (data < root->data)
         dfs_path(root->left, path, data);
-    else dfs_path(root->right, path, data);
+    else
+        dfs_path(root->right, path, data);
 }
 
-bst_node *find(bst_node *root, int x)
-{
-    if (root == nullptr)
-        return nullptr;
-    if (root->data == x)
-        return root;
+bst_node *find(bst_node *root, int x) {
+    if (root == nullptr) return nullptr;
+    if (root->data == x) return root;
     if (x < root->data)
         return find(root->left, x);
     else
         return find(root->right, x);
 }
 
-
-void entry()
-{
+void entry() {
     int m, n;
     int data;
     bst_node *root = nullptr;
     scanf("%d%d", &m, &n);
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         scanf("%d", &data);
         insert(root, data);
     }
-    while (m--)
-    {
+    while (m--) {
         int u, v;
         scanf("%d%d", &u, &v);
         bst_node *unode = find(root, u), *vnode = find(root, v);
@@ -1876,27 +1546,23 @@ void entry()
             printf("ERROR: %d is not found.\n", u);
         else if (vnode == nullptr)
             printf("ERROR: %d is not found.\n", v);
-        else
-        {
+        else {
             std::vector<int> path1, path2;
             dfs_path(root, path1, u);
             dfs_path(root, path2, v);
             int i;
-            for (i = 0; i < path1.size() && i < path2.size(); ++i)
-            {
-                if (path1[i] != path2[i])
-                    break;
+            for (i = 0; i < path1.size() && i < path2.size(); ++i) {
+                if (path1[i] != path2[i]) break;
             }
             if (u == v)
                 printf("%d is an ancestor of %d.\n", u, v);
-            else
-            {
-                if (path1[i-1] == u)
+            else {
+                if (path1[i - 1] == u)
                     printf("%d is an ancestor of %d.\n", u, v);
-                else if (path1[i-1] == v)
+                else if (path1[i - 1] == v)
                     printf("%d is an ancestor of %d.\n", v, u);
                 else
-                    printf("LCA of %d and %d is %d.\n", u, v, path1[i-1]);
+                    printf("LCA of %d and %d is %d.\n", u, v, path1[i - 1]);
             }
         }
     }
@@ -1909,17 +1575,14 @@ constexpr int N = 10'005;
 int pre[N];
 std::map<int, bool> visit;
 
-void entry()
-{
+void entry() {
     int m, n;
     scanf("%d%d", &m, &n);
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         scanf("%d", &pre[i]);
         visit[pre[i]] = true;
     }
-    while (m--)
-    {
+    while (m--) {
         int u, v;
         scanf("%d%d", &u, &v);
         if (!visit[u] && !visit[v])
@@ -1928,18 +1591,14 @@ void entry()
             printf("ERROR: %d is not found.\n", u);
         else if (!visit[v])
             printf("ERROR: %d is not found.\n", v);
-        else
-        {
+        else {
             if (u == v)
                 printf("%d is an ancestor of %d.\n", u, v);
-            else
-            {
+            else {
                 int mid;
-                for (int i = 0; i < n; ++i)
-                {
+                for (int i = 0; i < n; ++i) {
                     mid = pre[i];
-                    if ((u <= mid && mid <= v) || (v <= mid && mid <= u))
-                        break;
+                    if ((u <= mid && mid <= v) || (v <= mid && mid <= u)) break;
                 }
                 if (mid == u)
                     printf("%d is an ancestor of %d.\n", u, v);
@@ -1958,18 +1617,16 @@ constexpr int N = 100'005;
 
 std::map<int, bool> visit;
 
-void entry()
-{
+void entry() {
     int n, x;
     scanf("%d", &n);
-    while (n--)
-    {
+    while (n--) {
         scanf("%d", &x);
-        if (x > 0)
-            visit[x] = true;
+        if (x > 0) visit[x] = true;
     }
     int i = 1;
-    while (visit[i]) ++i;
+    while (visit[i])
+        ++i;
     printf("%d\n", i);
 }
 }
@@ -1979,27 +1636,20 @@ constexpr int N = 10'010;
 
 int table[N], T;
 
-bool is_prime(int n)
-{
-    if (n <= 1)
-        return false;
+bool is_prime(int n) {
+    if (n <= 1) return false;
     int sqrt_n = sqrt(n);
-    for (int i = 2; i <= sqrt_n; ++i)
-    {
-        if (n % i == 0)
-            return false;
+    for (int i = 2; i <= sqrt_n; ++i) {
+        if (n % i == 0) return false;
     }
     return true;
 }
 
-int put(int key)
-{
+int put(int key) {
     int pos, i;
-    for (i = 0; i < T; ++i)
-    {
+    for (i = 0; i < T; ++i) {
         pos = (key % T + i * i) % T;
-        if (table[pos] == 0)
-        {
+        if (table[pos] == 0) {
             table[pos] = key;
             break;
         }
@@ -2007,34 +1657,27 @@ int put(int key)
     return i == T ? -1 : pos;
 }
 
-int get(int key)
-{
+int get(int key) {
     int pos, i;
-    for (i = 0; i < T; ++i)
-    {
+    for (i = 0; i < T; ++i) {
         pos = (key % T + i * i) % T;
-        if (table[pos] == key || table[pos] == 0)
-            break;
+        if (table[pos] == key || table[pos] == 0) break;
     }
     return i + 1;
 }
 
-
-void entry()
-{
+void entry() {
     int n, m;
     scanf("%d%d%d", &T, &n, &m);
-    while (!is_prime(T)) ++T;
+    while (!is_prime(T))
+        ++T;
     int x;
-    while (n--)
-    {
+    while (n--) {
         scanf("%d", &x);
-        if (put(x) == -1)
-            printf("%d cannot be inserted.\n", x);
+        if (put(x) == -1) printf("%d cannot be inserted.\n", x);
     }
     int sum = 0;
-    for (int i = 0; i < m; ++i)
-    {
+    for (int i = 0; i < m; ++i) {
         scanf("%d", &x);
         sum += get(x);
     }
@@ -2048,12 +1691,10 @@ constexpr int N = 1005;
 std::vector<int> G[N];
 int in_degree[N];
 
-void entry()
-{
+void entry() {
     int n, m;
     scanf("%d%d", &n, &m);
-    while (m--)
-    {
+    while (m--) {
         int u, v;
         scanf("%d%d", &u, &v);
         G[u].push_back(v);
@@ -2061,31 +1702,24 @@ void entry()
     }
     scanf("%d", &m);
     std::vector<int> ans;
-    for (int j = 0; j < m; ++j)
-    {
+    for (int j = 0; j < m; ++j) {
         int u;
         std::vector<int> tmp(n + 1, 0);
         for (int i = 1; i <= n; ++i)
             tmp[i] = in_degree[i];
         bool flag = true;
-        for (int i = 0; i < n; ++i)
-        {
+        for (int i = 0; i < n; ++i) {
             scanf("%d", &u);
-            if (!flag)
-                continue;
-            if (tmp[u] == 0)
-            {
+            if (!flag) continue;
+            if (tmp[u] == 0) {
                 for (auto v : G[u])
                     --tmp[v];
-            }
-            else
+            } else
                 flag = false;
         }
-        if (!flag)
-            ans.push_back(j);
+        if (!flag) ans.push_back(j);
     }
-    for (int j = 0; j < ans.size(); ++j)
-    {
+    for (int j = 0; j < ans.size(); ++j) {
         printf("%d", ans[j]);
         if (j < ans.size() - 1)
             printf(" ");
@@ -2100,51 +1734,37 @@ constexpr int N = 1005;
 
 int heap[N], n;
 
-bool is_max_heap(int index)
-{
-    if (index > n)
-        return true;
+bool is_max_heap(int index) {
+    if (index > n) return true;
     int flag = true;
-    if (2 * index <= n)
-        flag = flag && (heap[index] >= heap[index*2]);
-    if (2 * index + 1 <= n)
-        flag = flag && (heap[index] >= heap[index*2+1]);
+    if (2 * index <= n) flag = flag && (heap[index] >= heap[index * 2]);
+    if (2 * index + 1 <= n) flag = flag && (heap[index] >= heap[index * 2 + 1]);
 
-    if (flag == false)
-        return false;
+    if (flag == false) return false;
     return is_max_heap(index * 2) && is_max_heap(index * 2 + 1);
 }
 
-bool is_min_heap(int index)
-{
-    if (index > n)
-        return true;
+bool is_min_heap(int index) {
+    if (index > n) return true;
     int flag = true;
-    if (2 * index <= n)
-        flag = flag && (heap[index] <= heap[index*2]);
-    if (2 * index + 1 <= n)
-        flag = flag && (heap[index] <= heap[index*2+1]);
+    if (2 * index <= n) flag = flag && (heap[index] <= heap[index * 2]);
+    if (2 * index + 1 <= n) flag = flag && (heap[index] <= heap[index * 2 + 1]);
 
-    if (flag == false)
-        return false;
+    if (flag == false) return false;
     return is_min_heap(index * 2) && is_min_heap(index * 2 + 1);
 }
 
-void postorder(int root, std::vector<int> &seq)
-{
-    if (root > n)
-        return ;
+void postorder(int root, std::vector<int> &seq) {
+    if (root > n) return;
     postorder(root * 2, seq);
     postorder(root * 2 + 1, seq);
     seq.push_back(heap[root]);
 }
 
-void print_postorder()
-{
+void print_postorder() {
     std::vector<int> seq;
     postorder(1, seq);
-    for (int i = 0; i < seq.size(); ++i)
-    {
+    for (int i = 0; i < seq.size(); ++i) {
         printf("%d", seq[i]);
         if (i < seq.size() - 1)
             printf(" ");
@@ -2153,12 +1773,10 @@ void print_postorder()
     }
 }
 
-void entry()
-{
+void entry() {
     int m;
     scanf("%d%d", &m, &n);
-    while (m--)
-    {
+    while (m--) {
         for (int i = 1; i <= n; ++i)
             scanf("%d", &heap[i]);
         if (is_max_heap(1))
@@ -2177,36 +1795,28 @@ constexpr int N = 105;
 
 int say[N], real_player[N], liar[N];
 
-void entry()
-{
+void entry() {
     int n;
     scanf("%d", &n);
-    for (int i = 1; i <= n; ++i)
-    {
+    for (int i = 1; i <= n; ++i) {
         scanf("%d", &say[i]);
     }
-    for (int i = 1; i <= n; ++i)
-    {
-        for (int j = i + 1; j <= n; ++j)
-        {
+    for (int i = 1; i <= n; ++i) {
+        for (int j = i + 1; j <= n; ++j) {
             std::fill(real_player, real_player + N, 1);
             std::fill(liar, liar + N, 0);
             real_player[i] = real_player[j] = -1;
             int cnt = 0;
-            for (int k = 1; k <= n; ++k)
-            {
-                if (say[k] * real_player[abs(say[k])] < 0)
-                {
+            for (int k = 1; k <= n; ++k) {
+                if (say[k] * real_player[abs(say[k])] < 0) {
                     ++cnt;
                     liar[k] = 1;
-                }
-                else
+                } else
                     real_player[abs(say[k])] = say[k];
             }
-            if (cnt == 2 && liar[i] + liar[j] == 1)
-            {
+            if (cnt == 2 && liar[i] + liar[j] == 1) {
                 printf("%d %d\n", i, j);
-                return ;
+                return;
             }
         }
     }
@@ -2220,46 +1830,37 @@ constexpr int N = 1005;
 std::map<int, std::vector<int>> table;
 //int goods[N];
 
-void entry()
-{
+void entry() {
     int m1, m2;
     scanf("%d%d", &m1, &m2);
-    while (m1--)
-    {
+    while (m1--) {
         int c, p;
         scanf("%d%d", &c, &p);
         table[c].push_back(p);
         table[p].push_back(c);
     }
-    while (m2--)
-    {
+    while (m2--) {
         int n, id;
         scanf("%d", &n);
         std::set<int> goods;
-        for (int i = 0; i < n; ++i)
-        {
+        for (int i = 0; i < n; ++i) {
             scanf("%d", &id);
             goods.insert(id);
         }
         bool flag = true;
-        for (auto e : goods)
-        {
-            if (table[e].empty())
-                continue;
-            for (auto e_ : table[e])
-            {
+        for (auto e : goods) {
+            if (table[e].empty()) continue;
+            for (auto e_ : table[e]) {
                 auto it = goods.find(e_);
-                if (it != goods.end())
-                {
+                if (it != goods.end()) {
                     printf("No\n");
                     flag = false;
                     goto label;
                 }
             }
         }
-        label:
-        if (flag)
-            printf("Yes\n");
+    label:
+        if (flag) printf("Yes\n");
     }
 }
 }
@@ -2268,82 +1869,65 @@ namespace pat_a1150 {
 constexpr int N = 205;
 constexpr int INF = 0x3fff'ffff;
 
-
 int G[N][N], n;
 bool visit[N];
 
-bool is_simple_cycle(const std::vector<int> &path)
-{
+bool is_simple_cycle(const std::vector<int> &path) {
     int sz = path.size();
-    if (sz != n + 1 || path[0] != path[sz-1])
-        return false;
+    if (sz != n + 1 || path[0] != path[sz - 1]) return false;
     memset(visit, false, sizeof(visit));
     int u = path[0], s = u, v;
     visit[u] = true;
-    for (int i = 1; i < sz - 1; ++i)
-    {
+    for (int i = 1; i < sz - 1; ++i) {
         v = path[i];
-        if (G[u][v] != INF && !visit[v])
-        {
+        if (G[u][v] != INF && !visit[v]) {
             visit[v] = true;
             u = v;
-        }
-        else
+        } else
             return false;
     }
     return G[u][s] != INF;
 }
 
-bool is_cycle(const std::vector<int> &path)
-{
+bool is_cycle(const std::vector<int> &path) {
     int sz = path.size();
-    if (sz <= n + 1 || path[0] != path[sz-1])
-        return false;
+    if (sz <= n + 1 || path[0] != path[sz - 1]) return false;
     memset(visit, false, sizeof(visit));
     int u = path[0], v;
     visit[u] = true;
-    for (int i = 1; i < sz; ++i)
-    {
+    for (int i = 1; i < sz; ++i) {
         v = path[i];
-        if (G[u][v] != INF)
-        {
+        if (G[u][v] != INF) {
             visit[v] = true;
             u = v;
-        }
-        else
+        } else
             return false;
     }
-    for (int i = 1; i <= n; ++i)
-    {
-        if (!visit[i])
-            return false;
+    for (int i = 1; i <= n; ++i) {
+        if (!visit[i]) return false;
     }
     return true;
 }
 
-void entry()
-{
+void entry() {
     int m;
     scanf("%d%d", &n, &m);
     std::fill(G[0], G[0] + N * N, INF);
-    while (m--)
-    {
+    while (m--) {
         int u, v, dis;
         scanf("%d%d%d", &u, &v, &dis);
         G[u][v] = G[v][u] = dis;
     }
     scanf("%d", &m);
     int index = m, shortest = INF;
-    for (int i = 1; i <= m; ++i)
-    {
+    for (int i = 1; i <= m; ++i) {
         std::vector<int> tmp;
         int k, u, v;
         long total_dist = 0;
         bool cycle = false;
         scanf("%d%d", &k, &u);
         tmp.push_back(u);
-        for (int j = 1; j < k; ++j)
-        {
+        for (int j = 1; j < k; ++j) {
             scanf("%d", &v);
             total_dist += G[u][v];
             tmp.push_back(v);
@@ -2353,15 +1937,13 @@ void entry()
             printf("Path %d: %ld (TS simple cycle)\n", i, total_dist);
         else if ((cycle = is_cycle(tmp)))
             printf("Path %d: %ld (TS cycle)\n", i, total_dist);
-        else
-        {
+        else {
             if (total_dist == INF)
                 printf("Path %d: NA (Not a TS cycle)\n", i);
             else
                 printf("Path %d: %ld (Not a TS cycle)\n", i, total_dist);
         }
-        if (cycle && total_dist < shortest)
-        {
+        if (cycle && total_dist < shortest) {
             shortest = total_dist;
             index = i;
         }
@@ -2373,8 +1955,7 @@ void entry()
 namespace pat_a1151 {
 constexpr int N = 10'005;
 
-struct node
-{
+struct node {
     int data;
     int left, right;
     int parent = -1;
@@ -2386,39 +1967,30 @@ int n, len = 0;
 std::map<int, int> key_pos;
 bool visit[N];
 
-int built_tree(int inL, int inR, int preL, int preR)
-{
-    if (inL > inR)
-        return -1;
+int built_tree(int inL, int inR, int preL, int preR) {
+    if (inL > inR) return -1;
     int root = len;
     tree[len++].data = pre[preL];
     int i;
-    for (i = inL; i <= inR; ++i)
-    {
-        if (pre[preL] == in[i])
-            break;
+    for (i = inL; i <= inR; ++i) {
+        if (pre[preL] == in[i]) break;
     }
     int left_n = i - inL;
     tree[root].left = built_tree(inL, i - 1, preL + 1, preL + left_n);
     tree[root].right = built_tree(i + 1, inR, preL + left_n + 1, preR);
-    if (tree[root].left != -1)
-        tree[tree[root].left].parent = root;
-    if (tree[root].right != -1)
-        tree[tree[root].right].parent = root;
+    if (tree[root].left != -1) tree[tree[root].left].parent = root;
+    if (tree[root].right != -1) tree[tree[root].right].parent = root;
     return root;
 }
 
-void dfs(int root)
-{
-    if (root == -1)
-        return ;
+void dfs(int root) {
+    if (root == -1) return;
     key_pos[tree[root].data] = root;
     dfs(tree[root].left);
     dfs(tree[root].right);
 }
 
-void lowest_common_ancestor(int root, int u, int v)
-{
+void lowest_common_ancestor(int root, int u, int v) {
     auto it_u = key_pos.find(u), it_v = key_pos.find(v), end = key_pos.end();
     if (it_u == end && it_v == end)
         printf("ERROR: %d and %d are not found.\n", u, v);
@@ -2426,21 +1998,17 @@ void lowest_common_ancestor(int root, int u, int v)
         printf("ERROR: %d is not found.\n", u);
     else if (it_v == end)
         printf("ERROR: %d is not found.\n", v);
-    else
-    {
+    else {
         memset(visit, false, n);
         int ancestor = -1;
         int parent = it_u->second;
-        while (parent != -1)
-        {
+        while (parent != -1) {
             visit[parent] = true;
             parent = tree[parent].parent;
         }
         parent = it_v->second;
-        while (parent != -1)
-        {
-            if (visit[parent])
-            {
+        while (parent != -1) {
+            if (visit[parent]) {
                 ancestor = parent;
                 break;
             }
@@ -2450,20 +2018,13 @@ void lowest_common_ancestor(int root, int u, int v)
             printf("%d is an ancestor of %d.\n", u, v);
         else if (tree[ancestor].data == v)
             printf("%d is an ancestor of %d.\n", v, u);
-        else
-        {
+        else {
             printf("LCA of %d and %d is %d.\n", u, v, tree[ancestor].data);
         }
     }
 }
 
-
-
-
-
-
-void entry()
-{
+void entry() {
     int m;
     scanf("%d%d", &m, &n);
     for (int i = 0; i < n; ++i)
@@ -2472,8 +2033,7 @@ void entry()
         scanf("%d", &pre[i]);
     int root = built_tree(0, n - 1, 0, n - 1);
     dfs(root);
-    while (m--)
-    {
+    while (m--) {
         int u, v;
         scanf("%d%d", &u, &v);
         lowest_common_ancestor(root, u, v);
@@ -2481,10 +2041,7 @@ void entry()
 }
 }
 
-
-
-int main(int argc, char **argv)
-{
+int main(int argc, char **argv) {
     pat_a1121::entry();
     pat_a1122_x::entry();
     pat_a1123::entry();

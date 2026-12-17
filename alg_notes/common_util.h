@@ -8,17 +8,13 @@
 #include <string>
 
 namespace bitutil {
-template<typename T>
-union Bytes
-{
+template <typename T> union Bytes {
     uint8_t contents_[sizeof(T)];
     T t_;
 };
 
-bool IsLittleEndian()
-{
-    union
-    {
+bool IsLittleEndian() {
+    union {
         int8_t a_[4];
         int32_t b_;
     } e{0};
@@ -26,26 +22,19 @@ bool IsLittleEndian()
     return e.a_[0] == 1;
 }
 
-template<typename T>
-std::string GetComplementCode(T val)
-{
+template <typename T> std::string GetComplementCode(T val) {
     Bytes<T> byte{0};
     byte.t_ = val;
     std::string ans{"0x"};
     char tmp[5];
-    if (IsLittleEndian())
-    {
-        for (int i = sizeof(T) - 1; i >= 0; --i)
-        {
+    if (IsLittleEndian()) {
+        for (int i = sizeof(T) - 1; i >= 0; --i) {
             sprintf(tmp, "%02x", byte.contents_[i]);
             ans += tmp;
             if (i > 0) ans += " ";
         }
-    }
-    else
-    {
-        for (int i = 0; i < sizeof(T); ++i)
-        {
+    } else {
+        for (int i = 0; i < sizeof(T); ++i) {
             sprintf(tmp, "%02x", byte.contents_[i]);
             ans += tmp;
             if (i < sizeof(T) - 1) ans += " ";
@@ -59,14 +48,6 @@ namespace digit {
 
 std::string num_to_zh(int64_t n);
 
-
-
-
-
-
-
 }
-
-
 
 #endif //TSINGHUA_DATASTRUCTURE_COMMON_UTIL_H

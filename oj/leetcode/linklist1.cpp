@@ -1,13 +1,5 @@
 #include "../utilities.hpp"
 
-namespace double_pointer {
-//Definition for singly-linked list.
-struct ListNode {
-    int val;
-    ListNode *next;
-    explicit ListNode(int x) : val(x), next(nullptr) {}
-};
-
 namespace leetcode_141 {
 // 141. Linked List Cycle
 class Solution {
@@ -24,8 +16,7 @@ public:
             fast = fast->next->next;
             slow = slow->next;
         }
-        if (slow == fast && fast)
-            return true;
+        if (slow == fast && fast) return true;
         return false;
     }
 };
@@ -80,7 +71,7 @@ namespace leetcode_19 {
 // 19. Remove Nth Node From End of List
 class Solution {
 public:
-    ListNode* removeNthFromEnd(ListNode* head, int n) {
+    ListNode *removeNthFromEnd(ListNode *head, int n) {
         auto prev = head;
         auto next = head;
         for (int i = 0; i < n; ++i) {
@@ -107,10 +98,8 @@ namespace leetcode_23 {
 // 23. Merge k Sorted Lists
 class Solution {
 public:
-    ListNode* mergeKLists(std::vector<ListNode*>& lists) {
-        auto cmp = [](ListNode *a, ListNode *b) {
-            return a->val > b->val;
-        };
+    ListNode *mergeKLists(std::vector<ListNode *> &lists) {
+        auto cmp = [](ListNode *a, ListNode *b) { return a->val > b->val; };
         std::priority_queue<ListNode *, std::vector<ListNode *>, decltype(cmp)> minheap(cmp);
         for (auto node : lists) {
             if (node) {
@@ -137,7 +126,7 @@ namespace leetcode_206 {
 // 206. Reverse Linked List
 class Solution {
 public:
-    ListNode* reverseList(ListNode* head) {
+    ListNode *reverseList(ListNode *head) {
         if (head == nullptr || head->next == nullptr) {
             return head;
         }
@@ -152,7 +141,7 @@ public:
         return pre;
     }
 
-    ListNode* reverseList_recursive_v(ListNode* head) {
+    ListNode *reverseList_recursive_v(ListNode *head) {
         if (head == nullptr || head->next == nullptr) {
             return head;
         }
@@ -168,7 +157,7 @@ namespace leetcode_25 {
 // 25. Reverse Nodes in k-Group
 class Solution {
 public:
-    ListNode* reverseKGroup(ListNode* head, int k) {
+    ListNode *reverseKGroup(ListNode *head, int k) {
         if (head == nullptr || head->next == nullptr || k < 2) {
             return head;
         }
@@ -197,9 +186,8 @@ namespace leetcode_92 {
 // 92. Reverse Linked List II
 class Solution {
 public:
-    ListNode* reverseBetween(ListNode* head, int left, int right) {
-        if (head->next == nullptr || left == right)
-            return head;
+    ListNode *reverseBetween(ListNode *head, int left, int right) {
+        if (head->next == nullptr || left == right) return head;
         auto dummy = new ListNode(-1);
         dummy->next = head;
         auto cur = dummy;
@@ -228,34 +216,3 @@ public:
     }
 };
 }
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

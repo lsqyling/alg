@@ -13,10 +13,10 @@ namespace leetcode_31 {
 // 31. Next Permutation
 class Solution {
 public:
-    void nextPermutation(std::vector<int>& nums) {
+    void nextPermutation(std::vector<int> &nums) {
         // step1. 从右向左找到第一个下降的位置 nums[i] < nums[i+1]
         int i = nums.size() - 2;
-        while (i >= 0 && nums[i] >= nums[i+1]) {
+        while (i >= 0 && nums[i] >= nums[i + 1]) {
             --i;
         }
         if (i >= 0) {
@@ -38,7 +38,7 @@ namespace leetcode_75 {
 // 75. 颜色分类
 class Solution {
 public:
-    void sortColors(std::vector<int>& nums) {
+    void sortColors(std::vector<int> &nums) {
         // low 指向下一个 0 应该放置的位置（初始为 0）
         int low = 0;
         // mid 指向当前扫描的元素（初始为 0）
@@ -50,11 +50,9 @@ public:
                 std::swap(nums[mid], nums[low]);
                 ++mid;
                 ++low;
-            }
-            else if (nums[mid] == 1) {
+            } else if (nums[mid] == 1) {
                 ++mid;
-            }
-            else {
+            } else {
                 std::swap(nums[mid], nums[high]);
                 --high;
             }
@@ -67,7 +65,7 @@ namespace leetcode_80 {
 // 80. 删除有序数组中的重复项 II
 class Solution {
 public:
-    int removeDuplicates(std::vector<int>& nums) {
+    int removeDuplicates(std::vector<int> &nums) {
         int n = static_cast<int>(nums.size());
         // 边界条件 n <= 2
         if (n <= 2) return n;
@@ -77,7 +75,7 @@ public:
         // fast 为遍历指针，寻找下一个要保留的元素
         int fast = 2;
         while (fast < n) {
-            if (nums[fast] != nums[slow-2]) {
+            if (nums[fast] != nums[slow - 2]) {
                 nums[slow] = nums[fast];
                 ++slow;
             }
@@ -93,7 +91,7 @@ namespace leetcode_88 {
 // 88. 合并两个有序数组
 class Solution {
 public:
-    void merge(std::vector<int>& nums1, int m, std::vector<int>& nums2, int n) {
+    void merge(std::vector<int> &nums1, int m, std::vector<int> &nums2, int n) {
         int i = m - 1;
         int j = n - 1;
         int k = m + n - 1;
@@ -101,8 +99,7 @@ public:
         while (i >= 0 && j >= 0) {
             if (nums1[i] >= nums2[j]) {
                 nums1[k--] = nums1[i--];
-            }
-            else {
+            } else {
                 nums1[k--] = nums2[j--];
             }
         }
@@ -112,20 +109,6 @@ public:
     }
 };
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 int main(int argc, char *argv[]) {
     return 0;

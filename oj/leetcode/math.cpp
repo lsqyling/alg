@@ -5,7 +5,6 @@
  * 数学方面的算法: 最大公约数，最小公倍数，快速幂，排列
 */
 
-
 namespace leetcode_50 {
 // 50. Pow(x, n)
 class Solution {
@@ -38,7 +37,7 @@ namespace leetcode_66 {
 // 66. 加一
 class Solution {
 public:
-    std::vector<int> plusOne(std::vector<int>& digits) {
+    std::vector<int> plusOne(std::vector<int> &digits) {
         int r = 1;
         for (int i = digits.size() - 1; i >= 0; --i) {
             int cur = digits[i] + r;
@@ -98,43 +97,6 @@ public:
     }
 };
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 int main() {
     return 0;

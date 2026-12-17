@@ -3,8 +3,7 @@
 #include <iostream>
 
 namespace bm17 {
-class Solution
-{
+class Solution {
 public:
     /**
      * 代码中的类名、方法名、参数名已经指定，请勿修改，直接返回方法规定的值即可
@@ -14,12 +13,10 @@ public:
      * @param target int整型
      * @return int整型
      */
-    int search(std::vector<int> &nums, int target)
-    {
+    int search(std::vector<int> &nums, int target) {
         int low = 0, hi = nums.size();
         int mid;
-        while (low <= hi)
-        {
+        while (low <= hi) {
             mid = (low + hi) / 2;
             if (target < nums[mid])
                 hi = mid - 1;
@@ -34,18 +31,14 @@ public:
 }
 
 namespace bm18 {
-class Solution
-{
+class Solution {
 public:
-    bool Find(int target, std::vector<std::vector<int>> array)
-    {
+    bool Find(int target, std::vector<std::vector<int>> array) {
         int row = array.size();
-        if (row == 0)
-            return false;
+        if (row == 0) return false;
         int col = array[0].size();
         int left = 0, down = row - 1;
-        while (left < col && down >= 0)
-        {
+        while (left < col && down >= 0) {
             int tmp = array[down][left];
             if (target < tmp)
                 --down;
@@ -60,8 +53,7 @@ public:
 }
 
 namespace bm19 {
-class Solution
-{
+class Solution {
 public:
     /**
      * 代码中的类名、方法名、参数名已经指定，请勿修改，直接返回方法规定的值即可
@@ -70,14 +62,12 @@ public:
      * @param nums int整型vector
      * @return int整型
      */
-    int findPeakElement(std::vector<int> &nums)
-    {
+    int findPeakElement(std::vector<int> &nums) {
         int left = 0, right = nums.size() - 1;
         int mid;
-        while (left < right)
-        {
+        while (left < right) {
             mid = (left + right) / 2;
-            if (nums[mid] > nums[mid+1])
+            if (nums[mid] > nums[mid + 1])
                 right = mid;
             else
                 left = mid + 1;
@@ -88,23 +78,17 @@ public:
 }
 
 namespace bm20 {
-class Solution
-{
+class Solution {
 public:
     constexpr static int MOD = 10'0000'0007;
-    void merge(std::vector<int> &data, std::vector<int> &aux, int left, int mid, int right, int &ret)
-    {
+    void merge(std::vector<int> &data, std::vector<int> &aux, int left, int mid, int right, int &ret) {
         int i = left, j = mid + 1, k = 0;
-        while (i <= mid && j <= right)
-        {
-            if (data[i] > data[j])
-            {
+        while (i <= mid && j <= right) {
+            if (data[i] > data[j]) {
                 aux[k++] = data[j++];
                 ret += (mid - i + 1);
                 ret %= MOD;
-            }
-            else
-            {
+            } else {
                 aux[k++] = data[i++];
             }
         }
@@ -117,23 +101,15 @@ public:
             data[i] = aux[k];
     }
 
-
-
-
-    void merge_sort(std::vector<int> &data, std::vector<int> &aux, int left, int right, int &ret)
-    {
-        if (left >= right)
-            return ;
+    void merge_sort(std::vector<int> &data, std::vector<int> &aux, int left, int right, int &ret) {
+        if (left >= right) return;
         int mid = left + (right - left) / 2;
         merge_sort(data, aux, left, mid, ret);
         merge_sort(data, aux, mid + 1, right, ret);
         merge(data, aux, left, mid, right, ret);
     }
 
-
-
-    int InversePairs(std::vector<int> data)
-    {
+    int InversePairs(std::vector<int> data) {
         std::vector<int> aux(data.size());
         int ret = 0;
 
@@ -145,17 +121,13 @@ public:
 }
 
 namespace bm21 {
-class Solution
-{
+class Solution {
 public:
-    int minNumberInRotateArray(std::vector<int> rotateArray)
-    {
-        if (rotateArray.size() == 0)
-            return 0;
+    int minNumberInRotateArray(std::vector<int> rotateArray) {
+        if (rotateArray.size() == 0) return 0;
         int i = 0, j = rotateArray.size() - 1;
         int m;
-        while (i < j)
-        {
+        while (i < j) {
             m = (i + j) / 2;
             if (rotateArray[m] > rotateArray[j])
                 i = m + 1;
@@ -198,30 +170,15 @@ public:
                 ++j;
             }
             ++j;
-            if (num1 > num2)
-                return 1;
-            if (num1 < num2)
-                return -1;
+            if (num1 > num2) return 1;
+            if (num1 < num2) return -1;
         }
         return 0;
     }
 };
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-int main()
-{
+int main() {
     std::vector<int> vi;
 
     int x = vi.size() - 1;

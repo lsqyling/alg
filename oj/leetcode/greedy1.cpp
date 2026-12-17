@@ -14,7 +14,7 @@ namespace leetcode_55 {
 // 55. 跳跃游戏
 class Solution {
 public:
-    bool canJump(std::vector<int>& nums) {
+    bool canJump(std::vector<int> &nums) {
         int n = nums.size();
         if (n <= 1) {
             // 已经在终点
@@ -22,7 +22,7 @@ public:
         }
         // 当前能到达的最远下标
         int max_reach = 0;
-        for (int i = 0;i < n; ++i) {
+        for (int i = 0; i < n; ++i) {
             // 如果当前位置不可达，提前结束
             if (max_reach < i) {
                 return false;
@@ -47,7 +47,7 @@ public:
         // 预计算阶乘：fact[i] = i!
         std::vector<int> fact(n, 1);
         for (int i = 1; i < n; ++i) {
-            fact[i] = fact[i-1] * i;
+            fact[i] = fact[i - 1] * i;
         }
 
         // 初始化可用数字 [1, 2, ..., n]
@@ -61,7 +61,7 @@ public:
 
         // 从高位到低位确定每一位
         for (int i = n - 1; i >= 0; --i) {
-            int index = i / fact[i];
+            int index = k / fact[i];
             k %= fact[i];
 
             result += std::to_string(nums[index]);
@@ -77,10 +77,10 @@ namespace leetcode_68 {
 // 68. 文本左右对齐
 class Solution {
 public:
-    std::vector<std::string> fullJustify(std::vector<std::string>& words, int maxWidth) {
+    std::vector<std::string> fullJustify(std::vector<std::string> &words, int maxWidth) {
         std::vector<std::string> result;
         int n = static_cast<int>(words.size());
-        for (int i = 0; i < n; ) {
+        for (int i = 0; i < n;) {
             std::vector<std::string> curLine;
             int curLen = 0;
             while (i < n && curLen + curLine.size() + words[i].size() <= maxWidth) {
@@ -94,6 +94,7 @@ public:
         }
         return result;
     }
+
 private:
     std::string formatLine(const std::vector<std::string> &curLine, int curLen, int maxWidth, bool isLastLine) {
         int wordCount = static_cast<int>(curLine.size());
@@ -101,8 +102,7 @@ private:
 
         if (isLastLine || wordCount == 1) {
             for (int j = 0; j < wordCount; ++j) {
-                if (j > 0)
-                    line += ' ';
+                if (j > 0) line += ' ';
                 line += curLine[j];
             }
             line.append(maxWidth - line.size(), ' ');
@@ -126,21 +126,6 @@ private:
     }
 };
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 int main() {
     return 0;

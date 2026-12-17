@@ -12,12 +12,11 @@
  *
  **/
 
-
 namespace leetcode_84 {
 // 84. 柱状图中最大的矩形
 class Solution {
 public:
-    int largestRectangleArea(std::vector<int>& heights) {
+    int largestRectangleArea(std::vector<int> &heights) {
         // 1. 添加首尾哨兵 0，简化边界处理
         heights.insert(heights.begin(), 0);
         heights.push_back(0);
@@ -51,7 +50,7 @@ namespace leetcode_85 {
 // 85. 最大矩形
 class Solution {
 public:
-    int maximalRectangle(std::vector<std::vector<char>>& matrix) {
+    int maximalRectangle(std::vector<std::vector<char>> &matrix) {
         int m = matrix.size();
         int n = matrix[0].size();
 
@@ -63,8 +62,8 @@ public:
             for (int j = 0; j < n; ++j) {
                 if (matrix[i][j] == '1') {
                     heights[j] += 1;
-                }
-                else heights[j] = 0;
+                } else
+                    heights[j] = 0;
             }
             // 计算当前直方图的最大矩形面积并更新全局结果
             maxArea = std::max(maxArea, largestRectangleArea(heights));
@@ -81,10 +80,10 @@ private:
 
         for (int i = 0; i <= n; ++i) {
             int currHeight = (i == n ? 0 : heights[i]);
-            while (currHeight < heights[stk.top()]) {
+            while (!stk.empty() && currHeight < heights[stk.top()]) {
                 int h = heights[stk.top()];
                 stk.pop();
-                int w = i - stk.top() - 1;
+                int w = stk.empty() ? i : i - stk.top() - 1;
                 maxArea = std::max(maxArea, w * h);
             }
             stk.push(i);
@@ -94,25 +93,6 @@ private:
 };
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-int main()
-{
+int main() {
     return 0;
 }
