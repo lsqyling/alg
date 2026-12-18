@@ -10,6 +10,33 @@
 - alg_notes-算法笔记，胡凡主编，主要以题目的形式进行算法方面的讲解，包括树图动态规划等。
 - leetcode-分专题练习，以左程云的教程为主，做leetcode巩固算法和数据结构。
 
+## 编译模块开关
+
+项目默认只编译 LeetCode 模块和它的测试，其余模块通过 CMake 选项按需开启：
+
+| 选项 | 默认值 | 说明 |
+| --- | --- | --- |
+| `BUILD_LEETCODE` | `ON` | 编译 `oj/leetcode` 下的题解可执行文件 |
+| `BUILD_TESTING` | `ON` | 编译并注册 LeetCode 的 CTest 测试 |
+| `BUILD_ALG_NOTES` | `OFF` | 编译 `alg_notes` 模块 |
+| `BUILD_OJ_PAT` | `OFF` | 编译 `oj/pat` 模块 |
+| `BUILD_OJ_NOWCODER` | `OFF` | 编译 `oj/nowcoder` 模块 |
+| `BUILD_OJ_LADDER` | `OFF` | 编译 `oj/ladder` 模块 |
+
+只保留 LeetCode 和测试（默认配置）：
+
+```bash
+cmake -S . -B build -G Ninja
+```
+
+需要全部模块时：
+
+```bash
+cmake -S . -B build -G Ninja \
+  -DBUILD_ALG_NOTES=ON -DBUILD_OJ_PAT=ON \
+  -DBUILD_OJ_NOWCODER=ON -DBUILD_OJ_LADDER=ON
+```
+
 ## 测试
 
 LeetCode 题解使用 CTest 组织测试，测试文件位于 `tests/leetcode/`，每个专题一个
@@ -48,8 +75,7 @@ ctest --test-dir build -N -L leetcode
    并位于行首：
 
 ```cpp
-TEST_CASE(leetcode_1234_problem_name)
-{
+TEST_CASE(leetcode_1234_problem_name) {
     // 使用该题 LeetCode 官方样例作为输入和期望输出
     CHECK_EQ(SomeNamespace::Solution{}.solve(input), expected);
 }

@@ -29,7 +29,14 @@ foreach(test_source IN LISTS test_sources)
             string(REGEX REPLACE
                    "^[ \t]*TEST_CASE\\(([A-Za-z_][A-Za-z0-9_]*)\\).*$"
                    "\\1" case_name "${case_line}")
-            set(test_name "leetcode.${topic}.${case_name}")
+            # TEST_CASE identifiers already start with "leetcode"; strip that
+            # redundant prefix from the CTest name.  The original identifier is
+            # still passed to the executable so doctest can find the case.
+            string(REGEX REPLACE "^leetcode" "" display_case_name "${case_name}")
+            if(display_case_name STREQUAL "")
+                set(display_case_name "${case_name}")
+            endif()
+            set(test_name "leetcode.${topic}.${display_case_name}")
 
             # Test case identifiers start with their LeetCode problem number.
             if(case_name MATCHES "^[A-Za-z_]+_([0-9]+)")
