@@ -38,3 +38,18 @@ TEST_CASE(leetcode_97_interleaving_string) {
     CHECK_FALSE(solution.isInterleave("aabcc", "dbbca", "aadbbbaccc"));
     CHECK_TRUE(solution.isInterleave("", "", ""));
 }
+
+TEST_CASE(leetcode_118_pascals_triangle) {
+    leetcode_118::Solution solution;
+    CHECK_EQ(solution.generate(5), (std::vector<std::vector<int>>{
+                                       {1}, {1, 1}, {1, 2, 1}, {1, 3, 3, 1}, {1, 4, 6, 4, 1}}));
+    CHECK_EQ(solution.generate(1), (std::vector<std::vector<int>>{{1}}));
+    CHECK_EQ(solution.generate(0), (std::vector<std::vector<int>>{}));
+}
+
+TEST_CASE(leetcode_119_pascals_triangle_ii) {
+    leetcode_119::Solution solution;
+    CHECK_EQ(solution.getRow(3), (std::vector<int>{1, 3, 3, 1}));
+    CHECK_EQ(solution.getRow(0), (std::vector<int>{1}));
+    CHECK_EQ(solution.getRow(4), (std::vector<int>{1, 4, 6, 4, 1}));
+}

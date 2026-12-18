@@ -62,6 +62,41 @@ TreeValues treeToVector(TreeNode *root) {
         result.pop_back();
     return result;
 }
+
+int treeHeight(TreeNode *root) {
+    if (root == nullptr) return 0;
+    return 1 + std::max(treeHeight(root->left), treeHeight(root->right));
+}
+
+bool isBalancedTree(TreeNode *root) {
+    if (root == nullptr) return true;
+    if (std::abs(treeHeight(root->left) - treeHeight(root->right)) > 1) return false;
+    return isBalancedTree(root->left) && isBalancedTree(root->right);
+}
+
+void collectInorder(TreeNode *root, std::vector<int> &values) {
+    if (root == nullptr) return;
+    collectInorder(root->left, values);
+    values.push_back(root->val);
+    collectInorder(root->right, values);
+}
+
+bool isBalancedBst(TreeNode *root, const std::vector<int> &expectedInorder) {
+    if (!isBalancedTree(root)) return false;
+    std::vector<int> actualInorder;
+    collectInorder(root, actualInorder);
+    return actualInorder == expectedInorder;
+}
+
+ListNode *buildList(const std::vector<int> &values) {
+    ListNode dummy;
+    auto tail = &dummy;
+    for (int value : values) {
+        tail->next = new ListNode(value);
+        tail = tail->next;
+    }
+    return dummy.next;
+}
 }
 
 TEST_CASE(leetcode_144_binary_tree_preorder_traversal) {
@@ -328,4 +363,112 @@ TEST_CASE(leetcode_101_symmetric_tree) {
     CHECK_TRUE(leetcode_101::Solution{}.isSymmetric(buildTree({1, 2, 2, 3, 4, 4, 3})));
 
     CHECK_FALSE(leetcode_101::Solution{}.isSymmetric(buildTree({1, 2, 2, std::nullopt, 3, std::nullopt, 3})));
+}
+
+TEST_CASE(leetcode_106_construct_tree_from_inorder_and_postorder) {
+    std::vector<int> inorder{9, 3, 15, 20, 7};
+    std::vector<int> postorder{9, 15, 7, 20, 3};
+    auto root = leetcode_106::Solution{}.buildTree(inorder, postorder);
+    CHECK_EQ(treeToVector(root), (TreeValues{3, 9, 20, std::nullopt, std::nullopt, 15, 7}));
+
+    inorder = {-1};
+    postorder = {-1};
+    root = leetcode_106::Solution{}.buildTree(inorder, postorder);
+    CHECK_EQ(treeToVector(root), (TreeValues{-1}));
+}
+
+TEST_CASE(leetcode_107_binary_tree_level_order_traversal_ii) {
+    auto root = buildTree({3, 9, 20, std::nullopt, std::nullopt, 15, 7});
+    CHECK_EQ(leetcode_107::Solution{}.levelOrderBottom(root), (std::vector<std::vector<int>>{{15, 7}, {9, 20}, {3}}));
+
+    root = buildTree({1});
+    CHECK_EQ(leetcode_107::Solution{}.levelOrderBottom(root), (std::vector<std::vector<int>>{{1}}));
+
+    CHECK_EQ(leetcode_107::Solution{}.levelOrderBottom(buildTree({})), (std::vector<std::vector<int>>{}));
+}
+
+TEST_CASE(leetcode_108_convert_sorted_array_to_binary_search_tree) {
+    std::vector<int> nums{-10, -3, 0, 5, 9};
+    auto root = leetcode_108::Solution{}.sortedArrayToBST(nums);
+    CHECK_TRUE(isBalancedBst(root, nums));
+}
+
+TEST_CASE(leetcode_109_convert_sorted_list_to_binary_search_tree) {
+    const std::vector<int> nums{-10, -3, 0, 5, 9};
+    auto root = leetcode_109::Solution{}.sortedListToBST(buildList(nums));
+    CHECK_TRUE(isBalancedBst(root, nums));
+
+    CHECK_EQ(leetcode_109::Solution{}.sortedListToBST(nullptr), static_cast<TreeNode *>(nullptr));
+}
+
+TEST_CASE(leetcode_112_path_sum) {
+    auto root = buildTree({5, 4, 8, 11, std::nullopt, 13, 4, 7, 2, std::nullopt, std::nullopt, std::nullopt, 1});
+    CHECK_TRUE(leetcode_112::Solution{}.hasPathSum(root, 22));
+
+    CHECK_FALSE(leetcode_112::Solution{}.hasPathSum(buildTree({1, 2, 3}), 5));
+    CHECK_FALSE(leetcode_112::Solution{}.hasPathSum(buildTree({}), 0));
+}
+
+TEST_CASE(leetcode_114_flatten_binary_tree_to_linked_list) {
+    auto root = buildTree({1, 2, 5, 3, 4, std::nullopt, 6});
+    leetcode_114::Solution{}.flatten(root);
+    CHECK_EQ(treeToVector(root), (TreeValues{1, std::nullopt, 2, std::nullopt, 3,
+                                             std::nullopt, 4, std::nullopt, 5,
+                                             std::nullopt, 6}));
+
+    root = buildTree({0});
+    leetcode_114::Solution{}.flatten(root);
+    CHECK_EQ(treeToVector(root), (TreeValues{0}));
+
+    leetcode_114::Solution{}.flatten(nullptr);
+}
+
+TEST_CASE(leetcode_116_populating_next_right_pointers_in_each_node) {
+    using Node = leetcode_116::Node;
+    auto *root = new Node(1);
+    root->left = new Node(2);
+    root->right = new Node(3);
+    root->left->left = new Node(4);
+    root->left->right = new Node(5);
+    root->right->left = new Node(6);
+    root->right->right = new Node(7);
+
+    CHECK_EQ(leetcode_116::Solution{}.connect(root), root);
+    CHECK_EQ(root->next, static_cast<Node *>(nullptr));
+    CHECK_EQ(root->left->next, root->right);
+    CHECK_EQ(root->right->next, static_cast<Node *>(nullptr));
+    CHECK_EQ(root->left->left->next, root->left->right);
+    CHECK_EQ(root->left->right->next, root->right->left);
+    CHECK_EQ(root->right->left->next, root->right->right);
+    CHECK_EQ(root->right->right->next, static_cast<Node *>(nullptr));
+
+    auto *single = new Node(8);
+    CHECK_EQ(leetcode_116::Solution{}.connect(single), single);
+    CHECK_EQ(single->next, static_cast<Node *>(nullptr));
+    CHECK_EQ(leetcode_116::Solution{}.connect(static_cast<Node *>(nullptr)),
+             static_cast<Node *>(nullptr));
+}
+
+TEST_CASE(leetcode_117_populating_next_right_pointers_in_each_node_ii) {
+    using Node = leetcode_117::Node;
+    auto *root = new Node(1);
+    root->left = new Node(2);
+    root->right = new Node(3);
+    root->left->left = new Node(4);
+    root->left->right = new Node(5);
+    root->right->right = new Node(7);
+
+    CHECK_EQ(leetcode_117::Solution{}.connect(root), root);
+    CHECK_EQ(root->next, static_cast<Node *>(nullptr));
+    CHECK_EQ(root->left->next, root->right);
+    CHECK_EQ(root->right->next, static_cast<Node *>(nullptr));
+    CHECK_EQ(root->left->left->next, root->left->right);
+    CHECK_EQ(root->left->right->next, root->right->right);
+    CHECK_EQ(root->right->right->next, static_cast<Node *>(nullptr));
+
+    auto *single = new Node(8);
+    CHECK_EQ(leetcode_117::Solution{}.connect(single), single);
+    CHECK_EQ(single->next, static_cast<Node *>(nullptr));
+    CHECK_EQ(leetcode_117::Solution{}.connect(static_cast<Node *>(nullptr)),
+             static_cast<Node *>(nullptr));
 }

@@ -155,6 +155,40 @@ public:
 };
 }
 
+namespace leetcode_118 {
+// 118. 杨辉三角
+class Solution {
+public:
+    std::vector<std::vector<int>> generate(int numRows) {
+        std::vector<std::vector<int>> res(numRows);
+        for (int i = 0; i < numRows; ++i) {
+            // 当前行的长度为i+1, 填1
+            res[i] = std::vector<int>(i + 1, 1);
+            // 中间元素 = 上一行左边 + 上一行正上方
+            for (int j = 1; j < i; ++j) {
+                res[i][j] = res[i-1][j-1] + res[i-1][j];
+            }
+        }
+
+        return res;
+    }
+};
+}
+
+namespace leetcode_119 {
+// 119. 杨辉三角 II
+class Solution {
+public:
+    std::vector<int> getRow(int rowIndex) {
+        std::vector<int> row(rowIndex + 1, 1);
+        for (int i = 1; i <= rowIndex; ++i) {
+            row[i] = 1LL * row[i-1] * (rowIndex - i + 1) / i;
+        }
+        return row;
+    }
+};
+}
+
 int main(int argc, char *argv[]) {
     return 0;
 }

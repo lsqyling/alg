@@ -4,7 +4,6 @@
 #include <unordered_map>
 #include <utility>
 
-
 namespace leetcode_144 {
 //144. Binary Tree Preorder Traversal
 class Solution {
@@ -755,17 +754,16 @@ namespace leetcode_106 {
 // 106. 从中序与后序遍历序列构造二叉树
 class Solution {
 public:
-    TreeNode* buildTree(std::vector<int>& inorder, std::vector<int>& postorder) {
+    TreeNode *buildTree(std::vector<int> &inorder, std::vector<int> &postorder) {
         int n = inorder.size();
         // 中序值 -> 下标
         for (int i = 0; i < n; ++i) {
             pos[inorder[i]] = i;
         }
-        return build(postorder, 0, n-1, 0, n-1);
+        return build(postorder, 0, n - 1, 0, n - 1);
     }
     TreeNode *build(std::vector<int> &postorder, int postL, int postR, int inL, int inR) {
-        if (postL > postR)
-            return nullptr;
+        if (postL > postR) return nullptr;
         int rootVal = postorder[postR];
         int idx = pos[rootVal];
         int leftSize = idx - inL;
@@ -776,6 +774,7 @@ public:
 
         return root;
     }
+
 private:
     std::unordered_map<int, int> pos;
 };
@@ -785,7 +784,7 @@ namespace leetcode_107 {
 // 107. 二叉树的层序遍历 II
 class Solution {
 public:
-    std::vector<std::vector<int>> levelOrderBottom(TreeNode* root) {
+    std::vector<std::vector<int>> levelOrderBottom(TreeNode *root) {
         std::vector<std::vector<int>> res;
         if (!root) return res;
 
@@ -816,8 +815,181 @@ namespace leetcode_108 {
 // 108. 将有序数组转换为二叉搜索树
 class Solution {
 public:
-    TreeNode* sortedArrayToBST(std::vector<int>& nums) {
-        return nullptr;
+    TreeNode *sortedArrayToBST(std::vector<int> &nums) {
+        return build(nums, 0, nums.size() - 1);
+    }
+
+private:
+    TreeNode *build(std::vector<int> &nums, int l, int r) {
+        if (l > r) return nullptr;
+        int mid = l + (r - l) / 2;
+        auto root = new TreeNode(nums[mid]);
+        root->left = build(nums, l, mid - 1);
+        root->right = build(nums, mid + 1, r);
+        return root;
+    }
+};
+}
+
+namespace leetcode_109 {
+// 109. 有序链表转换二叉搜索树
+class Solution {
+public:
+    TreeNode *sortedListToBST(ListNode *head) {
+        int n = 0;
+        for (auto p = head; p; p = p->next)
+            ++n;
+        cur = head;
+        return build(0, n - 1);
+    }
+    TreeNode *build(int l, int r) {
+        if (l > r) return nullptr;
+        int mid = l + (r - l) / 2;
+        // 左子树
+        auto left = build(l, mid - 1);
+        // 在根: 此时cur 指向中序遍历的第mid节点
+        auto root = new TreeNode(cur->val);
+        cur = cur->next;
+        // 右子树
+        root->left = left;
+        root->right = build(mid + 1, r);
+        return root;
+    }
+
+private:
+    ListNode *cur{nullptr};
+};
+}
+
+namespace leetcode_112 {
+// 112. 路径总和
+class Solution {
+public:
+    bool hasPathSum(TreeNode *root, int targetSum) {
+        // 空树一定不存在路径
+        if (!root) return false;
+        // 叶子节点的情况
+        if (!root->left && !root->right) {
+            return root->val == targetSum;
+        }
+        // 非叶子节点的情况:
+        return hasPathSum(root->left, targetSum - root->val) || hasPathSum(root->right, targetSum - root->val);
+    }
+};
+}
+
+namespace leetcode_114 {
+// 114. 二叉树展开为链表
+class Solution {
+public:
+    void flatten(TreeNode* root) {
+        // 空树直接返回
+        if (!root) return;
+        // 展开左子树
+        flatten(root->left);
+        // 展开右子树
+        flatten(root->right);
+        // 找到左子树展开链的最优节点
+        auto pre = root->left;
+        if (pre) {
+            while (pre->right) {
+                pre = pre->right;
+            }
+            pre->right = root->right;
+            root->right = root->left;
+            root->left = nullptr;
+        }
+    }
+};
+}
+
+namespace leetcode_116 {
+// Definition for a Node.
+class Node {
+public:
+    int val;
+    Node* left;
+    Node* right;
+    Node* next;
+
+    Node() : val(0), left(NULL), right(NULL), next(NULL) {}
+
+    Node(int _val) : val(_val), left(NULL), right(NULL), next(NULL) {}
+
+    Node(int _val, Node* _left, Node* _right, Node* _next)
+        : val(_val), left(_left), right(_right), next(_next) {}
+};
+
+class Solution {
+public:
+    Node* connect(Node* root) {
+        // 空树返回节点
+        if (!root) return root;
+        auto leftmost = root;
+        while (leftmost->left) {
+            auto node = leftmost;
+            // 顺着 next 指针遍历当前层，为下一层建立连接
+            while (node) {
+                // 自己节点内部:
+                node->left->next = node->right;
+                // 跨节点: 自己右孩子-> 邻居左孩子
+                if (node->next) {
+                    node->right->next = node->next->left;
+                }
+                node = node->next;
+            }
+
+            leftmost = leftmost->left;
+        }
+        return root;
+    }
+};
+}
+
+namespace leetcode_117 {
+// Definition for a Node.
+class Node {
+public:
+    int val;
+    Node* left;
+    Node* right;
+    Node* next;
+
+    Node() : val(0), left(NULL), right(NULL), next(NULL) {}
+
+    Node(int _val) : val(_val), left(NULL), right(NULL), next(NULL) {}
+
+    Node(int _val, Node* _left, Node* _right, Node* _next)
+        : val(_val), left(_left), right(_right), next(_next) {}
+};
+// 117. 填充每个节点的下一个右侧节点指针 II
+class Solution {
+public:
+    Node* connect(Node* root) {
+        // 空树
+        if (!root) return root;
+        auto cur = root;
+        while (cur) {
+            // 使用栈上的dummy 节点 O(1)空间
+            Node dummy;
+            auto tail = &dummy;
+            // 遍历当前层把下一层节点串起来
+            while (cur) {
+                if (cur->left) {
+                    tail->next = cur->left;
+                    tail = tail->next;
+                }
+                if (cur->right) {
+                    tail->next = cur->right;
+                    tail = tail->next;
+                }
+                // 沿next走当前层下一个
+                cur = cur->next;
+            }
+            // 下一层的第一个节点
+            cur = dummy.next;
+        }
+        return root;
     }
 };
 }
