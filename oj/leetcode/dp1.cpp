@@ -1,4 +1,6 @@
 #include "../utilities.hpp"
+#include <algorithm>
+#include <limits>
 
 /**
  * 动态规划（Dynamic Programming，简称 DP）是一种用于求解具有重叠子问题和最优子结构特性的优化问题的算法设计思想。
@@ -188,6 +190,162 @@ public:
     }
 };
 }
+
+namespace leetcode_120 {
+// 120. 三角形最小路径和
+class Solution {
+public:
+    int minimumTotal(std::vector<std::vector<int>>& triangle) {
+        // dp[i]: i 行到底部的最小路径和
+        std::vector<int> dp(triangle.back());
+        int n = triangle.size();
+        for (int i = n - 2; i >= 0; --i) {
+            for (int j = 0; j <= i; ++j) {
+                dp[j] = triangle[i][j] + std::min(dp[j], dp[j+1]);
+            }
+        }
+        return dp[0];
+    }
+};
+}
+
+namespace leetcode_121 {
+// 121. 买卖股票的最佳时机
+class Solution {
+public:
+    int maxProfit(std::vector<int>& prices) {
+        int buy = -prices[0];   // 持有股票的最大收益
+        int sell = 0;           // 不持有股票的最大收益
+        for (int i = 1; i < prices.size(); ++i) {
+            // 今天卖出
+            sell = std::max(sell, buy + prices[i]);
+            // 今天买入(一次性买入)
+            buy = std::max(buy, -prices[i]);
+        }
+
+        return sell;
+    }
+};
+}
+
+namespace leetcode_122 {
+// 122. 买卖股票的最佳时机 II
+class Solution {
+public:
+    int maxProfit(std::vector<int>& prices) {
+        int profit = 0;
+        for (int i = 1; i < prices.size(); ++i) {
+            if (prices[i] > prices[i-1]) {
+                profit += prices[i] - prices[i-1];
+            }
+        }
+        return profit;
+    }
+};
+}
+
+
+namespace leetcode_123 {
+// 123. 买卖股票的最佳时机 III
+class Solution {
+public:
+    int maxProfit(std::vector<int>& prices) {
+        // 四个状态初始化为第0天
+        // 完成了 0 笔交易、持有第 1 股时的最大收益（负数 = 成本）
+        int buy1 = -prices[0];
+        // 完成了 1 笔交易、空仓时的最大收益
+        int sell1 = 0;
+        // 完成了 1 笔交易、持有第 2 股时的最大收益
+        int buy2 = -prices[0];
+        // 完成了 2 笔交易、空仓时的最大收益
+        int sell2 = 0;
+
+        for (int i = 1; i < prices.size(); ++i) {
+            int p = prices[i];
+
+            // 空仓→买入第 1 股；或继续持有
+            int newBuy1 = std::max(buy1, -p);
+            // 持有→卖出第 1 股；或继续空仓
+            int newSell1 = std::max(sell1, buy1 + p);
+            // 空仓→买入第 2 股；或继续持有
+            int newBuy2 = std::max(buy2, sell1 - p);
+            // 持有→卖出第 2 股；或继续空仓
+            int newSell2 = std::max(sell2, buy2 + p);
+
+            buy1 = newBuy1;
+            sell1 = newSell1;
+            buy2 = newBuy2;
+            sell2 = newSell2;
+        }
+
+        return sell2;
+    }
+};
+}
+
+namespace leetcode_124 {
+// 124. 二叉树中的最大路径和
+class Solution {
+public:
+    int maxPathSum(TreeNode* root) {
+        dfs(root);
+        return ans;
+    }
+
+    // 返回：从 node 出发，单侧向下能得到的最大路径和
+    int dfs(TreeNode *node) {
+        if (!node) return 0;
+        // 左子树贡献
+        int left = std::max(0, dfs(node->left));
+        // 右子树贡献
+        int right = std::max(0, dfs(node->right));
+        // 以 node 为拐点，走两侧的路径和 —— 更新全局答案
+        ans = std::max(ans, node->val + left + right);
+
+        // 返回给父节点：只能选一侧继续向上
+        return node->val + std::max(left, right);
+    }
+private:
+    int ans{std::numeric_limits<int>::min()};
+};
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 int main(int argc, char *argv[]) {
     return 0;
